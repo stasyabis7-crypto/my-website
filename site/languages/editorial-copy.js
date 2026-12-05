@@ -631,5 +631,309 @@ window.siteEditorialCopy = {
   "2 project:58": {
     "en": "To see whether this translated into higher overall funding over time, I’d track total donations collected and the retention rate for second and third recurring payments.",
     "ru": "Чтобы проверить, привело ли это к росту общих сборов на дистанции, я бы отследила совокупный объем пожертвований и долю подписчиков, дошедших до второго и третьего списания."
+  },
+  "Recycle map project:2": {
+    "en": "Recycling Map",
+    "ru": "Карта переработки"
+  },
+  "Recycle map project:3": {
+    "en": "Problem: Finding suitable drop-off locations on Avito’s recycling map was difficult. Users lacked convenient navigation, clear filters, and a way to save places for later or explore other charitable initiatives.",
+    "ru": "Проблема: На карте переработки Авито пользователям было сложно находить подходящие пункты приёма. Не хватало удобной навигации, понятных фильтров, возможности сохранять места на будущее и узнавать о других благотворительных инициативах, находясь на карте."
+  },
+  "Recycle map project:3:label": {
+    "en": "Problem:",
+    "ru": "Проблема:"
+  },
+  "Recycle map project:3:body": {
+    "en": "Finding suitable drop-off locations on Avito’s recycling map was difficult. Users lacked convenient navigation, clear filters, and a way to save places for later or explore other charitable initiatives.",
+    "ru": "На карте переработки Авито пользователям было сложно находить подходящие пункты приёма. Не хватало удобной навигации, понятных фильтров, возможности сохранять места на будущее и узнавать о других благотворительных инициативах, находясь на карте."
+  },
+  "Recycle map project:4": {
+    "en": "Solution: I redesigned the end-to-end map experience, improving navigation, filtering, and location details, while adding saved places and discovery of charitable initiatives.",
+    "ru": "Решение: Я полностью переработала опыт взаимодействия с картой: обновила навигацию, фильтры и карточки локаций, а также добавила раздел с сохранёнными местами и блок с другими благотворительными проектами."
+  },
+  "Recycle map project:4:label": {
+    "en": "Solution:",
+    "ru": "Решение:"
+  },
+  "Recycle map project:4:body": {
+    "en": "I redesigned the end-to-end map experience, improving navigation, filtering, and location details, while adding saved places and discovery of charitable initiatives.",
+    "ru": "Я полностью переработала опыт взаимодействия с картой: обновила навигацию, фильтры и карточки локаций, а также добавила раздел с сохранёнными местами и блок с другими благотворительными проектами."
+  },
+  "Recycle map project:5": {
+    "en": "Role\nI led the design for the entire map experience, from navigation and filters to location cards and saved places",
+    "ru": "Роль\nЯ отвечала за дизайн всего сценария работы с картой от навигации и фильтров до карточек мест и раздела с сохранёнными пунктами"
+  },
+  "Recycle map project:5:label": {
+    "en": "Role",
+    "ru": "Роль"
+  },
+  "Recycle map project:5:body": {
+    "en": "I led the design for the entire map experience, from navigation and filters to location cards and saved places",
+    "ru": "Я отвечала за дизайн всего сценария работы с картой от навигации и фильтров до карточек мест и раздела с сохранёнными пунктами"
+  },
+  "Recycle map project:6": {
+    "en": "Team\nProduct manager, project manager, backend, frontend, editor",
+    "ru": "Команда\nПродакт-менеджер, проджект-менеджер, бэкенд- и фронтенд-разработчики, редактор"
+  },
+  "Recycle map project:6:label": {
+    "en": "Team",
+    "ru": "Команда"
+  },
+  "Recycle map project:6:body": {
+    "en": "Product manager, project manager, backend, frontend, editor",
+    "ru": "Продакт-менеджер, проджект-менеджер, бэкенд- и фронтенд-разработчики, редактор"
+  },
+  "Recycle map project:7": {
+    "en": "Collaboration\nAligned map functionality and location data with the geo/maps team, and entry points and initiatives with the charity team",
+    "ru": "Кросс-командное взаимодействие\nСогласовала работу карты и данные локаций с командой геосервисов, а точки входа и список инициатив сформулировала с командой благотворительности"
+  },
+  "Recycle map project:7:label": {
+    "en": "Collaboration",
+    "ru": "Кросс-командное взаимодействие"
+  },
+  "Recycle map project:7:body": {
+    "en": "Aligned map functionality and location data with the geo/maps team, and entry points and initiatives with the charity team",
+    "ru": "Согласовала работу карты и данные локаций с командой геосервисов, а точки входа и список инициатив сформулировала с командой благотворительности"
+  },
+  "Recycle map project:8": {
+    "en": "Timeline Three months from brief to launch",
+    "ru": "Сроки\n3 месяца от брифа до запуска"
+  },
+  "Recycle map project:8:label": {
+    "en": "Timeline",
+    "ru": "Сроки"
+  },
+  "Recycle map project:8:body": {
+    "en": "Three months from brief to launch",
+    "ru": "3 месяца от брифа до запуска"
+  },
+  "Recycle map project:9": {
+    "en": "About the project",
+    "ru": "О проекте"
+  },
+  "Recycle map project:10": {
+    "en": "The map helps people find places to recycle materials or donate items. Partner organizations supply thousands of locations, but the quality and completeness of their descriptions vary. We could improve how information was presented, but we could not edit the underlying partner descriptions.",
+    "ru": "Карта помогает находить пункты приёма вторсырья и вещей на благотворительность. Данные о тысячах точек поступают от партнёров, но качество и полнота их описаний сильно отличаются. Мы могли изменить подачу информации в интерфейсе, но не могли править исходные тексты партнёров."
+  },
+  "Recycle map project:11": {
+    "en": "People came to donate items and left without discovering other ways to help",
+    "ru": "Человек приходил сдать вещи и уходил, не узнав об остальных способах помочь"
+  },
+  "Recycle map project:12": {
+    "en": "Goals",
+    "ru": "Задачи"
+  },
+  "Recycle map project:13": {
+    "en": "The product goal was to give people a reason to return to the map and a clear route to other charitable initiatives. My design focused on three key areas: helping people assess whether a location suited their needs, and making saved locations easy to find again.",
+    "ru": "Продуктовой целью было дать людям повод возвращаться на карту и предложить понятный переход к другим благотворительным инициативам. В дизайне я сфокусировалась на трёх ключевых задачах:"
+  },
+  "Recycle map project:14": {
+    "en": "1 Making filters easier to recognize",
+    "ru": "1 Сделать фильтры нагляднее и понятнее"
+  },
+  "Recycle map project:14:body": {
+    "en": "Making filters easier to recognize",
+    "ru": "Сделать фильтры нагляднее и понятнее"
+  },
+  "Recycle map project:15": {
+    "en": "2 Helping people assess whether a location suited their needs",
+    "ru": "2 Помочь быстро понять, подходит ли локация"
+  },
+  "Recycle map project:15:body": {
+    "en": "Helping people assess whether a location suited their needs",
+    "ru": "Помочь быстро понять, подходит ли локация"
+  },
+  "Recycle map project:16": {
+    "en": "3 Making saved locations easy to find again",
+    "ru": "3 Сделать сохранённые места легкодоступными"
+  },
+  "Recycle map project:16:body": {
+    "en": "Making saved locations easy to find again",
+    "ru": "Сделать сохранённые места легкодоступными"
+  },
+  "Recycle map project:17": {
+    "en": "The intended outcomes were more return visits and more visits to other charitable initiatives. During the first eight weeks after the full rollout, we recorded 1,500–3,000 location-card views per day and up to 70 location saves per day. Saving activity exceeded the proposed benchmark on peak days; however, the effect on return visits and movement to other initiatives still needed to be measured.",
+    "ru": "Мы рассчитывали увеличить возвращаемость на карту и переходы к другим благотворительным инициативам. В первые восемь недель после полного запуска карточки локаций просматривали 1 500–3 000 раз в день, а места сохраняли до 70 раз в день. В пиковые дни количество сохранений превысило целевой ориентир, однако эффект для повторных визитов и переходов в другие проекты на тот момент ещё требовал дальнейшего замера."
+  },
+  "Recycle map project:18": {
+    "en": "Where the experience broke down",
+    "ru": "Ключевые проблемы старого сценария"
+  },
+  "Recycle map project:19": {
+    "en": "1 The map was a dead end",
+    "ru": "1 Карта была тупиком"
+  },
+  "Recycle map project:19:body": {
+    "en": "The map was a dead end",
+    "ru": "Карта была тупиком"
+  },
+  "Recycle map project:20": {
+    "en": "People could find a drop-off location, but there was no clear way to navigate from the map to the wider charity section. Only a handful of visits to other initiatives were recorded each day. This suggested limited movement between initiatives, although traffic and conversion data would be needed to assess the scale of the problem.",
+    "ru": "Пользователи могли найти пункт приёма, но с карты не было понятного перехода в основной раздел благотворительности. В день фиксировались лишь единичные визиты в другие инициативы. Это указывало на слабый переток аудитории между проектами, хотя для оценки масштаба проблемы требовались более полные данные по трафику и конверсии."
+  },
+  "Recycle map project:21": {
+    "en": "2 Working filters looked disabled",
+    "ru": "2 Рабочие фильтры выглядели неактивными"
+  },
+  "Recycle map project:21:body": {
+    "en": "Working filters looked disabled",
+    "ru": "Рабочие фильтры выглядели неактивными"
+  },
+  "Recycle map project:22": {
+    "en": "The grey filter icons looked inactive. People contacted support to report that filtering was unavailable, even though the controls were clickable. The issue was how the interface communicated availability.",
+    "ru": "Серые иконки фильтров воспринимались как заблокированные. Пользователи обращались в поддержку и сообщали, что фильтрация не работает, хотя элементы были кликабельными. Проблема заключалась в том, как интерфейс считывался визуально."
+  },
+  "Recycle map project:23": {
+    "en": "3 People had to search for the same location again",
+    "ru": "3 Приходилось каждый раз искать нужный пункт заново"
+  },
+  "Recycle map project:23:body": {
+    "en": "People had to search for the same location again",
+    "ru": "Приходилось каждый раз искать нужный пункт заново"
+  },
+  "Recycle map project:24": {
+    "en": "There was no way to save a location. Because recycling and donation trips can be weeks apart, people had to repeat their search when they returned to the map.",
+    "ru": "На карте не было возможности сохранить локацию. Поскольку поездки в пункты переработки и благотворительности могут происходить с перерывом в несколько недель, при каждом возвращении людям приходилось заново настраивать поиск."
+  },
+  "Recycle map project:25": {
+    "en": "Exploring the layout",
+    "ru": "Выбор структуры экрана"
+  },
+  "Recycle map project:26": {
+    "en": "I compared two layouts. The first replaced the large header with a compact panel but kept the category filters visible. The second put the filters behind a single button, leaving more room for the location list.",
+    "ru": "Я сравнила два варианта компоновки. В первом крупная шапка заменялась на компактную панель, но фильтры по категориям оставались на виду. Во втором все фильтры убирались под одну кнопку, освобождая больше места для списка локаций."
+  },
+  "Recycle map project:27": {
+    "en": "I chose the first option with visible filters because selecting the type of material or item was central to finding a suitable location. Hiding that choice would add a step to the core journey. I also explored how Avito’s design-system components would work in both layouts. This was a design decision based on the task; no comparative usability-test results were available.",
+    "ru": "Я выбрала первый вариант с открытыми фильтрами, так как выбор типа вторсырья или вещей — ключевой шаг для поиска подходящего пункта. Скрытие этого выбора добавило бы лишнее действие в основной сценарий. Я также проверила, как компоненты дизайн-системы Авито работают в обеих компоновках. Это было дизайн-решение, основанное на логике задачи — данных сравнительных юзабилити-тестов на тот момент не было."
+  },
+  "Recycle map project:28": {
+    "en": "Connecting the map to the charity section",
+    "ru": "Связка карты с разделом благотворительности"
+  },
+  "Recycle map project:29": {
+    "en": "Other teams wanted the map to use the same header as the rest of the charity section. A full-size header, however, would reduce the space available for the map.",
+    "ru": "Смежные команды хотели использовать на карте ту же шапку, что и в остальных разделах благотворительности. Однако полноразмерная шапка сократила бы полезную площадь самой карты."
+  },
+  "Recycle map project:30": {
+    "en": "We agreed on a floating navigation panel instead. It kept the same menu items and dropdowns while preserving a full-screen map. This allowed users to discover other initiatives without interrupting their search for a drop-off location.",
+    "ru": "В качестве компромисса мы договорились о плавающей навигационной панели. Она сохранила привычные пункты меню и выпадающие списки, но при этом оставила карту полноэкранной. Благодаря этому пользователи могли узнавать о других инициативах, не прерывая поиск пункта приёма."
+  },
+  "Recycle map project:31": {
+    "en": "Making filters easier to recognize",
+    "ru": "Делаем фильтры нагляднее"
+  },
+  "Recycle map project:32": {
+    "en": "I redesigned the category filters and map pins to bring them in line with Avito’s design system. The system did not yet include category-specific map pins or a multi-select filter for this use case, so I designed these components and added them to the system.",
+    "ru": "Я переработала фильтры категорий и пины на карте, чтобы привести их в соответствие с дизайн-системой Авито. В системе ещё не было пинов под конкретные категории и мультивыбора для такого сценария, поэтому я спроектировала эти компоненты с нуля и добавила их в библиотеку."
+  },
+  "Recycle map project:33": {
+    "en": "The redesigned controls made filtering more apparent and allowed user to select multiple categories.",
+    "ru": "Обновлённые контролы сделали фильтрацию очевиднее и позволили пользователям выбирать сразу несколько категорий."
+  },
+  "Recycle map project:34": {
+    "en": "Helping people assess and save a location",
+    "ru": "Упростила оценку и сохранение пунктов"
+  },
+  "Recycle map project:35": {
+    "en": "The original location card gave the address, acceptance conditions, opening hours, and contact details similar visual weight. Users had to scan the whole card to decide whether a location was suitable.",
+    "ru": "В старой карточке локации адрес, условия приёма, часы работы и контакты имели одинаковый визуальный вес. Пользователям приходилось просматривать всю карточку целиком, чтобы понять, подходит ли им конкретный пункт."
+  },
+  "Recycle map project:36": {
+    "en": "I reorganized the information around four practical questions: Where is the location? What does it accept? When is it open? How can I contact it? I also standardized typography, links, and interaction states, and expanded opening hours into a schedule by day.",
+    "ru": "Я перестроила структуру информации вокруг четырёх практических вопросов: Где находится пункт? Что здесь принимают? Когда он открыт? Как с ним связаться? Также я стандартизировала типографику, ссылки и состояния интерактивных элементов, а часы работы развернула в расписание по дням недели."
+  },
+  "Recycle map project:36:intro": {
+    "en": "I reorganized the information around four practical questions:",
+    "ru": "Я перестроила структуру информации вокруг четырёх практических вопросов:"
+  },
+  "Recycle map project:36:question-1": {
+    "en": "Where is the location?",
+    "ru": "Где находится пункт?"
+  },
+  "Recycle map project:36:question-2": {
+    "en": "What does it accept?",
+    "ru": "Что здесь принимают?"
+  },
+  "Recycle map project:36:question-3": {
+    "en": "When is it open?",
+    "ru": "Когда он открыт?"
+  },
+  "Recycle map project:36:question-4": {
+    "en": "How can I contact it?",
+    "ru": "Как с ним связаться?"
+  },
+  "Recycle map project:36:after": {
+    "en": "I also standardized typography, links, and interaction states, and expanded opening hours into a schedule by day.",
+    "ru": "Также я стандартизировала типографику, ссылки и состояния интерактивных элементов, а часы работы развернула в расписание по дням недели."
+  },
+  "Recycle map project:37": {
+    "en": "The aim was to make the information easier to scan and help people plan a visit. A clearer schedule can reduce ambiguity, but it cannot compensate inaccurate or outdated partner data.",
+    "ru": "Целью было упростить сканирование карточки и помочь людям спланировать визит. Более понятное расписание снижает неопределённость, но не может компенсировать неточные или устаревшие данные от партнёров."
+  },
+  "Recycle map project:38": {
+    "en": "I also introduced the ability to save a location and a dedicated list of saved places, including an empty state and an option to undo removal.",
+    "ru": "Кроме того, я спроектировала возможность сохранять локации и отдельный список сохранённых мест, включая пустое состояние и функцию отмены удаления."
+  },
+  "Recycle map project:39": {
+    "en": "Results",
+    "ru": "Результаты"
+  },
+  "Recycle map project:40": {
+    "en": "We wanted people to find suitable drop-off locations and save them for later. During the first eight weeks after the full rollout, we tracked how often people opened location cards and saved places.",
+    "ru": "Мы хотели, чтобы люди находили подходящие пункты приёма и сохраняли их на будущее. В течение первых восьми недель после полного раската мы отслеживали, как часто пользователи открывают карточки локаций и сохраняют места."
+  },
+  "Recycle map project:41": {
+    "en": "Location cards received 1,500–3,000 views per day. This shows that users used the map to explore individual locations. Without a pre-launch baseline or a target for card views, the figure describes engagement rather than a measured improvement in finding a suitable place.",
+    "ru": "Карточки локаций набирали 1 500–3 000 просмотров в день. Это говорит о том, что люди использовали карту для изучения конкретных пунктов. Однако без данных до запуска и целевых ориентиров по просмотрам эта цифра отражает скорее общую вовлечённость, чем измеримое улучшение в поиске подходящего места."
+  },
+  "Recycle map project:42": {
+    "en": "The number of saves reached up to 70 per day, which was 40% above the proposed benchmark of 50 saves per day on peak days. This is an encouraging sign that people used the new feature. However, the peak does not tell us the daily average or whether the benchmark was met consistently across the eight weeks.",
+    "ru": "Количество сохранений достигало 70 в день, что на 40% выше предполагаемого бенчмарка в 50 сохранений в пиковые дни. Это хороший знак того, что новая функция оказалась востребованной. При этом пиковые значения не показывают среднесуточную динамику и то, насколько стабильно выполнялся бенчмарк на протяжении всех восьми недель."
+  },
+  "Recycle map project:43": {
+    "en": "The results show use of the redesigned experience and initial adoption of the feature. They do not yet establish whether people returned more often, visited a drop-off location, or explored other charitable initiatives. Since the redesign launched to all users without an A/B test, we cannot attribute the observed activity entirely to the design changes.",
+    "ru": "Эти результаты подтверждают использование обновлённого интерфейса и первичный адопшн новой функции. Но они пока не дают ответа на вопрос, стали ли люди чаще возвращаться на карту, доходить до пунктов приёма или переходить в другие благотворительные инициативы. Кроме того, поскольку редизайн раскатили сразу на всех пользователей без A/B-теста, мы не можем связывать наблюдаемую активность исключительно с изменениями в дизайне."
+  },
+  "Recycle map project:44": {
+    "en": "What I would measure next",
+    "ru": "Дальнейшие метрики и шаги"
+  },
+  "Recycle map project:45": {
+    "en": "1 Whether people can find a suitable location",
+    "ru": "1 Могут ли люди найти подходящий пункт"
+  },
+  "Recycle map project:45:body": {
+    "en": "Whether people can find a suitable location",
+    "ru": "Могут ли люди найти подходящий пункт"
+  },
+  "Recycle map project:46": {
+    "en": "I would measure time to find a suitable location, search abandonment, and actions such as requesting directions or opening contact details, if those events are available. I would also complement the quantitative data with usability sessions to understand whether problems come from the interface, location coverage, or partner information.",
+    "ru": "Я бы замерила время поиска подходящей локации, долю прерванных поисков и целевые действия. Например, построение маршрута или открытие контактов, если такие события трекаются. Количественные данные я бы дополнила юзабилити-тестами, чтобы понять, с чем связаны сложности: с интерфейсом, покрытием точек на карте или качеством данных от партнёров."
+  },
+  "Recycle map project:47": {
+    "en": "2 Which filters help people progress",
+    "ru": "2 Какие фильтры помогают продвигаться по сценарию"
+  },
+  "Recycle map project:47:body": {
+    "en": "Which filters help people progress",
+    "ru": "Какие фильтры помогают продвигаться по сценарию"
+  },
+  "Recycle map project:48": {
+    "en": "I would track filter usage alongside location card views and subsequent actions. Before removing a rarely used filter, check whether it serves an important category or a smaller group of users. Low usage alone does not make a filter unnecessary.",
+    "ru": "Я бы отслеживала использование фильтров в связке с просмотрами карточек локаций и последующими целевыми действиями. Прежде чем убирать редко используемый фильтр, важно проверить, не закрывает ли он критически важную категорию или потребности небольшой, но значимой группы пользователей. Низкая частота использования сама по себе не делает фильтр лишним."
+  },
+  "Recycle map project:49": {
+    "en": "3 Making the results comparable",
+    "ru": "3 Сравнение результатов с изначальными целями"
+  },
+  "Recycle map project:49:body": {
+    "en": "Making the results comparable",
+    "ru": "Сравнение результатов с изначальными целями"
+  },
+  "Recycle map project:50": {
+    "en": "The eight-week observation period would provide a defined timeframe for evaluating the initial results. I would track reopened saved locations and visits to other initiatives, which would allow me to connect the observed activity to the original product goals.",
+    "ru": "Восьминедельный период наблюдения задаёт понятные рамки для оценки первых результатов. Я бы отслеживала повторные открытия сохранённых локаций и переходы в другие благотворительные инициативы. Это позволило бы напрямую связать активность пользователей с исходными продуктовыми целями."
   }
 };

@@ -70,9 +70,22 @@
       needs: 'Только текст. Нужно четыре — продублируйте пункт и поменяйте колонки.',
       scheme: [[0, 0, 4, 2, 'h'], [4, 0, 8, 1, 't'], [0, 3, 4, 3, 't'], [4, 3, 4, 3, 't'], [8, 3, 4, 3, 't']],
       html: section(intro('✎ Заголовок раздела', '✎ Подводка в одну строку', 'cg-intro--thirds cg-intro--base') + '\n' +
-        item('01', ' cg-t1', 'text-display-lg', '✎ Первый пункт') +
-        item('02', ' cg-t2', 'text-display-lg', '✎ Второй пункт') +
-        item('03', ' cg-t3', 'text-display-lg', '✎ Третий пункт'))
+        item('1', ' cg-t1', 'text-display-lg', '✎ Первый пункт') +
+        item('2', ' cg-t2', 'text-display-lg', '✎ Второй пункт') +
+        item('3', ' cg-t3', 'text-display-lg', '✎ Третий пункт'))
+    },
+    {
+      id: 'points-with-titles', name: 'Пункты с заголовками', scope: 'page',
+      hint: 'Крупные 1, 2, 3, заголовок и пояснение. На телефоне число и заголовок выровнены сверху, пояснение сразу под заголовком.',
+      needs: 'Три заголовка и три пояснения.',
+      scheme: [[0, 0, 12, 2, 'h'], [0, 3, 4, 5, 't'], [4, 3, 4, 5, 't'], [8, 3, 4, 5, 't']],
+      html: section(intro('✎ Заголовок раздела', '') + '\n' + [1, 2, 3].map(function (number) {
+        return '  <div class="cg-item cg-t' + number + '">\n' +
+          '    <p class="cg-item__num text-display-lg" aria-hidden="true">' + number + '</p>\n' +
+          '    <h3 class="cg-item__text text-h3">✎ Заголовок пункта</h3>\n' +
+          '    <p class="cg-item__body text-body" data-subtitle>✎ Пояснение пункта</p>\n' +
+          '  </div>\n';
+      }).join(''))
     },
     {
       id: 'result-banners', name: 'Результаты на сером фоне', scope: 'page',

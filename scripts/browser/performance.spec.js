@@ -4,7 +4,7 @@ const budgets = require('./performance-budgets.json');
 
 // Repeatable lab regression checks; production checks additionally include hosting latency.
 for (const path of ['/', '/about/', '/projects/articles/', '/projects/playground/',
-  '/projects/ozon-crm/customer-segments/', '/projects/avito-charity/subscription/']) {
+  '/projects/ozon-crm/customer-segments/', '/projects/avito-charity/subscription/', '/projects/avito-charity/recycle-map/']) {
   test(`loading and scrolling stay within the performance budget: ${path}`, async ({ page, context }, info) => {
     const mobile = info.project.name === 'mobile';
     const limits = { ...budgets[info.project.name], ...budgets.pages[path]?.[info.project.name] };

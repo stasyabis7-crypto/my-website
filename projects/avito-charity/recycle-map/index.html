@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" data-mood="anastasia">
 <head>
-<script src="/site/languages/english-copy.js?v=3"></script>
+<script src="/site/languages/english-copy.js?v=recycle-map-4"></script>
 <script src="/site/languages/media.js?v=recycle-map-3"></script>
-<script src="/site/languages/editorial-copy.js?v=1"></script>
+<script src="/site/languages/editorial-copy.js?v=recycle-map-3"></script>
 <script src="/site/languages/russian-copy.js?v=1"></script>
 <script src="/site/language.js?v=bilingual-text-6"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Карта переработки вещей</title>
+<title>Карта переработки</title>
 <meta name="description" content="Поиск, выбор и сохранение пунктов приёма вещей в избранное" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="stasyabis" />
-<meta property="og:title" content="Карта переработки вещей" />
+<meta property="og:title" content="Карта переработки" />
 <meta property="og:description" content="Поиск, выбор и сохранение пунктов приёма вещей в избранное" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Карта переработки вещей" />
+<meta name="twitter:title" content="Карта переработки" />
 <meta name="twitter:description" content="Поиск, выбор и сохранение пунктов приёма вещей в избранное" />
-<meta name="robots" content="noindex" />
 <link rel="icon" type="image/webp" sizes="64x64" href="../../../components/site-brand/favicon.webp" />
 
 <script src="../../../site/analytics-config.js?v=1"></script>
@@ -44,7 +43,7 @@
 <link rel="stylesheet" href="../../../components/page-motion/page-motion.css?v=8" />
 <link rel="stylesheet" href="../../../components/case-blocks/case-blocks.css?v=74" />
 <link rel="stylesheet" href="../../../components/case-cards/case-cards.css?v=9" />
-<link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=outcome-banners-6" />
+<link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=numbered-points-3" />
 <link rel="stylesheet" href="../../../components/case-lightbox/case-lightbox.css?v=13" />
 <link rel="stylesheet" href="../../../components/hero-mood/hero-layout.css?v=speech-tail-4" />
 
@@ -95,6 +94,16 @@ body {
   gap: var(--case-block-gap);
 }
 
+#goals .cg-item__text {
+  max-width: 32ch;
+  text-wrap: balance;
+}
+
+@media (max-width: 699px) {
+  /* Первый пункт добавляет 24px сверху; после последнего — тот же отступ. */
+  #goals > .cg-item + .text-body-lg { margin-top: 24px; }
+}
+
 </style>
 </head>
 <body>
@@ -125,7 +134,7 @@ body {
   <aside class="work-toc work-toc--corner" aria-label="Навигация по проекту" hidden>
     <button class="btn btn--fill-toc-trigger btn--icon-only work-toc__toggle" type="button"
       aria-label="Оглавление проекта" aria-expanded="false" aria-controls="work-toc-panel">
-      <span class="work-toc__bars" aria-hidden="true"><span data-toc-marker="summary"></span><span data-toc-marker="about"></span><span data-toc-marker="problems"></span><span data-toc-marker="concepts"></span><span data-toc-marker="navigation"></span><span data-toc-marker="filters"></span><span data-toc-marker="favorites"></span><span data-toc-marker="favorites-decision"></span><span data-toc-marker="results"></span><span data-toc-marker="next"></span></span>
+      <span class="work-toc__bars" aria-hidden="true"><span data-toc-marker="summary"></span><span data-toc-marker="about"></span><span data-toc-marker="goals"></span><span data-toc-marker="problems"></span><span data-toc-marker="concepts"></span><span data-toc-marker="navigation"></span><span data-toc-marker="filters"></span><span data-toc-marker="favorites"></span><span data-toc-marker="results"></span><span data-toc-marker="next"></span></span>
       <span class="icon icon--menu work-toc__list-icon" aria-hidden="true"></span>
       <span class="icon icon--close work-toc__close-icon" aria-hidden="true"></span>
     </button>
@@ -133,12 +142,12 @@ body {
       <nav aria-label="Оглавление проекта">
         <a class="btn btn--fill-toc" href="#summary"><span>Саммари</span></a>
         <a class="btn btn--fill-toc" href="#about"><span>О проекте</span></a>
+        <a class="btn btn--fill-toc" href="#goals"><span>Задачи</span></a>
         <a class="btn btn--fill-toc" href="#problems"><span>Проблемы</span></a>
         <a class="btn btn--fill-toc" href="#concepts"><span>Концепты</span></a>
         <a class="btn btn--fill-toc" href="#navigation"><span>Навигация</span></a>
         <a class="btn btn--fill-toc" href="#filters"><span>Поиск и фильтры</span></a>
         <a class="btn btn--fill-toc" href="#favorites"><span>Карточка и избранное</span></a>
-        <a class="btn btn--fill-toc" href="#favorites-decision"><span>Почему отдельный список</span></a>
         <a class="btn btn--fill-toc" href="#results"><span>Результаты</span></a>
         <a class="btn btn--fill-toc" href="#next"><span>Что дальше</span></a>
       </nav>
@@ -154,82 +163,99 @@ body {
            правила раскладки и классы ячеек описаны в начале этого файла. -->
       <section class="case-block case-cover cg" id="summary" tabindex="-1" aria-label="Саммари проекта">
         <div class="cg-intro cg-intro--action">
-          <h1 class="case-cover__title text-h1">Карта переработки вещей</h1>
+          <h1 class="case-cover__title text-h1" data-copy="Recycle map project:2">Карта переработки</h1>
           <div class="cg-intro__text">
-            <p class="text-body-lg" data-subtitle><span class="cg-label">Проблема:</span> человек находил пункт приёма и уходил. Фильтры выглядели неактивными, сохранить точку было нельзя, а вернуться к другим инициативам было неоткуда.</p>
-            <p class="text-body-lg" data-subtitle><span class="cg-label">Решение:</span> пересобрала поиск, фильтры и карточку пункта, добавила избранное и общую навигацию благотворительности</p>
+            <p class="text-body-lg"><span class="cg-label" data-copy="Recycle map project:3:label">Проблема:</span> <span data-copy="Recycle map project:3:body">На карте переработки Авито пользователям было сложно находить подходящие пункты приёма. Не хватало удобной навигации, понятных фильтров, возможности сохранять места на будущее и узнавать о других благотворительных инициативах, находясь на карте.</span></p>
+            <p class="text-body-lg"><span class="cg-label" data-copy="Recycle map project:4:label">Решение:</span> <span data-copy="Recycle map project:4:body">Я полностью переработала опыт взаимодействия с картой: обновила навигацию, фильтры и карточки локаций, а также добавила раздел с сохранёнными местами и блок с другими благотворительными проектами.</span></p>
           </div>
-          <!-- Действие: от 700px сразу под заголовком, на телефоне — после полей. -->
           <a class="btn btn--fill-pink btn--icon-right case-cover__cta cg-intro__action" href="https://www.avito.ru/avito-care/recyclemap" target="_blank" rel="noopener noreferrer">
             <span>Открыть карту на Авито</span>
             <span class="icon icon--arrow-diagonal" aria-hidden="true"></span>
           </a>
         </div>
 
-        <!-- Первый кадр кейса — файл из covers/, он же записан обложкой в
-             pages/home/data/projects.js. Кадр занимает три правые четверти. -->
         <div class="case-cover__media case-cover__media--natural cg-bleed cg-q234 cg-row-2">
           <img src="/projects/avito-charity/recycle-map/covers/cover-laptop-2880x1800.webp" width="2880" height="1800" alt="Карта переработки Авито на экране ноутбука: пункты приёма, категории и избранное" />
         </div>
 
-        <!-- Поля проекта: роль, команда и срок вместо отдельных секций. -->
         <div class="cg-meta cg-q1 cg-row-2">
           <dl class="cg-list text-body">
-            <div><dt>Роль</dt><dd>Вела ключевой сценарий карты целиком</dd></div>
-            <div><dt>Команда</dt><dd>Продакт, проджект, бэкенд, фронтенд, редактор</dd></div>
-            <div><dt>Срок</dt><dd>Три месяца от постановки задачи до запуска</dd></div>
+            <div><dt data-copy="Recycle map project:5:label">Роль</dt><dd data-copy="Recycle map project:5:body">Я отвечала за дизайн всего сценария работы с картой от навигации и фильтров до карточек мест и раздела с сохранёнными пунктами</dd></div>
+            <div><dt data-copy="Recycle map project:6:label">Команда</dt><dd data-copy="Recycle map project:6:body">Продакт-менеджер, проджект-менеджер, бэкенд- и фронтенд-разработчики, редактор</dd></div>
+            <div><dt data-copy="Recycle map project:7:label">Кросс-командное взаимодействие</dt><dd data-copy="Recycle map project:7:body">Согласовала работу карты и данные локаций с командой геосервисов, а точки входа и список инициатив сформулировала с командой благотворительности</dd></div>
+            <div><dt data-copy="Recycle map project:8:label">Сроки</dt><dd data-copy="Recycle map project:8:body">3 месяца от брифа до запуска</dd></div>
           </dl>
         </div>
       </section>
 
       <section class="case-block cg" id="about" tabindex="-1">
         <div class="cg-intro">
-          <h2 class="text-h1">О проекте</h2>
+          <h2 class="text-h1" data-copy="Recycle map project:9">О проекте</h2>
           <div class="cg-intro__text">
-            <p class="text-body-lg" data-subtitle>Карта помогает найти, куда сдать вторсырьё и вещи на благотворительность, а точки на ней поставляют партнёрские организации</p>
-            <p class="text-body-lg" data-subtitle>Продакт поставил задачу перестать терять на карте человека. Успехом считали возвраты на карту и переходы в другие инициативы благотворительности, но замерить получилось только возвраты</p>
-            <p class="text-body-lg" data-subtitle>Тысячи адресов с разным качеством описаний, править описания на нашей стороне нельзя, улучшать можно было только интерфейс</p>
+            <p class="text-body-lg" data-copy="Recycle map project:10">Карта помогает находить пункты приёма вторсырья и вещей на благотворительность. Данные о тысячах точек поступают от партнёров, но качество и полнота их описаний сильно отличаются. Мы могли изменить подачу информации в интерфейсе, но не могли править исходные тексты партнёров.</p>
           </div>
         </div>
 
-        <!-- Кадр на всю ширину с крупной фразой поверх: у десктопной и
-             телефонной версии своё свободное поле под текст. -->
         <figure class="cg-photo">
           <picture>
             <source media="(max-width: 699px)" srcset="media/about/statement-mobile-v2-1200x1500.webp" width="1200" height="1500" />
             <img src="media/about/statement-desktop-v2-3840x1680.webp" width="3840" height="1680" alt="" loading="lazy" />
           </picture>
-          <figcaption class="cg-photo__text text-h2">Человек приходил сдать вещи и уходил, не узнав об остальных способах помочь</figcaption>
+          <figcaption class="cg-photo__text text-h2" data-copy="Recycle map project:11" data-subtitle>Человек приходил сдать вещи и уходил, не узнав об остальных способах помочь</figcaption>
         </figure>
       </section>
 
-      <section class="case-block cg" id="problems" tabindex="-1">
-        <div class="cg-intro cg-intro--thirds cg-intro--base">
-          <h2 class="text-h1">Проблемы</h2>
+      <section class="case-block cg" id="goals" tabindex="-1">
+        <div class="cg-intro">
+          <h2 class="text-h1" data-copy="Recycle map project:12">Задачи</h2>
           <div class="cg-intro__text">
-            <p class="text-body-lg">Сценарий рвался в трёх местах</p>
+            <p class="text-body-lg" data-copy="Recycle map project:13">Продуктовой целью было дать людям повод возвращаться на карту и предложить понятный переход к другим благотворительным инициативам. В дизайне я сфокусировалась на трёх ключевых задачах:</p>
           </div>
         </div>
 
         <div class="cg-item cg-t1">
-          <p class="cg-item__num text-display-lg" aria-hidden="true">01</p>
-          <p class="cg-item__text text-body">Карта не была связана с остальной благотворительностью: переходов в другие инициативы — единицы в день</p>
+          <p class="cg-item__num text-display-lg" aria-hidden="true">1</p>
+          <p class="cg-item__text text-body" data-copy="Recycle map project:14:body" data-subtitle>Сделать фильтры нагляднее и понятнее</p>
         </div>
         <div class="cg-item cg-t2">
-          <p class="cg-item__num text-display-lg" aria-hidden="true">02</p>
-          <p class="cg-item__text text-body">Фильтры в изначальном виде выглядели как неактивные и люди писали в поддержку, что фильтры недоступны, хотя кликабельны</p>
+          <p class="cg-item__num text-display-lg" aria-hidden="true">2</p>
+          <p class="cg-item__text text-body" data-copy="Recycle map project:15:body" data-subtitle>Помочь быстро понять, подходит ли локация</p>
         </div>
         <div class="cg-item cg-t3">
-          <p class="cg-item__num text-display-lg" aria-hidden="true">03</p>
-          <p class="cg-item__text text-body">Сохранить найденный пункт было нельзя. Между визитами проходят недели, и человек искал заново</p>
+          <p class="cg-item__num text-display-lg" aria-hidden="true">3</p>
+          <p class="cg-item__text text-body" data-copy="Recycle map project:16:body" data-subtitle>Сделать сохранённые места легкодоступными</p>
+        </div>
+
+        <p class="text-body-lg cg-r" data-copy="Recycle map project:17">Мы рассчитывали увеличить возвращаемость на карту и переходы к другим благотворительным инициативам. В первые восемь недель после полного запуска карточки локаций просматривали 1 500–3 000 раз в день, а места сохраняли до 70 раз в день. В пиковые дни количество сохранений превысило целевой ориентир, однако эффект для повторных визитов и переходов в другие проекты на тот момент ещё требовал дальнейшего замера.</p>
+      </section>
+
+      <section class="case-block cg" id="problems" tabindex="-1">
+        <div class="cg-intro">
+          <h2 class="text-h1" data-copy="Recycle map project:18">Ключевые проблемы старого сценария</h2>
+        </div>
+
+        <div class="cg-item cg-t1">
+          <p class="cg-item__num text-display-lg" aria-hidden="true">1</p>
+          <h3 class="cg-item__text text-h3" data-copy="Recycle map project:19:body" data-subtitle>Карта была тупиком</h3>
+          <p class="cg-item__body text-body" data-copy="Recycle map project:20">Пользователи могли найти пункт приёма, но с карты не было понятного перехода в основной раздел благотворительности. В день фиксировались лишь единичные визиты в другие инициативы. Это указывало на слабый переток аудитории между проектами, хотя для оценки масштаба проблемы требовались более полные данные по трафику и конверсии.</p>
+        </div>
+        <div class="cg-item cg-t2">
+          <p class="cg-item__num text-display-lg" aria-hidden="true">2</p>
+          <h3 class="cg-item__text text-h3" data-copy="Recycle map project:21:body" data-subtitle>Рабочие фильтры выглядели неактивными</h3>
+          <p class="cg-item__body text-body" data-copy="Recycle map project:22">Серые иконки фильтров воспринимались как заблокированные. Пользователи обращались в поддержку и сообщали, что фильтрация не работает, хотя элементы были кликабельными. Проблема заключалась в том, как интерфейс считывался визуально.</p>
+        </div>
+        <div class="cg-item cg-t3">
+          <p class="cg-item__num text-display-lg" aria-hidden="true">3</p>
+          <h3 class="cg-item__text text-h3" data-copy="Recycle map project:23:body" data-subtitle>Приходилось каждый раз искать нужный пункт заново</h3>
+          <p class="cg-item__body text-body" data-copy="Recycle map project:24">На карте не было возможности сохранить локацию. Поскольку поездки в пункты переработки и благотворительности могут происходить с перерывом в несколько недель, при каждом возвращении людям приходилось заново настраивать поиск.</p>
         </div>
       </section>
 
       <section class="case-block cg" id="concepts" tabindex="-1">
         <div class="cg-intro">
-          <h2 class="text-h1">Концепты</h2>
+          <h2 class="text-h1" data-copy="Recycle map project:25">Выбор структуры экрана</h2>
           <div class="cg-intro__text">
-            <p class="text-body-lg">Сравнила две компоновки. Выбрала показывать все фильтры сразу: фильтр по типу отходов нужен почти каждому, и лишний клик бил бы по основному сценарию. Заодно проверила, как компоненты дизайн-системы ведут себя в разных вариантах.</p>
+            <p class="text-body-lg" data-copy="Recycle map project:26">Я сравнила два варианта компоновки. В первом крупная шапка заменялась на компактную панель, но фильтры по категориям оставались на виду. Во втором все фильтры убирались под одну кнопку, освобождая больше места для списка локаций.</p>
           </div>
         </div>
 
@@ -237,21 +263,23 @@ body {
           <div class="case-cover__media case-cover__media--natural">
             <img src="media/concepts/concept-1-v2-2880x1600.webp" alt="Концепт карты с миниатюрной панелью вместо большой шапки и фильтрами внутри панели" width="2880" height="1600" loading="lazy" />
           </div>
-          <figcaption class="text-body">Вариант 1, выбрали: большая шапка заменена мини-панелью, фильтры остаются в ней на виду</figcaption>
+          <figcaption class="text-body" data-subtitle>Вариант 1, выбрали: большая шапка заменена мини-панелью, фильтры остаются в ней на виду</figcaption>
         </figure>
         <figure class="cg-figure cg-r">
           <div class="case-cover__media case-cover__media--natural">
             <img src="media/concepts/concept-2-v2-2880x1600.webp" alt="Концепт карты с фильтрами, скрытыми в одну кнопку, и расширенной левой панелью" width="2880" height="1600" loading="lazy" />
           </div>
-          <figcaption class="text-body">Вариант 2: фильтры спрятаны в одну кнопку, слева больше места под список</figcaption>
+          <figcaption class="text-body" data-subtitle>Вариант 2: фильтры спрятаны в одну кнопку, слева больше места под список</figcaption>
         </figure>
+
+        <p class="text-body-lg cg-r" data-copy="Recycle map project:27">Я выбрала первый вариант с открытыми фильтрами, так как выбор типа вторсырья или вещей — ключевой шаг для поиска подходящего пункта. Скрытие этого выбора добавило бы лишнее действие в основной сценарий. Я также проверила, как компоненты дизайн-системы Авито работают в обеих компоновках. Это было дизайн-решение, основанное на логике задачи — данных сравнительных юзабилити-тестов на тот момент не было.</p>
       </section>
 
       <section class="case-block cg" id="navigation" tabindex="-1">
         <div class="cg-intro">
-          <h2 class="text-h1">Навигация</h2>
+          <h2 class="text-h1" data-copy="Recycle map project:28">Связка карты с разделом благотворительности</h2>
           <div class="cg-intro__text">
-            <p class="text-body-lg">Человек попадал на карту и оставался в ней: вернуться к другим инициативам было неоткуда.</p>
+            <p class="text-body-lg" data-copy="Recycle map project:29">Смежные команды хотели использовать на карте ту же шапку, что и в остальных разделах благотворительности. Однако полноразмерная шапка сократила бы полезную площадь самой карты.</p>
           </div>
         </div>
 
@@ -259,23 +287,23 @@ body {
           <div class="case-cover__media case-cover__media--natural">
             <img src="media/navigation/before-v2-2880x1600.webp" alt="Карта до изменений: без общей навигации" width="2880" height="1600" loading="lazy" />
           </div>
-          <figcaption class="text-body">До</figcaption>
+          <figcaption class="text-body" data-subtitle>До</figcaption>
         </figure>
         <figure class="cg-figure cg-r">
           <div class="case-cover__media case-cover__media--natural">
             <img src="media/navigation/after-v2-2880x1600.webp" alt="Карта после изменений: с навигацией по благотворительным инициативам" width="2880" height="1600" loading="lazy" />
           </div>
-          <figcaption class="text-body">После</figcaption>
+          <figcaption class="text-body" data-subtitle>После</figcaption>
         </figure>
 
-        <p class="text-body-lg cg-r">Добавила общую навигацию пространства благотворительности. Соседние команды хотели, чтобы на карте была та же шапка, что и на остальных страницах раздела. Но полноразмерная шапка забирала место у карты, поэтому договорились о плавающей панели: пункты меню и выпадающие списки те же, а карта остаётся на весь экран. Так навигация работает одинаково по всему разделу, а на карте не мешает поиску пунктов.</p>
+        <p class="text-body-lg cg-r" data-copy="Recycle map project:30">В качестве компромисса мы договорились о плавающей навигационной панели. Она сохранила привычные пункты меню и выпадающие списки, но при этом оставила карту полноэкранной. Благодаря этому пользователи могли узнавать о других инициативах, не прерывая поиск пункта приёма.</p>
       </section>
 
       <section class="case-block cg" id="filters" tabindex="-1">
         <div class="cg-intro">
-          <h2 class="text-h1">Поиск и фильтры</h2>
+          <h2 class="text-h1" data-copy="Recycle map project:31">Делаем фильтры нагляднее</h2>
           <div class="cg-intro__text">
-            <p class="text-body-lg">Иконки фильтров серые и выглядят неактивными. Люди писали в поддержку, что фильтры недоступны.</p>
+            <p class="text-body-lg" data-copy="Recycle map project:32">Я переработала фильтры категорий и пины на карте, чтобы привести их в соответствие с дизайн-системой Авито. В системе ещё не было пинов под конкретные категории и мультивыбора для такого сценария, поэтому я спроектировала эти компоненты с нуля и добавила их в библиотеку.</p>
           </div>
         </div>
 
@@ -283,63 +311,54 @@ body {
           <div class="case-cover__media case-cover__media--natural">
             <img src="media/filters/before-1600.webp" alt="Фильтры до изменений: категории с неочевидными состояниями выбора" width="1600" height="1600" loading="lazy" />
           </div>
-          <figcaption class="text-body">До</figcaption>
+          <figcaption class="text-body" data-subtitle>До</figcaption>
         </figure>
         <figure class="cg-figure cg-r cg-m-r">
           <div class="case-cover__media case-cover__media--natural">
             <img src="media/filters/after-1600.webp" alt="Фильтры после изменений: категории и иконки из дизайн-системы" width="1600" height="1600" loading="lazy" />
           </div>
-          <figcaption class="text-body">После</figcaption>
+          <figcaption class="text-body" data-subtitle>После</figcaption>
         </figure>
 
-        <p class="text-body-lg cg-r">Привела категории и пины к дизайн-системе Авито: категорийных пинов и фильтра с множественным выбором в ней не было, их пришлось спроектировать и внести в систему.</p>
+        <p class="text-body-lg cg-r" data-copy="Recycle map project:33">Обновлённые контролы сделали фильтрацию очевиднее и позволили пользователям выбирать сразу несколько категорий.</p>
 
-        <!-- Кадр со своим фоном стоит без серой сцены, на всю ширину. -->
         <div class="case-cover__media case-cover__media--natural cg-bleed">
-          <img src="media/filters/result-v2-2880x1800.webp" alt="Обновлённая карта с поиском, выбором нескольких категорий и пинами из дизайн-системы Авито" width="2880" height="1800" loading="lazy" />
+          <img src="media/filters/result-v2-2880x1800.webp" width="2880" height="1800" alt="Обновлённая карта с поиском, выбором нескольких категорий и пинами из дизайн-системы Авито" loading="lazy" />
         </div>
       </section>
 
       <section class="case-block cg" id="favorites" tabindex="-1">
         <div class="cg-intro">
-          <h2 class="text-h1">Карточка пункта и избранное</h2>
+          <h2 class="text-h1" data-copy="Recycle map project:34">Упростила оценку и сохранение пунктов</h2>
           <div class="cg-intro__text">
-            <p class="text-body-lg">Адрес, условия приёма, режим работы и контакты лежали в карточке одним весом — понять, подходит ли пункт, было долго. Сохранить его было нельзя.</p>
+            <p class="text-body-lg" data-copy="Recycle map project:35">В старой карточке локации адрес, условия приёма, часы работы и контакты имели одинаковый визуальный вес. Пользователям приходилось просматривать всю карточку целиком, чтобы понять, подходит ли им конкретный пункт.</p>
           </div>
         </div>
 
-        <!-- Кадр со своим фоном стоит без серой сцены, на всю ширину. -->
         <div class="case-cover__media case-cover__media--natural cg-bleed">
-          <img src="media/favorites/card-v2-2880x1600.webp" alt="Карточка пункта приёма и избранное на карте" width="2880" height="1600" loading="lazy" />
+          <img src="media/favorites/card-v2-2880x1600.webp" width="2880" height="1600" alt="Карточка пункта приёма и избранное на карте" loading="lazy" />
         </div>
 
         <div class="cg-text cg-r">
-          <p class="text-body-lg">Перегруппировала карточку по задачам: где это, что примут, когда открыто, как связаться.</p>
-          <p class="text-body-lg">Унифицировала типографику, ссылки и состояния. Спроектировала сохранение пункта и список избранного.</p>
-          <p class="text-body-lg">Развернула режим работы в подробный график — из-за неточного времени чаще всего ездят зря.</p>
+          <p class="text-body-lg" data-copy="Recycle map project:36:intro">Я перестроила структуру информации вокруг четырёх практических вопросов:</p>
+          <ul class="text-body-lg" id="location-questions">
+            <li data-copy="Recycle map project:36:question-1">Где находится пункт?</li>
+            <li data-copy="Recycle map project:36:question-2">Что здесь принимают?</li>
+            <li data-copy="Recycle map project:36:question-3">Когда он открыт?</li>
+            <li data-copy="Recycle map project:36:question-4">Как с ним связаться?</li>
+          </ul>
+          <p class="text-body-lg" data-copy="Recycle map project:36:after">Также я стандартизировала типографику, ссылки и состояния интерактивных элементов, а часы работы развернула в расписание по дням недели.</p>
+          <p class="text-body-lg" data-copy="Recycle map project:37">Целью было упростить сканирование карточки и помочь людям спланировать визит. Более понятное расписание снижает неопределённость, но не может компенсировать неточные или устаревшие данные от партнёров.</p>
         </div>
 
         <div class="case-cover__media case-cover__media--natural cg-r">
-          <img src="media/favorites/schedule-b-1600.webp" alt="График работы пункта по дням недели: будни 10:00–20:00, среда и воскресенье — выходной, суббота 10:00–15:00" width="1600" height="1600" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="case-block cg" id="favorites-decision" tabindex="-1">
-        <div class="cg-intro">
-          <h2 class="text-h1">Почему избранное отдельным списком</h2>
-          <div class="cg-intro__text">
-            <p class="text-body-lg">Рассматривала флаг «сохранено» внутри карточки: дешевле и не добавляет новой сущности. Выбрала отдельный список.</p>
-          </div>
+          <img src="media/favorites/schedule-b-1600.webp" width="1600" height="1600" alt="График работы пункта по дням недели: будни 10:00–20:00, среда и воскресенье — выходной, суббота 10:00–15:00" loading="lazy" />
         </div>
 
-        <!-- Кадр со своим фоном стоит без серой сцены, на всю ширину. -->
+        <p class="text-body-lg cg-r" data-copy="Recycle map project:38" id="favorites-decision" tabindex="-1">Кроме того, я спроектировала возможность сохранять локации и отдельный список сохранённых мест, включая пустое состояние и функцию отмены удаления.</p>
+
         <div class="case-cover__media case-cover__media--natural cg-bleed">
-          <img src="media/favorites-list/favorites-b-2880x1600.webp" alt="Два экрана избранного: список сохранённых пунктов с уведомлением «Пункт удалён из избранного» и кнопкой «Вернуть»; пустой список «Пока что тут тихо» с кнопкой «Найти пункт переработки»" width="2880" height="1600" loading="lazy" />
-        </div>
-
-        <div class="cg-text cg-r">
-          <p class="text-body-lg">Флаг помечает пункт, но не помогает к нему вернуться: человек, который сдаёт вещи раз в месяц, не помнит, где эта точка на карте. Ему нужен не признак, а место, куда можно прийти. Список стоил дороже, но без него сценарий возврата не закрывался.</p>
-          <p class="text-body-lg">Проверить этот выбор можно только данными — он первый в плане замеров.</p>
+          <img src="media/favorites-list/favorites-b-2880x1600.webp" width="2880" height="1600" alt="Два экрана избранного: список сохранённых пунктов с уведомлением «Пункт удалён из избранного» и кнопкой «Вернуть»; пустой список «Пока что тут тихо» с кнопкой «Найти пункт переработки»" loading="lazy" />
         </div>
       </section>
 
@@ -351,33 +370,33 @@ body {
       </div>
 
       <section class="case-block cg" id="results" tabindex="-1">
-  <h2 class="text-h1">Results</h2>
-  <figure class="cg-outcome cg-l" aria-labelledby="recycling-detail-views">
-    <div class="cg-outcome__surface">
-      <p class="cg-outcome__value text-display"><span>1.5–3K</span></p>
-      <p class="cg-outcome__label text-body" id="recycling-detail-views">Point detail views / day</p>
-    </div>
-    <figcaption class="text-body">Daily range during the first eight weeks after rollout.</figcaption>
-  </figure>
-  <figure class="cg-outcome cg-r" aria-labelledby="recycling-point-saves">
-    <div class="cg-outcome__surface">
-      <p class="cg-outcome__value text-display"><span>Up to 70</span></p>
-      <p class="cg-outcome__label text-body" id="recycling-point-saves">Point saves / day</p>
-    </div>
-    <figcaption class="text-body">
-      <span class="cg-outcome__comparison"><span class="cg-outcome__delta text-h3"><span>+40%</span><span class="icon icon--arrow-upward" aria-hidden="true"></span></span><span>vs target on peak days</span></span>
-      <span class="cg-outcome__context">Measured during the same eight-week period.</span>
-    </figcaption>
-  </figure>
-  <div class="cg-text cg-l">
-    <h3 class="text-h3">Traffic and use</h3>
-    <p class="text-body">The map also recorded <strong>306K point loads a day</strong>. The usage figures show regular interaction with the map, rather than one-off visits.</p>
-  </div>
-  <div class="cg-text cg-r">
-    <h3 class="text-h3">What the data can tell us</h3>
-    <p class="text-body">We rolled it out to everyone at once, without an A/B test. I can’t attribute all of the map’s traffic or regular use to the redesign: that would need a separate measurement we didn’t have.</p>
-  </div>
-</section>
+        <div class="cg-intro">
+          <h2 class="text-h1" data-copy="Recycle map project:39">Результаты</h2>
+          <div class="cg-intro__text">
+            <p class="text-body-lg" data-copy="Recycle map project:40">Мы хотели, чтобы люди находили подходящие пункты приёма и сохраняли их на будущее. В течение первых восьми недель после полного раската мы отслеживали, как часто пользователи открывают карточки локаций и сохраняют места.</p>
+          </div>
+        </div>
+
+        <figure class="cg-outcome cg-l" aria-labelledby="recycling-detail-views">
+          <div class="cg-outcome__surface">
+            <p class="cg-outcome__value text-display"><span>1,5–3K</span></p>
+            <p class="cg-outcome__label text-body" id="recycling-detail-views">Просмотров карточек в день</p>
+          </div>
+          <figcaption class="text-body" data-copy="Recycle map project:41" data-subtitle>Карточки локаций набирали 1 500–3 000 просмотров в день. Это говорит о том, что люди использовали карту для изучения конкретных пунктов. Однако без данных до запуска и целевых ориентиров по просмотрам эта цифра отражает скорее общую вовлечённость, чем измеримое улучшение в поиске подходящего места.</figcaption>
+        </figure>
+        <figure class="cg-outcome cg-r" aria-labelledby="recycling-point-saves">
+          <div class="cg-outcome__surface">
+            <p class="cg-outcome__value text-display"><span>До 70</span></p>
+            <p class="cg-outcome__label text-body" id="recycling-point-saves">Сохранений в день</p>
+          </div>
+          <figcaption class="text-body" data-subtitle>
+            <span class="cg-outcome__comparison"><span class="cg-outcome__delta text-h3"><span>+40%</span><span class="icon icon--arrow-upward" aria-hidden="true"></span></span><span>к ориентиру в пиковые дни</span></span>
+            <span class="cg-outcome__context" data-copy="Recycle map project:42">Количество сохранений достигало 70 в день, что на 40% выше предполагаемого бенчмарка в 50 сохранений в пиковые дни. Это хороший знак того, что новая функция оказалась востребованной. При этом пиковые значения не показывают среднесуточную динамику и то, насколько стабильно выполнялся бенчмарк на протяжении всех восьми недель.</span>
+          </figcaption>
+        </figure>
+
+        <p class="text-body-lg cg-r" data-copy="Recycle map project:43">Эти результаты подтверждают использование обновлённого интерфейса и первичный адопшн новой функции. Но они пока не дают ответа на вопрос, стали ли люди чаще возвращаться на карту, доходить до пунктов приёма или переходить в другие благотворительные инициативы. Кроме того, поскольку редизайн раскатили сразу на всех пользователей без A/B-теста, мы не можем связывать наблюдаемую активность исключительно с изменениями в дизайне.</p>
+      </section>
 
       <div class="case-block cg-gallery" aria-hidden="true">
         <div class="cg-gallery__tile" style="--g-col: 1; --g-row: 1"><img src="media/gallery/categories-1200x904.webp" width="900" height="678" alt="" loading="lazy" /></div>
@@ -386,21 +405,24 @@ body {
       </div>
 
       <section class="case-block cg" id="next" tabindex="-1">
-        <div class="cg-intro cg-intro--thirds">
-          <h2 class="text-h1">Что проверяю дальше</h2>
+        <div class="cg-intro">
+          <h2 class="text-h1" data-copy="Recycle map project:44">Дальнейшие метрики и шаги</h2>
         </div>
 
         <div class="cg-item cg-t1">
-          <p class="cg-item__num text-display-lg" aria-hidden="true">01</p>
-          <p class="cg-item__text text-body"><strong>Сколько времени уходит на поиск подходящего пункта.</strong> Если долго даже с фильтрами, то это узкое место не в интерфейсе, а в качестве партнёрских данных, и работать надо с ними, а не с экраном.</p>
+          <p class="cg-item__num text-display-lg" aria-hidden="true">1</p>
+          <h3 class="cg-item__text text-h3" data-copy="Recycle map project:45:body" data-subtitle>Могут ли люди найти подходящий пункт</h3>
+          <p class="cg-item__body text-body" data-copy="Recycle map project:46">Я бы замерила время поиска подходящей локации, долю прерванных поисков и целевые действия. Например, построение маршрута или открытие контактов, если такие события трекаются. Количественные данные я бы дополнила юзабилити-тестами, чтобы понять, с чем связаны сложности: с интерфейсом, покрытием точек на карте или качеством данных от партнёров.</p>
         </div>
         <div class="cg-item cg-t2">
-          <p class="cg-item__num text-display-lg" aria-hidden="true">02</p>
-          <p class="cg-item__text text-body"><strong>Как часто открывают сохранённые точки.</strong> Если реже раза в месяц, то избранное работает как закладка «на всякий случай», и тогда логичнее напоминание, а не список.</p>
+          <p class="cg-item__num text-display-lg" aria-hidden="true">2</p>
+          <h3 class="cg-item__text text-h3" data-copy="Recycle map project:47:body" data-subtitle>Какие фильтры помогают продвигаться по сценарию</h3>
+          <p class="cg-item__body text-body" data-copy="Recycle map project:48">Я бы отслеживала использование фильтров в связке с просмотрами карточек локаций и последующими целевыми действиями. Прежде чем убирать редко используемый фильтр, важно проверить, не закрывает ли он критически важную категорию или потребности небольшой, но значимой группы пользователей. Низкая частота использования сама по себе не делает фильтр лишним.</p>
         </div>
         <div class="cg-item cg-t3">
-          <p class="cg-item__num text-display-lg" aria-hidden="true">03</p>
-          <p class="cg-item__text text-body"><strong>Какие фильтры чаще приводят к открытию карточки и построению маршрута.</strong> Редко используемые фильтры будут кандидатами на удаление: короткий список фильтров обычно работает лучше полного.</p>
+          <p class="cg-item__num text-display-lg" aria-hidden="true">3</p>
+          <h3 class="cg-item__text text-h3" data-copy="Recycle map project:49:body" data-subtitle>Сравнение результатов с изначальными целями</h3>
+          <p class="cg-item__body text-body" data-copy="Recycle map project:50">Восьминедельный период наблюдения задаёт понятные рамки для оценки первых результатов. Я бы отслеживала повторные открытия сохранённых локаций и переходы в другие благотворительные инициативы. Это позволило бы напрямую связать активность пользователей с исходными продуктовыми целями.</p>
         </div>
       </section>
 

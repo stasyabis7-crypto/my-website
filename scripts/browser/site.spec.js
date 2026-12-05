@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const pages = ['/', '/about/', '/projects/articles/', '/projects/playground/',
-  '/projects/ozon-crm/customer-segments/', '/projects/avito-charity/subscription/'];
+  '/projects/ozon-crm/customer-segments/', '/projects/avito-charity/subscription/', '/projects/avito-charity/recycle-map/'];
 
 test.beforeEach(async ({ context }) => {
   // Third-party analytics availability must not decide whether the site is healthy.
@@ -89,6 +89,7 @@ test('legacy page URLs redirect while query language and fragments remain usable
     ['/projects/articles/index.html?lang=ru', '/projects/articles/?lang=ru'],
     ['/projects/concepts/', '/projects/playground/'], ['/projects/activities/', '/projects/articles/'],
     ['/projects/posts/', '/'],
+    ['/projects/recycle-map/', '/projects/avito-charity/recycle-map/'],
   ]) {
     const response = await request.get(old, { maxRedirects: 0 });
     expect([301, 302]).toContain(response.status());

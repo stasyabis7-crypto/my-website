@@ -685,6 +685,261 @@
           "Чтобы проверить, привело ли это к росту общих сборов на дистанции, я бы отследила совокупный объем пожертвований и долю подписчиков, дошедших до второго и третьего списания."
         ]
       ]
+    },
+    {
+      "name": "Recycle map project",
+      "rows": [
+        [
+          "component on https://stasyabis.com/projects/avito-charity/subscription/ ",
+          "EN",
+          "RU"
+        ],
+        [
+          "заголовок проекта",
+          "Recycling Map",
+          "Карта переработки"
+        ],
+        [
+          "проблема",
+          "Problem: Finding suitable drop-off locations on Avito’s recycling map was difficult. Users lacked convenient navigation, clear filters, and a way to save places for later or explore other charitable initiatives.",
+          "Проблема: На карте переработки Авито пользователям было сложно находить подходящие пункты приёма. Не хватало удобной навигации, понятных фильтров, возможности сохранять места на будущее и узнавать о других благотворительных инициативах, находясь на карте."
+        ],
+        [
+          "решение",
+          "Solution: I redesigned the end-to-end map experience, improving navigation, filtering, and location details, while adding saved places and discovery of charitable initiatives.",
+          "Решение: Я полностью переработала опыт взаимодействия с картой: обновила навигацию, фильтры и карточки локаций, а также добавила раздел с сохранёнными местами и блок с другими благотворительными проектами."
+        ],
+        [
+          "роль",
+          "Role\nI led the design for the entire map experience, from navigation and filters to location cards and saved places",
+          "Роль\nЯ отвечала за дизайн всего сценария работы с картой от навигации и фильтров до карточек мест и раздела с сохранёнными пунктами"
+        ],
+        [
+          "команда",
+          "Team\nProduct manager, project manager, backend, frontend, editor",
+          "Команда\nПродакт-менеджер, проджект-менеджер, бэкенд- и фронтенд-разработчики, редактор"
+        ],
+        [
+          "взаимодействие",
+          "Collaboration\nAligned map functionality and location data with the geo/maps team, and entry points and initiatives with the charity team",
+          "Кросс-командное взаимодействие\nСогласовала работу карты и данные локаций с командой геосервисов, а точки входа и список инициатив сформулировала с командой благотворительности"
+        ],
+        [
+          "таймлайн",
+          "Timeline Three months from brief to launch",
+          "Сроки\n3 месяца от брифа до запуска"
+        ],
+        [
+          "заг 1",
+          "About the project",
+          "О проекте"
+        ],
+        [
+          "текст 1",
+          "The map helps people find places to recycle materials or donate items. Partner organizations supply thousands of locations, but the quality and completeness of their descriptions vary. We could improve how information was presented, but we could not edit the underlying partner descriptions.",
+          "Карта помогает находить пункты приёма вторсырья и вещей на благотворительность. Данные о тысячах точек поступают от партнёров, но качество и полнота их описаний сильно отличаются. Мы могли изменить подачу информации в интерфейсе, но не могли править исходные тексты партнёров."
+        ],
+        [
+          "текст 2 на картинке",
+          "People came to donate items and left without discovering other ways to help",
+          "Человек приходил сдать вещи и уходил, не узнав об остальных способах помочь"
+        ],
+        [
+          "заг 2",
+          "Goals",
+          "Задачи"
+        ],
+        [
+          "текст 3",
+          "The product goal was to give people a reason to return to the map and a clear route to other charitable initiatives. My design focused on three key areas: helping people assess whether a location suited their needs, and making saved locations easy to find again.",
+          "Продуктовой целью было дать людям повод возвращаться на карту и предложить понятный переход к другим благотворительным инициативам. В дизайне я сфокусировалась на трёх ключевых задачах: "
+        ],
+        [
+          "текст 4",
+          "1 Making filters easier to recognize",
+          "1 Сделать фильтры нагляднее и понятнее"
+        ],
+        [
+          "текст 5",
+          "2 Helping people assess whether a location suited their needs",
+          "2 Помочь быстро понять, подходит ли локация"
+        ],
+        [
+          "текст 6",
+          "3 Making saved locations easy to find again",
+          "3 Сделать сохранённые места легкодоступными"
+        ],
+        [
+          "текст 7",
+          "The intended outcomes were more return visits and more visits to other charitable initiatives. During the first eight weeks after the full rollout, we recorded 1,500–3,000 location-card views per day and up to 70 location saves per day. Saving activity exceeded the proposed benchmark on peak days; however, the effect on return visits and movement to other initiatives still needed to be measured.",
+          "Мы рассчитывали увеличить возвращаемость на карту и переходы к другим благотворительным инициативам. В первые восемь недель после полного запуска карточки локаций просматривали 1 500–3 000 раз в день, а места сохраняли до 70 раз в день. В пиковые дни количество сохранений превысило целевой ориентир, однако эффект для повторных визитов и переходов в другие проекты на тот момент ещё требовал дальнейшего замера."
+        ],
+        [
+          "заг 3",
+          "Where the experience broke down",
+          "Ключевые проблемы старого сценария"
+        ],
+        [
+          "заг 2 уровня 1",
+          "1 The map was a dead end",
+          "1 Карта была тупиком"
+        ],
+        [
+          "текст 8",
+          "People could find a drop-off location, but there was no clear way to navigate from the map to the wider charity section. Only a handful of visits to other initiatives were recorded each day. This suggested limited movement between initiatives, although traffic and conversion data would be needed to assess the scale of the problem.",
+          "Пользователи могли найти пункт приёма, но с карты не было понятного перехода в основной раздел благотворительности. В день фиксировались лишь единичные визиты в другие инициативы. Это указывало на слабый переток аудитории между проектами, хотя для оценки масштаба проблемы требовались более полные данные по трафику и конверсии."
+        ],
+        [
+          "заг 2 уровня 2",
+          "2 Working filters looked disabled",
+          "2 Рабочие фильтры выглядели неактивными"
+        ],
+        [
+          "текст 9",
+          "The grey filter icons looked inactive. People contacted support to report that filtering was unavailable, even though the controls were clickable. The issue was how the interface communicated availability.",
+          "Серые иконки фильтров воспринимались как заблокированные. Пользователи обращались в поддержку и сообщали, что фильтрация не работает, хотя элементы были кликабельными. Проблема заключалась в том, как интерфейс считывался визуально."
+        ],
+        [
+          "заг 2 уровня 3",
+          "3 People had to search for the same location again",
+          "3 Приходилось каждый раз искать нужный пункт заново"
+        ],
+        [
+          "текст 10",
+          "There was no way to save a location. Because recycling and donation trips can be weeks apart, people had to repeat their search when they returned to the map.",
+          "На карте не было возможности сохранить локацию. Поскольку поездки в пункты переработки и благотворительности могут происходить с перерывом в несколько недель, при каждом возвращении людям приходилось заново настраивать поиск."
+        ],
+        [
+          "заг 4",
+          "Exploring the layout",
+          "Выбор структуры экрана"
+        ],
+        [
+          "текст 11",
+          "I compared two layouts. The first replaced the large header with a compact panel but kept the category filters visible. The second put the filters behind a single button, leaving more room for the location list.",
+          "Я сравнила два варианта компоновки. В первом крупная шапка заменялась на компактную панель, но фильтры по категориям оставались на виду. Во втором все фильтры убирались под одну кнопку, освобождая больше места для списка локаций."
+        ],
+        [
+          "текст 12",
+          "I chose the first option with visible filters because selecting the type of material or item was central to finding a suitable location. Hiding that choice would add a step to the core journey. I also explored how Avito’s design-system components would work in both layouts. This was a design decision based on the task; no comparative usability-test results were available.",
+          "Я выбрала первый вариант с открытыми фильтрами, так как выбор типа вторсырья или вещей — ключевой шаг для поиска подходящего пункта. Скрытие этого выбора добавило бы лишнее действие в основной сценарий. Я также проверила, как компоненты дизайн-системы Авито работают в обеих компоновках. Это было дизайн-решение, основанное на логике задачи — данных сравнительных юзабилити-тестов на тот момент не было."
+        ],
+        [
+          "заг 5",
+          "Connecting the map to the charity section",
+          "Связка карты с разделом благотворительности"
+        ],
+        [
+          "текст 13",
+          "Other teams wanted the map to use the same header as the rest of the charity section. A full-size header, however, would reduce the space available for the map.",
+          "Смежные команды хотели использовать на карте ту же шапку, что и в остальных разделах благотворительности. Однако полноразмерная шапка сократила бы полезную площадь самой карты."
+        ],
+        [
+          "текст 14",
+          "We agreed on a floating navigation panel instead. It kept the same menu items and dropdowns while preserving a full-screen map. This allowed users to discover other initiatives without interrupting their search for a drop-off location.",
+          "В качестве компромисса мы договорились о плавающей навигационной панели. Она сохранила привычные пункты меню и выпадающие списки, но при этом оставила карту полноэкранной. Благодаря этому пользователи могли узнавать о других инициативах, не прерывая поиск пункта приёма."
+        ],
+        [
+          "заг 6",
+          "Making filters easier to recognize",
+          "Делаем фильтры нагляднее"
+        ],
+        [
+          "текст 15",
+          "I redesigned the category filters and map pins to bring them in line with Avito’s design system. The system did not yet include category-specific map pins or a multi-select filter for this use case, so I designed these components and added them to the system.",
+          "Я переработала фильтры категорий и пины на карте, чтобы привести их в соответствие с дизайн-системой Авито. В системе ещё не было пинов под конкретные категории и мультивыбора для такого сценария, поэтому я спроектировала эти компоненты с нуля и добавила их в библиотеку."
+        ],
+        [
+          "текст 16",
+          "The redesigned controls made filtering more apparent and allowed user to select multiple categories.",
+          "Обновлённые контролы сделали фильтрацию очевиднее и позволили пользователям выбирать сразу несколько категорий."
+        ],
+        [
+          "заг 7",
+          "Helping people assess and save a location",
+          "Упростила оценку и сохранение пунктов"
+        ],
+        [
+          "текст 17",
+          "The original location card gave the address, acceptance conditions, opening hours, and contact details similar visual weight. Users had to scan the whole card to decide whether a location was suitable.",
+          "В старой карточке локации адрес, условия приёма, часы работы и контакты имели одинаковый визуальный вес. Пользователям приходилось просматривать всю карточку целиком, чтобы понять, подходит ли им конкретный пункт."
+        ],
+        [
+          "текст 18",
+          "I reorganized the information around four practical questions: Where is the location? What does it accept? When is it open? How can I contact it? I also standardized typography, links, and interaction states, and expanded opening hours into a schedule by day.",
+          "Я перестроила структуру информации вокруг четырёх практических вопросов: Где находится пункт? Что здесь принимают? Когда он открыт? Как с ним связаться? Также я стандартизировала типографику, ссылки и состояния интерактивных элементов, а часы работы развернула в расписание по дням недели."
+        ],
+        [
+          "текст 19",
+          "The aim was to make the information easier to scan and help people plan a visit. A clearer schedule can reduce ambiguity, but it cannot compensate inaccurate or outdated partner data.",
+          "Целью было упростить сканирование карточки и помочь людям спланировать визит. Более понятное расписание снижает неопределённость, но не может компенсировать неточные или устаревшие данные от партнёров."
+        ],
+        [
+          "текст 20",
+          "I also introduced the ability to save a location and a dedicated list of saved places, including an empty state and an option to undo removal.",
+          "Кроме того, я спроектировала возможность сохранять локации и отдельный список сохранённых мест, включая пустое состояние и функцию отмены удаления."
+        ],
+        [
+          "заг 8",
+          "Results",
+          "Результаты"
+        ],
+        [
+          "текст 21",
+          "We wanted people to find suitable drop-off locations and save them for later. During the first eight weeks after the full rollout, we tracked how often people opened location cards and saved places.",
+          "Мы хотели, чтобы люди находили подходящие пункты приёма и сохраняли их на будущее. В течение первых восьми недель после полного раската мы отслеживали, как часто пользователи открывают карточки локаций и сохраняют места."
+        ],
+        [
+          "текст 22",
+          "Location cards received 1,500–3,000 views per day. This shows that users used the map to explore individual locations. Without a pre-launch baseline or a target for card views, the figure describes engagement rather than a measured improvement in finding a suitable place.",
+          "Карточки локаций набирали 1 500–3 000 просмотров в день. Это говорит о том, что люди использовали карту для изучения конкретных пунктов. Однако без данных до запуска и целевых ориентиров по просмотрам эта цифра отражает скорее общую вовлечённость, чем измеримое улучшение в поиске подходящего места."
+        ],
+        [
+          "текст 23",
+          "The number of saves reached up to 70 per day, which was 40% above the proposed benchmark of 50 saves per day on peak days. This is an encouraging sign that people used the new feature. However, the peak does not tell us the daily average or whether the benchmark was met consistently across the eight weeks.",
+          "Количество сохранений достигало 70 в день, что на 40% выше предполагаемого бенчмарка в 50 сохранений в пиковые дни. Это хороший знак того, что новая функция оказалась востребованной. При этом пиковые значения не показывают среднесуточную динамику и то, насколько стабильно выполнялся бенчмарк на протяжении всех восьми недель."
+        ],
+        [
+          "текст 24",
+          "The results show use of the redesigned experience and initial adoption of the feature. They do not yet establish whether people returned more often, visited a drop-off location, or explored other charitable initiatives. Since the redesign launched to all users without an A/B test, we cannot attribute the observed activity entirely to the design changes.",
+          "Эти результаты подтверждают использование обновлённого интерфейса и первичный адопшн новой функции. Но они пока не дают ответа на вопрос, стали ли люди чаще возвращаться на карту, доходить до пунктов приёма или переходить в другие благотворительные инициативы. Кроме того, поскольку редизайн раскатили сразу на всех пользователей без A/B-теста, мы не можем связывать наблюдаемую активность исключительно с изменениями в дизайне."
+        ],
+        [
+          "заг 9",
+          "What I would measure next",
+          "Дальнейшие метрики и шаги"
+        ],
+        [
+          "заг 2 уровня 4",
+          "1 Whether people can find a suitable location",
+          "1 Могут ли люди найти подходящий пункт"
+        ],
+        [
+          "текст 25",
+          "I would measure time to find a suitable location, search abandonment, and actions such as requesting directions or opening contact details, if those events are available. I would also complement the quantitative data with usability sessions to understand whether problems come from the interface, location coverage, or partner information.",
+          "Я бы замерила время поиска подходящей локации, долю прерванных поисков и целевые действия. Например, построение маршрута или открытие контактов, если такие события трекаются. Количественные данные я бы дополнила юзабилити-тестами, чтобы понять, с чем связаны сложности: с интерфейсом, покрытием точек на карте или качеством данных от партнёров."
+        ],
+        [
+          "заг 2 уровня 5",
+          "2 Which filters help people progress",
+          "2 Какие фильтры помогают продвигаться по сценарию"
+        ],
+        [
+          "текст 26",
+          "I would track filter usage alongside location card views and subsequent actions. Before removing a rarely used filter, check whether it serves an important category or a smaller group of users. Low usage alone does not make a filter unnecessary.",
+          "Я бы отслеживала использование фильтров в связке с просмотрами карточек локаций и последующими целевыми действиями. Прежде чем убирать редко используемый фильтр, важно проверить, не закрывает ли он критически важную категорию или потребности небольшой, но значимой группы пользователей. Низкая частота использования сама по себе не делает фильтр лишним."
+        ],
+        [
+          "заг 2 уровня 6",
+          "3 Making the results comparable",
+          "3 Сравнение результатов с изначальными целями"
+        ],
+        [
+          "текст 27",
+          "The eight-week observation period would provide a defined timeframe for evaluating the initial results. I would track reopened saved locations and visits to other initiatives, which would allow me to connect the observed activity to the original product goals.",
+          "Восьминедельный период наблюдения задаёт понятные рамки для оценки первых результатов. Я бы отслеживала повторные открытия сохранённых локаций и переходы в другие благотворительные инициативы. Это позволило бы напрямую связать активность пользователей с исходными продуктовыми целями."
+        ]
+      ]
     }
   ]
 }

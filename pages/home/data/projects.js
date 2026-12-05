@@ -64,7 +64,6 @@ window.portfolioProjects = [
   },
   {
     id: 'recycle-map',
-    soon: true,
     feed: { image: '/projects/avito-charity/recycle-map/covers/feed-cover-324719910-1500x1800.webp', width: 1500, height: 1800 },
     title: 'Recycle things and save our planet',
     description: 'Поиск пункта приёма, фильтры и избранное',

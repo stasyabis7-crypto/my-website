@@ -20,8 +20,8 @@ assert.equal(html.syncToc(source), source);
 
 // Перестановка туда и обратно.
 const moved = html.apply(source, { type: 'moveDown', id: block(source, 'about').id }).source;
-assert.deepEqual(outline(moved).slice(0, 3).map(item => item.htmlId), ['summary', 'problems', 'about']);
-assert.match(moved, /href="#problems"><span>Проблемы<\/span><\/a>\n\s*<a class="btn btn--fill-toc" href="#about">/);
+assert.deepEqual(outline(moved).slice(0, 3).map(item => item.htmlId), ['summary', 'goals', 'about']);
+assert.match(moved, /href="#goals"><span>Задачи<\/span><\/a>\n\s*<a class="btn btn--fill-toc" href="#about">/);
 assert.equal(html.apply(moved, { type: 'moveUp', id: block(moved, 'about').id }).source, source);
 
 // Дублирование и удаление копии.

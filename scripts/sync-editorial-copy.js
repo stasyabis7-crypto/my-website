@@ -5,7 +5,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const spreadsheet = '1ZM9ecNLEQ0Q8GL8j_FzwKSi3lRyiIKDAZ2mjzrfkPKc';
-const tabs = [{ name: 'main page', gid: 0, minimum: 18 }, { name: '1 project', gid: 13097733, minimum: 58 }, { name: '2 project', gid: 2133069706, minimum: 58 }];
+const tabs = [{ name: 'main page', gid: 0, minimum: 18 }, { name: '1 project', gid: 13097733, minimum: 58 }, { name: '2 project', gid: 2133069706, minimum: 58 }, { name: 'Recycle map project', gid: 1867542054, minimum: 50 }];
 
 function parseCSV(source) {
   const rows = [];
@@ -51,10 +51,10 @@ async function loadSnapshot(fetcher = fetch) {
 }
 
 if (require.main === module) loadSnapshot().then(snapshot => {
-  // All three tabs are validated before replacing the local snapshot.
+  // All configured tabs are validated before replacing the local snapshot.
   fs.writeFileSync(path.join(root, 'site/languages/editorial-source.json'), JSON.stringify(snapshot, null, 2) + '\n');
   execFileSync(process.execPath, [path.join(__dirname, 'prepare-editorial-copy.js')], { stdio: 'inherit' });
-  console.log('Editorial copy: fetched all three Google Sheets tabs.');
+  console.log('Editorial copy: fetched all four Google Sheets tabs.');
 }).catch(error => { console.error('Text sync failed; deployment stopped: ' + error.message); process.exitCode = 1; });
 
 module.exports = { parseCSV, loadSnapshot };

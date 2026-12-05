@@ -104,7 +104,7 @@ for (const language of ['ru', 'en']) {
   assert.equal(counter.nodeValue, formatted, language + ': repeated observer notifications must settle');
 }
 const publicFiles = ['index.html', 'about/index.html', 'projects/articles/index.html', 'projects/playground/index.html',
-  'projects/ozon-crm/customer-segments/index.html', 'projects/avito-charity/subscription/index.html'];
+  'projects/ozon-crm/customer-segments/index.html', 'projects/avito-charity/subscription/index.html', 'projects/avito-charity/recycle-map/index.html'];
 for (const file of publicFiles) {
   for (const query of ['', '?lang=ru', '?lang=en', '?lang=invalid']) {
     for (const stored of [undefined, 'ru', 'en']) for (const denied of [false, true]) {
@@ -187,12 +187,12 @@ for (const language of ['ru', 'en']) {
   assert.equal(localized.window.siteLanguage.mediaPair({ image: '/image.webp', video: '/clip.mp4' }).video, '/clip-en.mp4');
 }
 assert.deepEqual(variantPaths('/case/image.webp', 'en'), ['/case/image-en.webp']);
-// The map remains in the repository and feed, but it cannot be opened on production.
+// The published map keeps its position and can be opened from the feed.
 for (const page of [en, ru]) {
   vm.runInNewContext(fs.readFileSync(path.join(root, 'pages/home/data/projects.js'), 'utf8'), { window: page.window });
   const projects = page.window.portfolioProjects;
   assert.deepEqual(Array.from(projects.slice(0, 3), item => item.id), ['customer-segments', 'kind-subscription', 'recycle-map']);
-  assert.equal(projects[2].soon, true);
+  assert.notEqual(projects[2].soon, true);
   assert.equal(projects[1].place.c, 3); assert.equal(projects[2].place.c, 4);
   assert.equal(page.window.siteLanguage.project(projects[0]).title, page.window.siteEditorialCopy['main page:7'][page.html.lang]);
   const grid = { innerHTML: '', querySelectorAll: () => [] };
@@ -201,16 +201,30 @@ for (const page of [en, ru]) {
   });
   const rendered = adapt(parse5.parseFragment(grid.innerHTML));
   const cards = find(rendered, node => node.tagName === 'ARTICLE');
-  assert.equal(find(cards[2], node => node.tagName === 'A').length, 0);
-  assert.equal(find(cards[2], node => hasClass(node, 'feed-card__badge')).length, 1);
+  assert.equal(find(cards[2], node => node.tagName === 'A').length, 2);
+  assert.equal(find(cards[2], node => hasClass(node, 'feed-card__badge')).length, 0);
+  for (const link of find(cards[2], node => node.tagName === 'A')) assert.equal(link.getAttribute('href'), '/projects/avito-charity/recycle-map/');
 }
-assert(fs.existsSync(path.join(root, 'projects/avito-charity/recycle-map/index.html')));
+const recyclingPage = 'projects/avito-charity/recycle-map/index.html';
+for (const language of ['ru', 'en']) {
+  const page = run(recyclingPage, '?lang=' + language);
+  page.callbacks.DOMContentLoaded();
+  const refs = find(page.tree, node => node.nodeType === 1 && node.hasAttribute('data-copy'));
+  for (const node of refs) assert.equal(node.textContent, page.window.siteEditorialCopy[node.getAttribute('data-copy')][language]);
+  const sections = find(page.tree, node => node.tagName === 'SECTION').map(node => node.getAttribute('id'));
+  assert.deepEqual(sections, ['summary', 'about', 'goals', 'problems', 'concepts', 'navigation', 'filters', 'favorites', 'results', 'next']);
+  assert.equal(find(page.tree, node => node.getAttribute?.('href') === '#goals').length, 1);
+  const boundRows = new Set(refs.map(node => Number(node.getAttribute('data-copy').split(':')[1])));
+  for (let row = 2; row <= 50; row++) assert(boundRows.has(row), 'Map copy row ' + row + ' must be present in both languages');
+  if (language === 'en') assert(!textNodes(page.tree).some(value => /[А-Яа-яЁё]/.test(value)), 'Map: untranslated English text');
+}
 const rules = fs.readFileSync(path.join(root, '.htaccess'), 'utf8');
-const redirect = rules.split('\n').find(line => line.includes('(?:avito-charity/)?recycle-map'));
+const redirect = rules.split('\n').find(line => line.trim().startsWith('RewriteRule ^projects/recycle-map/'));
 const pattern = new RegExp(redirect.trim().split(/\s+/)[1]);
-for (const target of ['projects/avito-charity/recycle-map/', 'projects/avito-charity/recycle-map/index.html', 'projects/recycle-map/']) assert(pattern.test(target));
+for (const target of ['projects/recycle-map/', 'projects/recycle-map/index.html']) assert(pattern.test(target));
+assert(!pattern.test('projects/avito-charity/recycle-map/'));
 assert(!pattern.test('projects/avito-charity/recycle-map/covers/cover.webp'));
-assert(redirect.includes('R=302'));
+assert(redirect.includes('/projects/avito-charity/recycle-map/ [R=301'));
 // RU prefers Russian editions; neither language shows redundant badges.
 for (const page of [en, ru]) {
   vm.runInNewContext(fs.readFileSync(path.join(root, 'projects/articles/articles.js'), 'utf8'), { window: page.window });
@@ -326,4 +340,4 @@ if (process.env.LANGUAGE_AUDIT) {
     console.log(file, JSON.stringify([...new Set(values)], null, 2));
   }
 }
-console.log('Languages: Sheets copy, selection and persistence, switch positions, shared English media, direct resumes, hidden map and RU/EN article collections verified.');
+console.log('Languages: Sheets copy, selection and persistence, switch positions, shared English media, direct resumes, published map and RU/EN article collections verified.');

@@ -10,7 +10,7 @@ assert.deepEqual(parseCSV('"component","EN","RU"\r\n"a","Hello, \"\"friend\"\"\n
   ['component', 'EN', 'RU'], ['a', 'Hello, "friend"\nNext line', 'Привет']
 ]);
 assert.throws(() => parseCSV('"unfinished'), /Incomplete/);
-const gids = ['0', '13097733', '2133069706'];
+const gids = ['0', '13097733', '2133069706', '1867542054'];
 function response(rows) {
   return { ok: true, text: async () => rows.map(row => row.map(cell => '"' + (cell || '').replaceAll('"', '""') + '"').join(',')).join('\r\n') };
 }

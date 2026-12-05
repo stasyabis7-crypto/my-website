@@ -42,9 +42,10 @@
   ─── .cg-photo — кадр на всю ширину с крупной фразой поверх; фраза
       стоит на свободном светлом поле кадра: слева внизу, на телефоне —
       внизу ─────────────────────────────────────────────────────────────
-  ─── .cg-item — пункт ряда: крупный номер и текст; в колонках — линия
-      слева, на телефоне — строка с линией сверху. --stat — метрика:
-      число, под ним подпись ────────────────────────────────────────────
+  ─── .cg-item — пункт ряда: крупный номер и текст без разделителей.
+      На телефоне — строка. --stat — метрика:
+      число, под ним подпись. .cg-item__body — пояснение под заголовком
+      пункта: на телефоне номер выровнен с заголовком, пояснение ниже ────
   ─── .cg-result — результат с заголовком: текст слева, сравнение цели и
       факта справа; на телефоне — последовательно. .cg-bars — столбики
       от нулевой базы, значения --bar-value / --bar-max задаются в HTML ───
@@ -194,7 +195,6 @@
   align-items: end;
   align-items: last baseline;
   padding-top: 24px;
-  border-top: 1px solid var(--color-border);
 }
 .cg-item__num {
   grid-column: 1;
@@ -208,6 +208,11 @@
 
 /* Пункт с названием: заголовок и под ним пояснение. */
 .cg-item__text > * + * { margin-top: 8px; }
+.cg-item__body {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin-top: 8px;
+}
 .cg-item--stat .cg-item__num { grid-column: 1 / span 2; }
 .cg-item--stat .cg-item__text { grid-column: 3 / -1; }
 
@@ -264,6 +269,15 @@
 
   /* Пункты одного ряда идут плотнее, чем блоки секции. */
   .case--grid .cg > .cg-item + .cg-item { margin-top: calc(24px - var(--cg-row)); }
+
+  /* У пункта с пояснением число занимает обе строки. Заголовок начинается
+     сверху независимо от переносов; пояснение следует сразу за ним. */
+  .cg-item:has(> .cg-item__body) { align-items: start; }
+  .cg-item:has(> .cg-item__body) > .cg-item__num { grid-row: 1 / span 2; }
+  .cg-item:has(> .cg-item__body) > :is(.cg-item__num, .cg-item__text) {
+    text-box-trim: trim-start;
+    text-box-edge: cap alphabetic;
+  }
 }
 
 /* ─── От 700px: 12 колонок ─── */
@@ -346,7 +360,6 @@
 
   /* Пункт — колонка: крупный номер или число, сразу под ним текст. */
   .cg-item {
-    position: relative;
     align-self: stretch;
     display: flex;
     flex-direction: column;
@@ -355,17 +368,8 @@
     justify-content: flex-start;
     gap: 12px;
     padding: 0;
-    border-top: 0;
   }
-  /* Линия стоит в зазоре, текст пункта остаётся на линии колонки. */
-  .cg-item::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--cg-gap) / -2);
-    border-left: 1px solid var(--color-border);
-  }
+  .cg-item__body { margin-top: 0; }
 }
 
 /* ─── От 1000px: поля шире, у обложки колонка полей рядом с кадром ─── */

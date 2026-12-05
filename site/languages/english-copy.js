@@ -585,6 +585,11 @@ window.siteEnglish = {
       "Наверх": "Back to top"
     },
     "/projects/avito-charity/recycle-map/": {
+      "Карта переработки": "Recycling Map",
+      "Задачи": "Goals",
+      "Просмотров карточек в день": "Location-card views per day",
+      "Сохранений в день": "Location saves per day",
+      "к ориентиру в пиковые дни": "above benchmark on peak days",
       "Карта переработки вещей": "Recycling map",
       "Поиск, выбор и сохранение пунктов приёма вещей в избранное": "Finding and choosing drop-off points and saving them to favourites",
       "Навигация по проекту": "Project navigation",
