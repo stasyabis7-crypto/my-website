@@ -122,6 +122,19 @@
 .cg-text > * + *,
 .cg-intro__text > * + * { margin-top: 16px; }
 
+/* Figma problem banners: one column below 1000px, two + full-width above.
+   Their outer gutters continue to come from the case grid. */
+.cg-banners {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.cg-banners > * { min-width: 0; }
+@media (min-width: 1000px) {
+  .cg-banners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cg-banners > :last-child { grid-column: 1 / -1; }
+}
+
 /* ─── Медиа ─── */
 .cg-figure { margin: 0; }
 .cg-figure > figcaption.text-body { margin-top: 12px; }

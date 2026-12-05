@@ -1,0 +1,120 @@
+/* Figma: 375 / 850 / 1440. Typography stays in styles/typography.css.
+   Mobile: 343×520, artwork 343², copy starts at (24,20).
+   Tablet: 802×350, artwork 350², copy starts at (32,24).
+   Desktop: 680×400 + 1376×400; artwork 293² / 400².
+   Separate grid cells reserve the entire artwork bounds for every language.
+   Minimum heights allow long copy and proportional artwork to grow safely. */
+.case-problem-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(177px, 1fr) auto;
+  min-height: 520px;
+  overflow: clip;
+  background: #f3f4f6;
+  color: #000;
+}
+.case-problem-banner--action { background: #1939fe; color: #fff; }
+.case-problem-banner--stages { background: #2b2b2b; color: #fff; }
+.case-problem-banner__copy {
+  min-width: 0;
+  max-width: 276px;
+  margin: 20px 24px;
+}
+.case-problem-banner__copy > .text-h3 + .text-body { margin-top: 8px; }
+.case-problem-banner__art {
+  width: 100%;
+  aspect-ratio: 1;
+  align-self: end;
+  overflow: clip;
+}
+/* Root attributes and viewBoxes remain the supplied SVG dimensions;
+   only their displayed size follows the square design slot. */
+.case-problem-banner__art > svg { display: block; width: 100%; height: auto; }
+/* Joined arrow contours have no internal tile edges. Keep the pixel silhouette
+   crisp, with a solid pink underlay beneath the complete white contour. */
+.case-problem-banner--action .case-problem-banner__art > svg { shape-rendering: crispEdges; }
+
+@media (min-width: 700px) {
+  .case-problem-banner {
+    grid-template-columns: minmax(0, 1fr) 350px;
+    grid-template-rows: auto;
+    min-height: 350px;
+  }
+  .case-problem-banner__copy { max-width: 303px; margin: 24px 32px; }
+  .case-problem-banner--action .case-problem-banner__copy { max-width: 287px; }
+  .case-problem-banner--stages .case-problem-banner__copy { max-width: 313px; }
+}
+@media (min-width: 1000px) {
+  .case-problem-banner {
+    grid-template-columns: minmax(0, 1fr) min(43.088235%, 293px);
+    min-height: 400px;
+  }
+  .case-problem-banner__copy { max-width: 364px; margin-right: 0; }
+  .case-problem-banner__copy .text-body { max-width: 337px; }
+  .case-problem-banner--action .case-problem-banner__copy { max-width: 352px; }
+  .case-problem-banner--action .text-body { max-width: 352px; }
+  .case-problem-banner--stages {
+    grid-template-columns: minmax(0, 1fr) min(43.088235%, 400px);
+  }
+  .case-problem-banner--stages .case-problem-banner__copy { max-width: 556px; }
+  .case-problem-banner--stages .text-body { max-width: 529px; }
+}
+
+/* JS prepares individual pieces only when motion and IO are available.
+   No JS / unsupported IO / reduced motion always shows the complete SVG. */
+.case-problem-banner [data-banner-motion] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.case-problem-banner.is-motion-ready [data-banner-motion] {
+  opacity: 0;
+  transform: scale(.5);
+}
+.case-problem-banner.is-motion-ready :is([data-banner-motion="pop"], [data-banner-motion="pixel"]) {
+  transform: scale(0);
+}
+.case-problem-banner.is-motion-ready [data-banner-motion="star"] { transform: scale(0) rotate(-45deg); }
+.case-problem-banner.is-motion-ready [data-banner-motion="arrow"] { transform: translateX(-20px); }
+.case-problem-banner.is-motion-ready [data-banner-motion="bar"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+.case-problem-banner.is-animated [data-banner-motion] {
+  animation: banner-dot .35s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: calc(var(--banner-delay, 0ms) + var(--piece-delay, 0ms));
+}
+.case-problem-banner.is-animated [data-banner-motion="pop"] { animation-name: banner-pop; animation-duration: .45s; }
+.case-problem-banner.is-animated [data-banner-motion="pixel"] { animation-name: banner-pixel; }
+.case-problem-banner.is-animated [data-banner-motion="arrow"] { animation-name: banner-arrow; animation-duration: .4s; }
+.case-problem-banner.is-animated [data-banner-motion="star"] { animation-name: banner-star; animation-duration: .4s; }
+.case-problem-banner.is-animated [data-banner-motion="bar"] { animation-name: banner-bar; animation-duration: .4s; }
+.case-problem-banner--stages.is-animated [data-banner-motion="dot"] { animation-duration: .3s; }
+@keyframes banner-dot { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes banner-pop {
+  0% { opacity: 0; transform: scale(0); }
+  75% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes banner-pixel { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@keyframes banner-arrow { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes banner-star { from { opacity: 0; transform: scale(0) rotate(-45deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes banner-bar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .case-problem-banner.is-motion-ready [data-banner-motion],
+  .case-problem-banner.is-animated [data-banner-motion] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+@media print {
+  .case-problem-banner.is-motion-ready [data-banner-motion],
+  .case-problem-banner.is-animated [data-banner-motion] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}

@@ -118,6 +118,8 @@ const assets = [
   'components/case-cards/case-cards.css',
   'components/case-cards/case-cards.js',
   'components/case-grid/case-grid.css',
+  'components/case-problem-banners/case-problem-banners.css',
+  'components/case-problem-banners/case-problem-banners.js',
   'components/case-slideshow/case-slideshow.css',
   'components/case-slideshow/case-slideshow.js',
   'components/case-lightbox/case-lightbox.css',
