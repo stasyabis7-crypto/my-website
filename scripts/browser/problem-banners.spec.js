@@ -127,6 +127,7 @@ test('pixel arrow has no seams between adjoining white or pink tiles', async ({ 
     if (motion === 'no-preference') {
       await expect(banner).toHaveClass(/is-animated/);
       await expect.poll(() => banner.evaluate(node => node.getAnimations({ subtree: true })
+        .filter(animation => !animation.id.startsWith('banner-idle-'))
         .every(animation => animation.playState === 'finished'))).toBe(true);
     }
     const png = await banner.locator('svg').screenshot({ path: test.info().outputPath(`arrow-${width}-${motion}.png`) });
@@ -196,14 +197,144 @@ test('scroll triggers once at 30%, preserves artwork and respects the per-card d
   const intact = await cards.evaluateAll((nodes, originals) => nodes.every((node, index) => {
     const svg = node.querySelector('svg');
     const expected = new DOMParser().parseFromString(originals[index], 'image/svg+xml').documentElement;
-    const geometry = art => Array.from(art.querySelectorAll('path, circle, rect'), shape =>
-      shape.tagName + Array.from(shape.attributes).filter(attr => !['style', 'data-banner-motion'].includes(attr.name))
+    const geometry = art => Array.from(art.querySelectorAll('path:not([data-banner-repeat]), circle:not([data-banner-repeat]), rect:not([data-banner-repeat])'), shape =>
+      shape.tagName + Array.from(shape.attributes).filter(attr => attr.name !== 'style' && !attr.name.startsWith('data-banner-'))
         .map(attr => attr.name + '=' + attr.value).sort().join(';')).sort();
     return svg.getAttribute('viewBox') === expected.getAttribute('viewBox') &&
       svg.getAttribute('width') === expected.getAttribute('width') && svg.getAttribute('height') === expected.getAttribute('height') &&
       JSON.stringify(geometry(svg)) === JSON.stringify(geometry(expected));
   }), original);
   expect(intact, 'all source shape attributes, fills, viewBoxes and root dimensions survive animation grouping').toBe(true);
+});
+
+test('cluster crossfades paired circles between complete 3x3 positions above a full gray grid', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('http://problem-banners.test/?lang=ru');
+  const banner = page.locator('[data-problem-banner="segments"]');
+  await banner.scrollIntoViewIfNeeded();
+  await expect(banner).toHaveClass(/is-animated/);
+  const result = await banner.evaluate(node => {
+    const animations = node.getAnimations({ subtree: true });
+    animations.forEach(animation => { animation.pause(); if (!animation.id) animation.currentTime = 2000; });
+    function sample(time) {
+      animations.filter(animation => animation.id).forEach(animation => { animation.currentTime = 1190 + time; });
+      const banks = Array.from(node.querySelectorAll('[data-banner-idle^="cluster-"]'), bank =>
+        Array.from(bank.children, dot => ({ opacity: Number(getComputedStyle(dot).opacity),
+          x: dot.cx.baseVal.value + new DOMMatrix(getComputedStyle(bank).transform).m41,
+          y: dot.cy.baseVal.value + new DOMMatrix(getComputedStyle(bank).transform).m42 })));
+      return banks;
+    }
+    return { gray: node.querySelectorAll('circle[r="2.5"]').length,
+      initial: sample(0), midpoint: sample(1000), relocated: sample(2200) };
+  });
+  expect(result.gray).toBe(64);
+  for (let index = 0; index < 9; index++) {
+    expect(result.midpoint[0][index].opacity + result.midpoint[1][index].opacity).toBeCloseTo(1, 3);
+  }
+  const old = result.initial.flat().filter(dot => dot.opacity > .99);
+  const current = result.relocated.flat().filter(dot => dot.opacity > .99);
+  expect(old).toHaveLength(9);
+  expect(current).toHaveLength(9);
+  const xs = [...new Set(current.map(dot => dot.x))].sort((a, b) => a - b);
+  const ys = [...new Set(current.map(dot => dot.y))].sort((a, b) => a - b);
+  expect(xs).toHaveLength(3); expect(ys).toHaveLength(3);
+  expect(xs[1] - xs[0]).toBe(31); expect(xs[2] - xs[1]).toBe(31);
+  expect(ys[1] - ys[0]).toBe(31); expect(ys[2] - ys[1]).toBe(31);
+  expect(current.map(dot => [dot.x, dot.y])).not.toEqual(old.map(dot => [dot.x, dot.y]));
+});
+
+test('moving blue circles cover gray dots in both animation layers, including the bottom grid row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('http://problem-banners.test/?lang=ru');
+  const banner = page.locator('[data-problem-banner="segments"]');
+  await banner.scrollIntoViewIfNeeded();
+  await expect(banner).toHaveClass(/is-animated/);
+  for (const active of ['cluster-primary', 'cluster-secondary']) {
+    await banner.evaluate((node, active) => {
+      node.getAnimations({ subtree: true }).forEach(animation => {
+        animation.pause();
+        if (animation.id) {
+          const target = animation.effect.target;
+          const value = target.tagName === 'g' ? { transform: 'translate(31px, 62px)' }
+            : { opacity: target.parentElement.getAttribute('data-banner-idle') === active ? 1 : 0 };
+          animation.effect.setKeyframes([{ ...value, offset: 0 }, { ...value, offset: 1 }]);
+        }
+        animation.currentTime = 3000;
+      });
+    }, active);
+    const png = await banner.locator('svg').screenshot();
+    const colors = await page.evaluate(async data => {
+      const image = new Image(); image.src = data; await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+      const scale = canvas.width / 293;
+      return [194, 225, 256].flatMap(y => [194, 225, 256].map(x =>
+        Array.from(context.getImageData(Math.round(x * scale), Math.round(y * scale), 1, 1).data).slice(0, 3)));
+    }, 'data:image/png;base64,' + png.toString('base64'));
+    expect(colors, active + ': no gray pinholes in opaque blue circles').toEqual(Array(9).fill([25, 57, 254]));
+  }
+});
+
+test('only loose arrow pixels fade; complete snowflakes rotate at independent speeds', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('http://problem-banners.test/?lang=ru');
+  await page.locator('[data-problem-banner="action"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-problem-banner="stages"]').scrollIntoViewIfNeeded();
+  const loops = await page.locator('.cg-banners').evaluate(node =>
+    node.getAnimations({ subtree: true }).filter(animation => animation.id).map(animation => ({
+      type: animation.effect.target.getAttribute('data-banner-idle'),
+      tag: animation.effect.target.tagName,
+      duration: animation.effect.getTiming().duration,
+      delay: animation.effect.getTiming().delay,
+      infinite: animation.effect.getTiming().iterations === Infinity,
+      frames: animation.effect.getKeyframes().map(frame => ({ opacity: frame.opacity, transform: frame.transform })),
+    })));
+  const pixels = loops.filter(loop => loop.type === 'pixel');
+  const stars = loops.filter(loop => loop.type === 'star');
+  expect(pixels).toHaveLength(6); expect(stars).toHaveLength(3);
+  expect(pixels.every(loop => loop.tag === 'rect' && loop.infinite && loop.frames.some(frame => frame.opacity === '0'))).toBe(true);
+  expect(stars.every(loop => loop.tag === 'g' && loop.infinite && loop.frames.some(frame => /360deg/.test(frame.transform)))).toBe(true);
+  expect(new Set(pixels.map(loop => loop.duration)).size).toBeGreaterThan(1);
+  expect(new Set(stars.map(loop => loop.duration)).size).toBeGreaterThan(1);
+  expect(new Set(stars.map(loop => loop.delay)).size).toBe(3);
+});
+
+test('ambient motion pauses offscreen and in hidden tabs, then resumes without restarting', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('http://problem-banners.test/?lang=ru');
+  const banner = page.locator('[data-problem-banner="segments"]');
+  await banner.scrollIntoViewIfNeeded();
+  await expect(banner).toHaveClass(/is-animated/);
+  const states = () => banner.evaluate(node => node.getAnimations({ subtree: true }).filter(animation => animation.id)
+    .map(animation => ({ time: animation.currentTime, state: animation.playState })));
+  await expect.poll(async () => (await states()).every(animation => animation.state === 'running')).toBe(true);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(async () => (await states()).every(animation => animation.state === 'paused')).toBe(true);
+  const paused = await states();
+  await page.waitForTimeout(180);
+  expect(await states()).toEqual(paused);
+  await banner.scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await states()).every(animation => animation.state === 'running')).toBe(true);
+  await page.waitForTimeout(150);
+  expect((await states())[0].time).toBeGreaterThan(paused[0].time + 80);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect.poll(async () => (await states()).every(animation => animation.state === 'paused')).toBe(true);
+  const hidden = await states();
+  await page.waitForTimeout(180);
+  expect(await states()).toEqual(hidden);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: false, configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect.poll(async () => (await states()).every(animation => animation.state === 'running')).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(async () => (await states()).length).toBe(0);
+  await expect(banner.locator('[data-banner-repeat]')).toHaveCount(0);
+  await expect(banner).not.toHaveClass(/is-motion-ready/);
 });
 
 test('complete artwork remains visible without motion, IntersectionObserver or JavaScript', async ({ browser }) => {

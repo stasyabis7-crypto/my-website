@@ -45,6 +45,15 @@
 <circle cx="38.5" cy="193.5" r="2.5" fill="#CED2D7"/>
 <circle cx="100.5" cy="193.5" r="2.5" fill="#CED2D7"/>
 <circle cx="131.5" cy="193.5" r="2.5" fill="#CED2D7"/>
+<circle cx="162.5" cy="131.5" r="2.5" fill="#CED2D7"/>
+<circle cx="193.5" cy="131.5" r="2.5" fill="#CED2D7"/>
+<circle cx="224.5" cy="131.5" r="2.5" fill="#CED2D7"/>
+<circle cx="162.5" cy="162.5" r="2.5" fill="#CED2D7"/>
+<circle cx="193.5" cy="162.5" r="2.5" fill="#CED2D7"/>
+<circle cx="224.5" cy="162.5" r="2.5" fill="#CED2D7"/>
+<circle cx="162.5" cy="193.5" r="2.5" fill="#CED2D7"/>
+<circle cx="193.5" cy="193.5" r="2.5" fill="#CED2D7"/>
+<circle cx="224.5" cy="193.5" r="2.5" fill="#CED2D7"/>
 <circle cx="163" cy="163" r="10" fill="#1939FE"/>
 <circle cx="194" cy="163" r="10" fill="#1939FE"/>
 <circle cx="225" cy="163" r="10" fill="#1939FE"/>

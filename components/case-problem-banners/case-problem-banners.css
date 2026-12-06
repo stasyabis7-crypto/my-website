@@ -66,6 +66,12 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+.case-problem-banner [data-banner-idle] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.case-problem-banner [data-banner-idle="cluster-secondary"] > circle { opacity: 0; }
+.case-problem-banner.is-animated.is-motion-paused [data-banner-motion] { animation-play-state: paused; }
 .case-problem-banner.is-motion-ready [data-banner-motion] {
   opacity: 0;
   transform: scale(.5);
