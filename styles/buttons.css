@@ -58,6 +58,9 @@
     .btn--fill-bare   без заливки, цвет текста — стрелки прокрутки
                       строки тегов (components/chip-scroller).
 
+    .btn--fill-magnet прозрачный захват векторного магнита: без изменения
+                      картинки на hover/active, общая высота 44px.
+
     .btn--fill-nav    пункт меню сайта (Статьи/Посты) в хедере:
                       без заливки, только текст.
 
@@ -249,6 +252,29 @@
 .btn--fill-white {
   background: #fff;
   color: #101014;
+}
+
+/* A movable illustration is still an accessible action control. Its SVG is
+   the artwork; the transparent hit area keeps the common control dimensions. */
+.btn.btn--fill-magnet {
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+  border-radius: 8px;
+  cursor: grab;
+  transition: none;
+}
+.btn.btn--fill-magnet:hover,
+.btn.btn--fill-magnet:active {
+  opacity: 1;
+  transform: none;
+  scale: 1;
+}
+.btn.btn--fill-magnet:active { cursor: grabbing; }
+.btn.btn--fill-magnet:focus-visible,
+.btn.btn--fill-magnet[aria-pressed="true"] {
+  outline: 1px dashed currentColor;
+  outline-offset: calc((var(--magnet-size, var(--button-height)) - var(--button-height)) / 2 + 2px);
 }
 
 /* Frosted-glass square (cover action): the cover shows through heavily

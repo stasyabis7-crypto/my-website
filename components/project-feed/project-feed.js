@@ -101,8 +101,8 @@
     return { c: preset.c, r: preset.r + Math.floor(index / PATTERN.length) * ROWS, big: preset.big };
   }
 
-  function item(index, inner, stubbed) {
-    var place = cell(index);
+  function item(index, inner, stubbed, placement) {
+    var place = placement || cell(index);
     return '<li class="project-feed__item' + (place.big ? ' project-feed__item--big' : '') +
       (stubbed ? ' project-feed__item--stub" aria-hidden="true' : '') + '"' +
       ' style="--feed-col:' + place.c + ';--feed-row:' + place.r + '">' + inner + '</li>';
@@ -139,6 +139,10 @@
 
   var cards = projects.map(card);
   for (var i = 0; i < (window.portfolioFeedStubs || 0); i++) cards.push(stub(projects.length + i));
+  if (window.portfolioFridge && window.fridgeMagnets) {
+    cards.push(item(cards.length, window.fridgeMagnets.markup(), false, window.portfolioFridge.place));
+  }
   grid.innerHTML = cards.join('');
   watchVideos();
+  if (window.fridgeMagnets) window.fridgeMagnets.mount(grid);
 })();

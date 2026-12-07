@@ -25,6 +25,9 @@
 Один раз установить `npm install` и WebP-кодировщик (`brew install webp` на macOS,
 `sudo apt-get install webp` на Linux). Из корня: `npm run dev`, затем открыть
 `http://localhost:8000/`. Этот режим запускает сервер и автоматический импорт PNG.
+Общий холодильник с магнитами использует локальное сохраняемое хранилище;
+его устройство и подключение базы Hostinger —
+[components/fridge-magnets/README.md](components/fridge-magnets/README.md).
 Стенд типографики: `http://localhost:8000/dev/previews/`.
 
 Админка для контента — `npm run admin`, затем `http://localhost:8010/dev/admin/`:

@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="26 13 549 977" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="enamel" x1="60" y1="100" x2="555" y2="880" gradientUnits="userSpaceOnUse"><stop stop-color="#f2d753"/><stop offset=".3" stop-color="#edcc34"/><stop offset=".65" stop-color="#e8bf1b"/><stop offset="1" stop-color="#cfa914"/></linearGradient>
+    <!-- Every glaze covers the same rounded door. Opacity fades inside the
+         gradients, so no polygon ends or diagonal cuts are visible. -->
+    <linearGradient id="left-glaze" x1="34" y1="500" x2="140" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8d057" stop-opacity=".12"/>
+      <stop offset=".22" stop-color="#fff4a8" stop-opacity=".76"/>
+      <stop offset=".45" stop-color="#fff8bd" stop-opacity=".53"/>
+      <stop offset=".72" stop-color="#fff3a0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff3a0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="right-glaze" x1="448" y1="500" x2="564" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#88690b" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#88690b" stop-opacity=".035"/>
+      <stop offset=".8" stop-color="#80620a" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#735c0a" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="top-glaze" x1="300" y1="20" x2="300" y2="135" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff6ba" stop-opacity=".24"/>
+      <stop offset=".22" stop-color="#fffbd2" stop-opacity=".64"/>
+      <stop offset=".42" stop-color="#fff9bc" stop-opacity=".48"/>
+      <stop offset=".7" stop-color="#fff5a4" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#fff5a4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="face-light" cx="0" cy="0" r="1" gradientTransform="translate(230 340) rotate(72) scale(650 440)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe54c" stop-opacity=".3"/><stop offset="1" stop-color="#ffe54c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottom-glaze" x1="300" y1="820" x2="300" y2="976" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#99720a" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#99720a" stop-opacity=".025"/>
+      <stop offset=".7" stop-color="#98700a" stop-opacity=".15"/>
+      <stop offset=".9" stop-color="#98700a" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff1a0" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="side-glint" x1="60" y1="60" x2="60" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffbd3" stop-opacity="0"/>
+      <stop offset=".1" stop-color="#fffbd3" stop-opacity=".42"/>
+      <stop offset=".58" stop-color="#fffbd3" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#fffbd3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottom-glint" x1="80" y1="950" x2="520" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff2ac" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#fff2ac" stop-opacity=".21"/>
+      <stop offset=".5" stop-color="#fff2ac" stop-opacity=".27"/>
+      <stop offset=".8" stop-color="#fff2ac" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#fff2ac" stop-opacity="0"/>
+    </linearGradient>
+    <!-- One matte metal finish shared by the handle and nameplate. -->
+    <linearGradient id="matte-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#878f88"/>
+      <stop offset=".12" stop-color="#dce1da"/>
+      <stop offset=".28" stop-color="#fbfcf5"/>
+      <stop offset=".46" stop-color="#d4dbd2"/>
+      <stop offset=".63" stop-color="#b8c2b7"/>
+      <stop offset=".79" stop-color="#d5ded2"/>
+      <stop offset="1" stop-color="#899487"/>
+    </linearGradient>
+    <linearGradient id="chrome" href="#matte-metal" x1="220" y1="329" x2="220" y2="373" gradientUnits="userSpaceOnUse"/>
+    <linearGradient id="grip-light" x1="106" y1="351" x2="153" y2="351" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".46"/>
+      <stop offset=".66" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="grip-shade" x1="106" y1="351" x2="153" y2="351" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#536251" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#536251" stop-opacity=".25"/>
+      <stop offset=".66" stop-color="#536251" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#536251" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="handle-tip" cx="0" cy="0" r="1" gradientTransform="translate(339 349) scale(7 23)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="handle-outline" d="M116 329C108 331 105 338 105 351C105 364 108 371 116 373H138C145 373 148 370 154 370H324C335 370 342 363 342 351C342 339 335 332 324 332H154C148 332 145 329 138 329Z"/>
+    <clipPath id="handle-clip"><use href="#handle-outline"/></clipPath>
+    <filter id="door-bevel" x="0" y="0" width="600" height="1000" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="rounded-edge"/>
+      <feOffset in="rounded-edge" dx="-3" dy="-4" result="shade-offset"/>
+      <feComposite in="SourceAlpha" in2="shade-offset" operator="out" result="shade-edge"/>
+      <feFlood flood-color="#84610e" flood-opacity=".34"/>
+      <feComposite in2="shade-edge" operator="in" result="inner-shade"/>
+      <feOffset in="rounded-edge" dx="3" dy="4" result="light-offset"/>
+      <feComposite in="SourceAlpha" in2="light-offset" operator="out" result="light-edge"/>
+      <feFlood flood-color="#fff8c4" flood-opacity=".66"/>
+      <feComposite in2="light-edge" operator="in" result="inner-light"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner-shade"/><feMergeNode in="inner-light"/></feMerge>
+    </filter>
+    <filter id="handle-shadow" x="88" y="316" width="272" height="77" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx=".8" dy="3" stdDeviation="2.6" flood-color="#6c5008" flood-opacity=".22"/>
+    </filter>
+    <filter id="soft-glaze" filterUnits="userSpaceOnUse" x="25" y="10" width="550" height="980"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <path id="door-surface" d="M127 13H474C543 13 575 46 575 115V888C575 958 544 990 475 990H126C57 990 26 958 26 888V115C26 46 58 13 127 13Z"/>
+    <clipPath id="door-clip"><use href="#door-surface"/></clipPath>
+    <radialGradient id="name-face" cx=".27" cy=".2" r=".95">
+      <stop stop-color="#dbe1d6"/>
+      <stop offset=".5" stop-color="#ced7c9"/>
+      <stop offset="1" stop-color="#c0cabe"/>
+    </radialGradient>
+    <linearGradient id="name-side" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b3beb2"/><stop offset="1" stop-color="#9fab9f"/>
+    </linearGradient>
+    <filter id="name-bevel" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="glyph-height"/>
+      <feDiffuseLighting in="glyph-height" surfaceScale="1.25" diffuseConstant="1.08" lighting-color="#fff" result="diffuse-light">
+        <feDistantLight azimuth="225" elevation="60"/>
+      </feDiffuseLighting>
+      <feComposite in="diffuse-light" in2="SourceAlpha" operator="in" result="diffuse-face"/>
+      <feComposite in="SourceGraphic" in2="diffuse-face" operator="arithmetic" k1=".34" k2=".66" k3="0" k4="0" result="lit-face"/>
+      <feSpecularLighting in="glyph-height" surfaceScale="1.25" specularConstant=".11" specularExponent="8" lighting-color="#f8fbf2" result="soft-reflection">
+        <feDistantLight azimuth="225" elevation="60"/>
+      </feSpecularLighting>
+      <feComposite in="soft-reflection" in2="SourceAlpha" operator="in" result="reflection-face"/>
+      <feBlend in="lit-face" in2="reflection-face" mode="screen" result="finished-face"/>
+      <feComposite in="finished-face" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <path id="name-glyph-0" d="M153.49 156.07Q148.73 156.07 145.26 154.59Q141.78 153.1 139.82 150.58L144.02 146.78Q145.82 148.74 148.14 149.8Q150.46 150.86 153.54 150.86Q156.23 150.86 157.86 149.97Q159.48 149.07 159.48 147.22Q159.48 145.66 158.39 145.1Q157.3 144.54 155.5 144.26L150.86 143.53Q149.06 143.25 147.36 142.72Q145.65 142.18 144.33 141.23Q143.02 140.28 142.23 138.8Q141.45 137.31 141.45 135.18Q141.45 130.65 144.84 128.24Q148.22 125.83 154.16 125.83Q158.36 125.83 161.3 127.01Q164.24 128.18 166.14 130.31L162.39 134.46Q161.16 133.11 159.12 132.08Q157.07 131.04 153.94 131.04Q148.45 131.04 148.45 134.46Q148.45 136.02 149.57 136.61Q150.69 137.2 152.48 137.48L157.07 138.21Q158.92 138.49 160.63 139.02Q162.34 139.55 163.65 140.5Q164.97 141.46 165.75 142.91Q166.54 144.37 166.54 146.5Q166.54 150.98 163.09 153.52Q159.65 156.07 153.49 156.07Z"/>
+    <path id="name-glyph-1" d="M192.16 155.4Q188.02 155.4 186.06 153.22Q184.1 151.03 184.1 147.56V132.16H175.7V126.5H181.41Q183.14 126.5 183.87 125.8Q184.6 125.1 184.6 123.31V116.31H191.26V126.5H203.02V132.16H191.26V149.74H203.02V155.4Z"/>
+    <path id="name-glyph-2" d="M237.44 155.4Q234.81 155.4 233.38 154.08Q231.95 152.77 231.67 150.42H231.39Q230.61 153.1 228.31 154.59Q226.02 156.07 222.66 156.07Q218.29 156.07 215.71 153.78Q213.14 151.48 213.14 147.39Q213.14 138.66 225.96 138.66H231.06V136.75Q231.06 134.01 229.71 132.61Q228.37 131.21 225.34 131.21Q222.6 131.21 220.92 132.27Q219.24 133.34 218.06 135.02L213.98 131.54Q215.32 129.14 218.32 127.48Q221.31 125.83 226.07 125.83Q231.78 125.83 235 128.49Q238.22 131.15 238.22 136.42V150.02H241.64V155.4ZM225.06 151.14Q227.64 151.14 229.35 149.94Q231.06 148.74 231.06 146.66V142.8H226.13Q220.25 142.8 220.25 146.5V147.62Q220.25 149.35 221.54 150.25Q222.82 151.14 225.06 151.14Z"/>
+    <path id="name-glyph-3" d="M263.29 156.07Q258.53 156.07 255.06 154.59Q251.58 153.1 249.62 150.58L253.82 146.78Q255.62 148.74 257.94 149.8Q260.26 150.86 263.34 150.86Q266.03 150.86 267.66 149.97Q269.28 149.07 269.28 147.22Q269.28 145.66 268.19 145.1Q267.1 144.54 265.3 144.26L260.66 143.53Q258.86 143.25 257.16 142.72Q255.45 142.18 254.13 141.23Q252.82 140.28 252.03 138.8Q251.25 137.31 251.25 135.18Q251.25 130.65 254.64 128.24Q258.02 125.83 263.96 125.83Q268.16 125.83 271.1 127.01Q274.04 128.18 275.94 130.31L272.19 134.46Q270.96 133.11 268.92 132.08Q266.87 131.04 263.74 131.04Q258.25 131.04 258.25 134.46Q258.25 136.02 259.37 136.61Q260.49 137.2 262.28 137.48L266.87 138.21Q268.72 138.49 270.43 139.02Q272.14 139.55 273.45 140.5Q274.77 141.46 275.55 142.91Q276.34 144.37 276.34 146.5Q276.34 150.98 272.89 153.52Q269.45 156.07 263.29 156.07Z"/>
+    <path id="name-glyph-4" d="M307.9 126.5H315.18L301.34 160.55Q300.17 163.52 298.21 165.06Q296.25 166.6 292.66 166.6H287.4V160.94H294.29L296.47 155.12L284.82 126.5H292.44L296.86 138.6L299.94 147.78H300.34L303.42 138.6Z"/>
+    <path id="name-glyph-5" d="M347.24 155.4Q344.61 155.4 343.18 154.08Q341.75 152.77 341.47 150.42H341.19Q340.41 153.1 338.11 154.59Q335.82 156.07 332.46 156.07Q328.09 156.07 325.51 153.78Q322.94 151.48 322.94 147.39Q322.94 138.66 335.76 138.66H340.86V136.75Q340.86 134.01 339.51 132.61Q338.17 131.21 335.14 131.21Q332.4 131.21 330.72 132.27Q329.04 133.34 327.86 135.02L323.78 131.54Q325.12 129.14 328.12 127.48Q331.11 125.83 335.87 125.83Q341.58 125.83 344.8 128.49Q348.02 131.15 348.02 136.42V150.02H351.44V155.4ZM334.86 151.14Q337.44 151.14 339.15 149.94Q340.86 148.74 340.86 146.66V142.8H335.93Q330.05 142.8 330.05 146.5V147.62Q330.05 149.35 331.34 150.25Q332.62 151.14 334.86 151.14Z"/>
+    <path id="name-glyph-6" d="M360.26 113.96H367.43V131.6H367.82Q369 128.97 371.04 127.4Q373.09 125.83 376.45 125.83Q378.91 125.83 380.96 126.76Q383 127.68 384.46 129.56Q385.91 131.43 386.7 134.29Q387.48 137.14 387.48 140.95Q387.48 144.76 386.7 147.62Q385.91 150.47 384.46 152.35Q383 154.22 380.96 155.15Q378.91 156.07 376.45 156.07Q373.09 156.07 371.04 154.5Q369 152.94 367.82 150.3H367.43V155.4H360.26ZM373.42 150.36Q376.56 150.36 378.27 148.46Q379.98 146.55 379.98 143.25V138.66Q379.98 135.35 378.27 133.45Q376.56 131.54 373.42 131.54Q370.96 131.54 369.2 132.75Q367.43 133.95 367.43 136.42V145.49Q367.43 147.95 369.2 149.16Q370.96 150.36 373.42 150.36Z"/>
+    <path id="name-glyph-7" d="M411.59 122.02Q409.07 122.02 408.04 120.96Q407 119.9 407 118.38V117.04Q407 115.53 408.04 114.46Q409.07 113.4 411.59 113.4Q414.11 113.4 415.15 114.46Q416.18 115.53 416.18 117.04V118.38Q416.18 119.9 415.15 120.96Q414.11 122.02 411.59 122.02ZM398.49 149.74H408.01V132.16H398.49V126.5H415.18V149.74H424.02V155.4H398.49Z"/>
+    <path id="name-glyph-8" d="M446.29 156.07Q441.53 156.07 438.06 154.59Q434.58 153.1 432.62 150.58L436.82 146.78Q438.62 148.74 440.94 149.8Q443.26 150.86 446.34 150.86Q449.03 150.86 450.66 149.97Q452.28 149.07 452.28 147.22Q452.28 145.66 451.19 145.1Q450.1 144.54 448.3 144.26L443.66 143.53Q441.86 143.25 440.16 142.72Q438.45 142.18 437.13 141.23Q435.82 140.28 435.03 138.8Q434.25 137.31 434.25 135.18Q434.25 130.65 437.64 128.24Q441.02 125.83 446.96 125.83Q451.16 125.83 454.1 127.01Q457.04 128.18 458.94 130.31L455.19 134.46Q453.96 133.11 451.92 132.08Q449.87 131.04 446.74 131.04Q441.25 131.04 441.25 134.46Q441.25 136.02 442.37 136.61Q443.49 137.2 445.28 137.48L449.87 138.21Q451.72 138.49 453.43 139.02Q455.14 139.55 456.45 140.5Q457.77 141.46 458.55 142.91Q459.34 144.37 459.34 146.5Q459.34 150.98 455.89 153.52Q452.45 156.07 446.29 156.07Z"/>
+  </defs>
+  <!-- One enamel silhouette with an inset bevel, on transparency. -->
+  <g filter="url(#door-bevel)">
+  <use href="#door-surface" fill="url(#enamel)"/>
+  <use href="#door-surface" fill="url(#face-light)"/>
+  <use href="#door-surface" fill="url(#left-glaze)"/>
+  <use href="#door-surface" fill="url(#right-glaze)"/>
+  <use href="#door-surface" fill="url(#top-glaze)"/>
+  <use href="#door-surface" fill="url(#bottom-glaze)"/>
+  <g clip-path="url(#door-clip)">
+    <path d="M81 63C66 83 62 105 62 148V834" stroke="url(#side-glint)" stroke-width="12" stroke-linecap="round" filter="url(#soft-glaze)"/>
+    <path d="M85 947C136 963 211 966 300 966C391 966 467 963 518 947" stroke="url(#bottom-glint)" stroke-width="3" stroke-linecap="round" filter="url(#soft-glaze)"/>
+  </g>
+  </g>
+  <!-- Individual cast metal letters: shallow solid sidewall and a rounded
+       face lit from its own contour. No cast shadow or shared reflection band. -->
+  <g id="fridge-name">
+    <g data-metal-letter="s">
+      <use href="#name-glyph-0" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-0" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="t">
+      <use href="#name-glyph-1" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-1" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="a">
+      <use href="#name-glyph-2" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-2" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="s">
+      <use href="#name-glyph-3" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-3" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="y">
+      <use href="#name-glyph-4" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-4" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="a">
+      <use href="#name-glyph-5" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-5" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="b">
+      <use href="#name-glyph-6" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-6" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="i">
+      <use href="#name-glyph-7" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-7" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+    <g data-metal-letter="s">
+      <use href="#name-glyph-8" x=".4" y=".8" fill="url(#name-side)" stroke="url(#name-side)" stroke-width=".15" stroke-linejoin="round"/>
+      <use href="#name-glyph-8" fill="url(#name-face)" stroke="url(#name-face)" stroke-width=".35" stroke-linejoin="round" filter="url(#name-bevel)"/>
+    </g>
+  </g>
+  <!-- The handle is a single continuous profile. Reflection and machining
+       grooves follow that profile rather than separate overlaid plates. -->
+  <g filter="url(#handle-shadow)">
+    <use href="#handle-outline" fill="url(#chrome)"/>
+    <use href="#handle-outline" fill="url(#handle-tip)"/>
+    <g clip-path="url(#handle-clip)" stroke-linecap="round">
+      <path d="M106 335H153M106 342H153M106 349H153M106 356H153M106 363H153M106 370H153" stroke="url(#grip-shade)" stroke-width=".8"/>
+      <path d="M106 334H153M106 341H153M106 348H153M106 355H153M106 362H153M106 369H153" stroke="url(#grip-light)" stroke-width=".7"/>
+    </g>
+  </g>
+</svg>

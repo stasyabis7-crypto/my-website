@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-const { spawn } = require('node:child_process');
 const path = require('node:path');
+const { createDevServer } = require('./dev-server');
 const { prepareImages, watchImages } = require('./prepare-images');
 try { prepareImages(); } catch (error) { console.error(error.message); process.exit(1); }
 const watcher = watchImages();
@@ -14,9 +14,13 @@ languageWatcher.on('all', (_event, file) => {
   clearTimeout(languageTimer);
   languageTimer = setTimeout(() => { try { prepareLanguageAssets(); } catch (error) { console.error(error.message); } }, 300);
 });
-const server = spawn('python3', ['-m', 'http.server', process.env.PORT || '8000', '--bind', '127.0.0.1'], {
-  cwd: path.resolve(__dirname, '..'), stdio: 'inherit'
+const server = createDevServer(path.resolve(__dirname, '..'), process.env.FRIDGE_STATE_FILE);
+server.listen(Number(process.env.PORT || 8000), '127.0.0.1', () => {
+  console.log('Site and shared fridge: http://127.0.0.1:' + server.address().port + '/');
 });
-server.on('error', async error => { console.error(error.message); clearTimeout(languageTimer); await languageWatcher.close(); await watcher.close(); process.exitCode = 1; });
-server.on('exit', async code => { clearTimeout(languageTimer); await languageWatcher.close(); await watcher.close(); process.exitCode = code || 0; });
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, async () => { server.kill(signal); clearTimeout(languageTimer); await languageWatcher.close(); await watcher.close(); });
+async function close() {
+  server.close(); clearTimeout(languageTimer);
+  await languageWatcher.close(); await watcher.close();
+}
+server.on('error', async error => { console.error(error.message); await close(); process.exitCode = 1; });
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, close);

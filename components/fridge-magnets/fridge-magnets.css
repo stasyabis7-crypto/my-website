@@ -1,0 +1,80 @@
+/* The transparent illustration occupies a large 3:4 feed slot. Its controls
+   use the shared DS height; the door around them remains available to scroll. */
+.fridge {
+  --magnet-size: clamp(var(--button-height), 14cqw, 176px);
+  position: relative;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  isolation: isolate;
+  scroll-margin-top: calc(var(--header-h, 80px) + 24px);
+}
+.fridge__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.fridge__illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.fridge__board {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 45%;
+  bottom: 7%;
+}
+.fridge__piece {
+  position: absolute;
+  width: var(--magnet-size);
+  height: var(--magnet-size);
+}
+.fridge__magnet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.fridge__magnet svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: block;
+  width: var(--magnet-size);
+  height: var(--magnet-size);
+  overflow: visible;
+  /* The art outside the standard 44px control remains a real grab target. */
+  pointer-events: auto;
+}
+.fridge__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fridge__message {
+  position: absolute;
+  top: 39%;
+  left: 10%;
+  right: 10%;
+  max-width: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #242012;
+  background: rgb(255 255 255 / .9);
+  pointer-events: none;
+}
+.fridge__message[hidden] { display: none; }

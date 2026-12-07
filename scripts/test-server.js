@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
+const http = require('node:http');
+const { createFridgeHandler } = require('./fridge-store');
 const root = path.resolve(__dirname, '..');
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-apache-'));
 const mac = process.platform === 'darwin';
@@ -17,12 +19,12 @@ if (inventory.error || inventory.status !== 0) {
   throw Error('Apache is required: install the apache2 package on Linux or use system httpd on macOS.');
 }
 const loaded = inventory.stdout;
-const names = ['mpm_event', 'unixd', 'authz_core', 'authz_host', 'mime', 'dir', 'rewrite', 'headers', 'env', 'setenvif', 'log_config'];
+const names = ['mpm_event', 'unixd', 'authz_core', 'authz_host', 'mime', 'dir', 'rewrite', 'headers', 'env', 'setenvif', 'log_config', 'proxy', 'proxy_http'];
 const load = names.filter(name => !loaded.includes('mod_' + name + '.c'))
   .map(name => `LoadModule ${name}_module "${modules}/mod_${name}.so"`).join('\n');
 const port = Number(process.env.TEST_PORT || 8123);
 const country = process.env.TEST_COUNTRY || 'US';
-if (!/^[A-Z]{2}$/.test(country) || !Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid test server settings');
+if (!/^[A-Z]{2}$/.test(country) || !Number.isInteger(port) || port < 1024 || port > 65534) throw Error('Invalid test server settings');
 // macOS privacy protection prevents system Apache reading Documents directly.
 // A disposable public copy also keeps test/config artifacts outside the web root.
 const documentRoot = path.join(directory, 'public');
@@ -40,8 +42,13 @@ if (process.env.TEST_VERSION_ASSETS === '1') {
 }
 const config = path.join(directory, 'httpd.conf');
 const errorLog = path.join(directory, 'error.log');
+// Test Apache routing and CDN files unchanged; proxy only the shared-state
+// endpoint to its local adapter because system Apache has no PHP module.
+const api = http.createServer(createFridgeHandler(path.join(directory, 'fridge-state.json')));
+api.listen(port + 1, '127.0.0.1');
 fs.writeFileSync(config, `
 ServerRoot "${directory}"
+Mutex file:${directory} default
 PidFile "${directory}/httpd.pid"
 Listen 127.0.0.1:${port}
 ServerName localhost
@@ -53,6 +60,9 @@ LogLevel warn
 TypesConfig "${mac ? '/etc/apache2/mime.types' : '/etc/mime.types'}"
 DocumentRoot "${documentRoot}"
 DirectoryIndex index.html
+ProxyPreserveHost On
+ProxyPass /api/fridge.php http://127.0.0.1:${port + 1}/api/fridge.php
+ProxyPassReverse /api/fridge.php http://127.0.0.1:${port + 1}/api/fridge.php
 SetEnvIf Request_URI "." GEOIP_COUNTRY_CODE=${country}
 <Directory "${documentRoot}">
   Options FollowSymLinks
@@ -61,8 +71,10 @@ SetEnvIf Request_URI "." GEOIP_COUNTRY_CODE=${country}
 </Directory>
 `);
 const child = spawn(binary, ['-f', config, '-DFOREGROUND'], { stdio: 'inherit' });
-child.on('error', error => { fs.rmSync(directory, { recursive: true, force: true }); console.error(error.message); process.exitCode = 1; });
+api.on('error', error => { console.error(error.message); child.kill('SIGTERM'); process.exitCode = 1; });
+child.on('error', error => { api.close(); fs.rmSync(directory, { recursive: true, force: true }); console.error(error.message); process.exitCode = 1; });
 child.on('exit', code => {
+  api.close();
   if (code && fs.existsSync(errorLog)) console.error(fs.readFileSync(errorLog, 'utf8').slice(-4000));
   fs.rmSync(directory, { recursive: true, force: true });
   process.exitCode = code || 0;

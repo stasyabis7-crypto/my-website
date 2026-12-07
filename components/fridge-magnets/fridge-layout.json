@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "magnets": [
+    {
+      "id": "a",
+      "letter": "a",
+      "x": 0.02,
+      "y": 0.41,
+      "rotation": -15
+    },
+    {
+      "id": "d",
+      "letter": "d",
+      "x": 0.34,
+      "y": 0.3,
+      "rotation": 11
+    },
+    {
+      "id": "e",
+      "letter": "e",
+      "x": 0.67,
+      "y": 0.45,
+      "rotation": -9
+    },
+    {
+      "id": "g",
+      "letter": "g",
+      "x": 0.98,
+      "y": 0.16,
+      "rotation": 14
+    },
+    {
+      "id": "i",
+      "letter": "i",
+      "x": 0.02,
+      "y": 0.85,
+      "rotation": -13
+    },
+    {
+      "id": "m",
+      "letter": "m",
+      "x": 0.38,
+      "y": 0.65,
+      "rotation": 6
+    },
+    {
+      "id": "k",
+      "letter": "k",
+      "x": 0.93,
+      "y": 0.68,
+      "rotation": -10
+    },
+    {
+      "id": "n",
+      "letter": "n",
+      "x": 0.27,
+      "y": 0.99,
+      "rotation": 12
+    },
+    {
+      "id": "s",
+      "letter": "s",
+      "x": 0.62,
+      "y": 0.94,
+      "rotation": -13
+    },
+    {
+      "id": "t",
+      "letter": "t",
+      "x": 1,
+      "y": 1,
+      "rotation": 14
+    }
+  ]
+}
