@@ -59,15 +59,33 @@
     <linearGradient id="chrome" href="#matte-metal" x1="220" y1="329" x2="220" y2="373" gradientUnits="userSpaceOnUse"/>
     <linearGradient id="grip-light" x1="106" y1="351" x2="153" y2="351" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".25" stop-color="#fff" stop-opacity=".46"/>
-      <stop offset=".66" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".78"/>
+      <stop offset=".66" stop-color="#fff" stop-opacity=".6"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="grip-shade" x1="106" y1="351" x2="153" y2="351" gradientUnits="userSpaceOnUse">
       <stop stop-color="#536251" stop-opacity="0"/>
-      <stop offset=".25" stop-color="#536251" stop-opacity=".25"/>
-      <stop offset=".66" stop-color="#536251" stop-opacity=".18"/>
+      <stop offset=".25" stop-color="#536251" stop-opacity=".44"/>
+      <stop offset=".66" stop-color="#536251" stop-opacity=".36"/>
       <stop offset="1" stop-color="#536251" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="handle-rim-light" x1="109" y1="351" x2="340" y2="351" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#fff" stop-opacity=".58"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="handle-rim-shade" x1="109" y1="351" x2="340" y2="351" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#596356" stop-opacity="0"/>
+      <stop offset=".15" stop-color="#596356" stop-opacity=".42"/>
+      <stop offset=".75" stop-color="#596356" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#596356" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="grip-seam" x1="153" y1="333" x2="153" y2="369" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65705f" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#65705f" stop-opacity=".32"/>
+      <stop offset=".7" stop-color="#65705f" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#65705f" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="handle-tip" cx="0" cy="0" r="1" gradientTransform="translate(340 351) scale(4 15)" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff" stop-opacity=".38"/>
@@ -185,8 +203,11 @@
     <use href="#handle-outline" fill="url(#chrome)"/>
     <use href="#handle-outline" fill="url(#handle-tip)"/>
     <g clip-path="url(#handle-clip)" stroke-linecap="round">
-      <path d="M106 335H153M106 342H153M106 349H153M106 356H153M106 363H153M106 370H153" stroke="url(#grip-shade)" stroke-width=".8"/>
-      <path d="M106 334H153M106 341H153M106 348H153M106 355H153M106 362H153M106 369H153" stroke="url(#grip-light)" stroke-width=".7"/>
+      <path d="M106 335H151M106 342H151M106 349H151M106 356H151M106 363H151M106 370H151" stroke="url(#grip-shade)" stroke-width="1.3"/>
+      <path d="M106 333.9H151M106 340.9H151M106 347.9H151M106 354.9H151M106 361.9H151M106 368.9H151" stroke="url(#grip-light)" stroke-width="1.05"/>
+      <path d="M151.5 333C153.5 343 153.5 359 151.5 369" stroke="url(#grip-seam)" stroke-width="1.15"/>
+      <path d="M110 336C120 332 138 333 151 335L331 340C335 340.2 338 342 338.5 345" stroke="url(#handle-rim-light)" stroke-width="1.25"/>
+      <path d="M110 365C122 369 138 369 151 367L330 362C334 361.9 337 361 338 359" stroke="url(#handle-rim-shade)" stroke-width="1.4"/>
     </g>
   </g>
 </svg>

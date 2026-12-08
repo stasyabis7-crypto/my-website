@@ -34,7 +34,7 @@
   function markup() {
     return '<article class="feed-card fridge-card" data-language-literal>' +
       '<div class="fridge" id="fridge" data-fridge aria-labelledby="fridge-title" aria-description="' + copy.hint + '">' +
-      '<div class="fridge__door"><img class="fridge__illustration" src="' + base + 'yellow-fridge.svg?v=13" width="600" height="800" alt="" loading="lazy" decoding="async" draggable="false">' +
+      '<div class="fridge__door"><img class="fridge__illustration" src="' + base + 'yellow-fridge.svg?v=14" width="600" height="800" alt="" loading="lazy" decoding="async" draggable="false">' +
       '<div class="fridge__board" role="group" aria-labelledby="fridge-title" aria-describedby="fridge-instructions"></div></div>' +
       '<p class="fridge__message text-body" data-fridge-notice hidden></p></div>' +
       '<h3 class="feed-card__title text-body" id="fridge-title">' + copy.title + '</h3>' +
@@ -86,7 +86,21 @@
     var notice = root.querySelector('[data-fridge-notice]');
     var status = container.querySelector('[data-fridge-status]');
     var layout;
-    try { var layoutResponse = await request(layoutURL); if (!layoutResponse.ok) throw Error('layout'); layout = await layoutResponse.json(); }
+    try {
+      var resources = await Promise.all([request(layoutURL), request(artURL)]);
+      if (!resources.every(function (response) { return response.ok; })) throw Error('assets');
+      var sources = await Promise.all([resources[0].json(), resources[1].text()]);
+      layout = sources[0];
+      var sprite = new DOMParser().parseFromString(sources[1], 'image/svg+xml').documentElement;
+      if (sprite.localName !== 'svg' || !layout.magnets.every(function (item) { return sprite.querySelector('#magnet-' + item.id); })) throw Error('sprite');
+      // WebKit can lose gradient/filter references through an external <use>.
+      // Keep the same vector definitions in this document and reuse them here.
+      sprite = document.importNode(sprite, true);
+      sprite.classList.add('fridge__sprites');
+      sprite.setAttribute('width', '0'); sprite.setAttribute('height', '0');
+      sprite.setAttribute('aria-hidden', 'true'); sprite.setAttribute('focusable', 'false');
+      root.prepend(sprite);
+    }
     catch (error) { status.textContent = copy.offline; return; }
     var definitions = new Map(layout.magnets.map(function (item) { return [item.id, item]; }));
     var state = { version: layout.version, revision: 0, magnets: layout.magnets.map(function (item, i) {
@@ -283,7 +297,7 @@
       button.setAttribute('aria-label', copy.label.replace('{letter}', definition.letter));
       button.setAttribute('aria-describedby', 'fridge-instructions');
       button.setAttribute('aria-pressed', 'false');
-      button.innerHTML = '<svg viewBox="0 0 72 88" aria-hidden="true" focusable="false"><use href="' + artURL + '#magnet-' + definition.id + '"></use></svg>';
+      button.innerHTML = '<svg viewBox="0 0 72 88" aria-hidden="true" focusable="false"><use href="#magnet-' + definition.id + '"></use></svg>';
       buttons.set(definition.id, button); pieces.set(definition.id, piece);
       piece.appendChild(button); board.appendChild(piece);
       button.addEventListener('pointerdown', function (event) {

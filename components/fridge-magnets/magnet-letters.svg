@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="plastic-shadow" filterUnits="userSpaceOnUse" x="-24" y="-24" width="120" height="144" color-interpolation-filters="sRGB">
-      <feDropShadow dx="1.7" dy="3" stdDeviation="2.2" flood-color="#563813" flood-opacity=".26"/>
-      <feDropShadow dx=".5" dy=".8" stdDeviation=".5" flood-color="#4f3312" flood-opacity=".3"/>
+      <!-- Output only shadows. Keep the colored plastic outside the filter,
+           avoiding WebKit's SourceGraphic color-space conversion. -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="soft-alpha"/>
+      <feOffset in="soft-alpha" dx="1.7" dy="3" result="soft-offset"/>
+      <feFlood flood-color="#563813" flood-opacity=".26"/>
+      <feComposite in2="soft-offset" operator="in" result="soft-shadow"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".5" result="contact-alpha"/>
+      <feOffset in="contact-alpha" dx=".5" dy=".8" result="contact-offset"/>
+      <feFlood flood-color="#4f3312" flood-opacity=".3"/>
+      <feComposite in2="contact-offset" operator="in" result="contact-shadow"/>
+      <feMerge><feMergeNode in="soft-shadow"/><feMergeNode in="contact-shadow"/></feMerge>
     </filter>
     <linearGradient id="plastic-blue" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="60" y2="78">
       <stop stop-color="#59d6ff"/><stop offset=".22" stop-color="#19b1ed"/><stop offset=".7" stop-color="#0794d5"/><stop offset="1" stop-color="#0478bd"/>
@@ -31,33 +40,33 @@
     <g id="shape-t"><path d="M33 14V53C33 62 39 64 48 60M17 30H49"/></g>
   </defs>
   <symbol id="magnet-a" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-a" transform="translate(1.2 2)" stroke="#b74427" stroke-width="15"/><use href="#shape-a" stroke="url(#plastic-orange)" stroke-width="14"/><use href="#shape-a" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-a" transform="translate(1.2 2)" stroke="#b74427" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-a" transform="translate(1.2 2)" stroke="#b74427" stroke-width="15"/><use href="#shape-a" stroke="url(#plastic-orange)" stroke-width="14"/><use href="#shape-a" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-d" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-d" transform="translate(1.2 2)" stroke="#0470a4" stroke-width="15"/><use href="#shape-d" stroke="url(#plastic-blue)" stroke-width="14"/><use href="#shape-d" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-d" transform="translate(1.2 2)" stroke="#0470a4" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-d" transform="translate(1.2 2)" stroke="#0470a4" stroke-width="15"/><use href="#shape-d" stroke="url(#plastic-blue)" stroke-width="14"/><use href="#shape-d" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-e" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-e" transform="translate(1.2 2)" stroke="#b51766" stroke-width="15"/><use href="#shape-e" stroke="url(#plastic-pink)" stroke-width="14"/><use href="#shape-e" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-e" transform="translate(1.2 2)" stroke="#b51766" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-e" transform="translate(1.2 2)" stroke="#b51766" stroke-width="15"/><use href="#shape-e" stroke="url(#plastic-pink)" stroke-width="14"/><use href="#shape-e" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-g" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-g" transform="translate(1.2 2)" stroke="#a92124" stroke-width="15"/><use href="#shape-g" stroke="url(#plastic-red)" stroke-width="14"/><use href="#shape-g" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-g" transform="translate(1.2 2)" stroke="#a92124" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-g" transform="translate(1.2 2)" stroke="#a92124" stroke-width="15"/><use href="#shape-g" stroke="url(#plastic-red)" stroke-width="14"/><use href="#shape-g" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-i" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-i" transform="translate(1.2 2)" stroke="#58a628" stroke-width="15"/><use href="#shape-i" stroke="url(#plastic-green)" stroke-width="14"/><use href="#shape-i" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-i" transform="translate(1.2 2)" stroke="#58a628" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-i" transform="translate(1.2 2)" stroke="#58a628" stroke-width="15"/><use href="#shape-i" stroke="url(#plastic-green)" stroke-width="14"/><use href="#shape-i" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-m" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-m" transform="translate(1.2 2)" stroke="#a92124" stroke-width="15"/><use href="#shape-m" stroke="url(#plastic-red)" stroke-width="14"/><use href="#shape-m" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-m" transform="translate(1.2 2)" stroke="#a92124" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-m" transform="translate(1.2 2)" stroke="#a92124" stroke-width="15"/><use href="#shape-m" stroke="url(#plastic-red)" stroke-width="14"/><use href="#shape-m" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-k" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-k" transform="translate(1.2 2)" stroke="#0470a4" stroke-width="15"/><use href="#shape-k" stroke="url(#plastic-blue)" stroke-width="14"/><use href="#shape-k" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-k" transform="translate(1.2 2)" stroke="#0470a4" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-k" transform="translate(1.2 2)" stroke="#0470a4" stroke-width="15"/><use href="#shape-k" stroke="url(#plastic-blue)" stroke-width="14"/><use href="#shape-k" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-n" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-n" transform="translate(1.2 2)" stroke="#58a628" stroke-width="15"/><use href="#shape-n" stroke="url(#plastic-green)" stroke-width="14"/><use href="#shape-n" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-n" transform="translate(1.2 2)" stroke="#58a628" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-n" transform="translate(1.2 2)" stroke="#58a628" stroke-width="15"/><use href="#shape-n" stroke="url(#plastic-green)" stroke-width="14"/><use href="#shape-n" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-s" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-s" transform="translate(1.2 2)" stroke="#b51766" stroke-width="15"/><use href="#shape-s" stroke="url(#plastic-pink)" stroke-width="14"/><use href="#shape-s" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-s" transform="translate(1.2 2)" stroke="#b51766" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-s" transform="translate(1.2 2)" stroke="#b51766" stroke-width="15"/><use href="#shape-s" stroke="url(#plastic-pink)" stroke-width="14"/><use href="#shape-s" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
   <symbol id="magnet-t" viewBox="0 0 72 88" overflow="visible">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plastic-shadow)"><use href="#shape-t" transform="translate(1.2 2)" stroke="#b74427" stroke-width="15"/><use href="#shape-t" stroke="url(#plastic-orange)" stroke-width="14"/><use href="#shape-t" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#shape-t" transform="translate(1.2 2)" stroke="#b74427" stroke-width="15" filter="url(#plastic-shadow)"/><use href="#shape-t" transform="translate(1.2 2)" stroke="#b74427" stroke-width="15"/><use href="#shape-t" stroke="url(#plastic-orange)" stroke-width="14"/><use href="#shape-t" transform="translate(-.6 -.8)" stroke="#fff" stroke-opacity=".12" stroke-width="11"/></g>
   </symbol>
 </svg>

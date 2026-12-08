@@ -3,6 +3,7 @@ const remote = process.env.SITE_URL;
 
 module.exports = defineConfig({
   testDir: './scripts/browser',
+  testIgnore: '**/fridge-render.spec.js',
   outputDir: '.artifacts/browser/results',
   timeout: 45000,
   expect: { timeout: 10000 },

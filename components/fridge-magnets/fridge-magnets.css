@@ -34,6 +34,13 @@
   width: var(--magnet-size);
   height: var(--magnet-size);
 }
+.fridge__sprites {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
 .fridge__magnet {
   position: absolute;
   left: 50%;

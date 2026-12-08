@@ -52,8 +52,11 @@ jobs:
       - name: Version gallery assets for the hosting CDN
         run: node scripts/version-gallery-assets.js
 
-      - name: Install test browser
-        run: npx playwright install --with-deps chromium
+      - name: Install test browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Check fridge color consistency in Chromium and WebKit
+        run: npm run fridge:render:test
 
       - name: Test desktop, mobile, routes and performance before publication
         run: npm run test:browser
@@ -65,7 +68,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: site-browser-report
-          path: .artifacts/browser/
+          path: |
+            .artifacts/browser/
+            .artifacts/fridge-render/
           include-hidden-files: true
           retention-days: 14
 
@@ -91,6 +96,7 @@ jobs:
             **/node_modules/**
             **/.artifacts/**
             playwright.config.js
+            playwright-fridge-render.config.js
             **/.claude/**
             **/config.php
             api/fridge/storage/**

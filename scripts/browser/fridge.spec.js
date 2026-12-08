@@ -254,7 +254,8 @@ test('touch dragging saves and swiping the empty door scrolls the page', async (
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect.poll(async () => (await state(request)).magnets.find(item => item.id === 'a').y).toBeLessThan(.1);
   // Leave room to scroll below the gesture (the interactive card is last).
-  await page.evaluate(() => window.scrollBy(0, -180));
+  // The setup must not keep smooth-scrolling upwards during the swipe.
+  await page.evaluate(() => window.scrollBy({ top: -180, behavior: 'instant' }));
   const door = await page.locator('.fridge__illustration').boundingBox();
   const scroll = await page.evaluate(() => scrollY);
   const start = { x: door.x + door.width * .6, y: door.y + door.height * .4 };
