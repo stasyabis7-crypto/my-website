@@ -1,6 +1,7 @@
 node_modules/
 .artifacts/
 api/fridge/config.php
+api/fridge/storage/
 
 # Обсолетные исходники старого сада (19 цветов) — не нужны ни в репо, ни на проде
 assets/garden/flowers-src/

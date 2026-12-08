@@ -35,7 +35,7 @@ jobs:
         run: npm ci
 
       - name: Install WebP encoder and Apache for routing tests
-        run: sudo apt-get update && sudo apt-get install -y webp apache2
+        run: sudo apt-get update && sudo apt-get install -y webp apache2 php-cli
 
       - name: Convert uploaded PNG and update references
         run: npm run images:prepare
@@ -46,6 +46,9 @@ jobs:
       - name: Check content administration
         run: npm run admin:test
 
+      - name: Test production PHP storage and concurrent writes
+        run: npm run fridge:php:test
+
       - name: Version gallery assets for the hosting CDN
         run: node scripts/version-gallery-assets.js
 
@@ -54,6 +57,8 @@ jobs:
 
       - name: Test desktop, mobile, routes and performance before publication
         run: npm run test:browser
+        env:
+          TEST_FRIDGE_PHP: '1'
 
       - name: Save browser reports
         if: always()
@@ -88,6 +93,7 @@ jobs:
             playwright.config.js
             **/.claude/**
             **/config.php
+            api/fridge/storage/**
             assets/garden/flowers-src/**
             assets/garden/flowers new/**
             _*.html

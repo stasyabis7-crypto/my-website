@@ -1,6 +1,6 @@
 'use strict';
 // Local counterpart of api/fridge.php. The public contract is identical; only
-// the storage differs (one local file here, a MariaDB transaction on Hostinger).
+// production uses a locked PHP file store or an optional MariaDB transaction.
 const fs = require('node:fs');
 const path = require('node:path');
 const layout = require('../components/fridge-magnets/fridge-layout.json');

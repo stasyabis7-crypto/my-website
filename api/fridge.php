@@ -29,6 +29,7 @@ if (!in_array($method, ['GET', 'POST'], true)) {
 }
 
 $patch = null;
+$layout = json_decode(file_get_contents(__DIR__ . '/../components/fridge-magnets/fridge-layout.json'), true, 16, JSON_THROW_ON_ERROR);
 if ($method === 'POST') {
     if (!preg_match('/^application\/json(?:;|$)/i', $_SERVER['CONTENT_TYPE'] ?? '')) reply(415, ['error' => 'content-type']);
     if (isset($_SERVER['HTTP_ORIGIN'])) {
@@ -40,7 +41,6 @@ if ($method === 'POST') {
     if (strlen($body) > 1024) reply(413, ['error' => 'size']);
     try { $patch = json_decode($body, true, 16, JSON_THROW_ON_ERROR); }
     catch (JsonException $error) { reply(400, ['error' => 'json']); }
-    $layout = json_decode(file_get_contents(__DIR__ . '/../components/fridge-magnets/fridge-layout.json'), true, 16, JSON_THROW_ON_ERROR);
     $ids = array_column($layout['magnets'], 'id');
     $numeric = static fn($value): bool => (is_int($value) || is_float($value)) && is_finite((float)$value);
     if (!is_array($patch) || !in_array($patch['id'] ?? null, $ids, true) ||
@@ -54,7 +54,11 @@ if ($method === 'POST') {
 
 try {
     $configFile = __DIR__ . '/fridge/config.php';
-    if (!is_file($configFile)) reply(503, ['error' => 'unavailable']);
+    if (!is_file($configFile)) {
+        require __DIR__ . '/fridge/file-store.php';
+        $result = shared_file_board(__DIR__ . '/fridge/storage', $layout, $patch);
+        reply($result['status'], $result['state']);
+    }
     $config = require $configFile;
     $db = new PDO($config['dsn'], $config['user'], $config['password'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,

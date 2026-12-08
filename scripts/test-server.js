@@ -31,6 +31,7 @@ const documentRoot = path.join(directory, 'public');
 fs.cpSync(root, documentRoot, { recursive: true, mode: fs.constants.COPYFILE_FICLONE,
   filter(source) {
     const relative = path.relative(root, source);
+    if (relative === 'api/fridge/config.php' || relative === 'api/fridge/storage' || relative.startsWith('api/fridge/storage/')) return false;
     return !relative.split(path.sep).some(part => (part.startsWith('.') && part !== '.htaccess') || ['node_modules', 'scripts', 'docs', 'dev'].includes(part));
   } });
 if (process.env.TEST_VERSION_ASSETS === '1') {
@@ -42,10 +43,17 @@ if (process.env.TEST_VERSION_ASSETS === '1') {
 }
 const config = path.join(directory, 'httpd.conf');
 const errorLog = path.join(directory, 'error.log');
-// Test Apache routing and CDN files unchanged; proxy only the shared-state
-// endpoint to its local adapter because system Apache has no PHP module.
-const api = http.createServer(createFridgeHandler(path.join(directory, 'fridge-state.json')));
-api.listen(port + 1, '127.0.0.1');
+// Test Apache routing unchanged. CI proxies to the real production PHP API;
+// machines without PHP can use the equivalent local Node adapter.
+const usePHP = process.env.TEST_FRIDGE_PHP === '1';
+const api = usePHP ? spawn('php', ['-S', `127.0.0.1:${port + 1}`, '-t', documentRoot], {
+  stdio: 'inherit', detached: true, env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' }
+}) : http.createServer(createFridgeHandler(path.join(directory, 'fridge-state.json')));
+if (!usePHP) api.listen(port + 1, '127.0.0.1');
+function closeAPI() {
+  if (!usePHP) return api.close();
+  try { process.kill(-api.pid, 'SIGTERM'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
+}
 fs.writeFileSync(config, `
 ServerRoot "${directory}"
 Mutex file:${directory} default
@@ -72,9 +80,9 @@ SetEnvIf Request_URI "." GEOIP_COUNTRY_CODE=${country}
 `);
 const child = spawn(binary, ['-f', config, '-DFOREGROUND'], { stdio: 'inherit' });
 api.on('error', error => { console.error(error.message); child.kill('SIGTERM'); process.exitCode = 1; });
-child.on('error', error => { api.close(); fs.rmSync(directory, { recursive: true, force: true }); console.error(error.message); process.exitCode = 1; });
+child.on('error', error => { closeAPI(); fs.rmSync(directory, { recursive: true, force: true }); console.error(error.message); process.exitCode = 1; });
 child.on('exit', code => {
-  api.close();
+  closeAPI();
   if (code && fs.existsSync(errorLog)) console.error(fs.readFileSync(errorLog, 'utf8').slice(-4000));
   fs.rmSync(directory, { recursive: true, force: true });
   process.exitCode = code || 0;

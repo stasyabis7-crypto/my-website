@@ -74,6 +74,12 @@ test('full-width SVG door, ten scattered magnets, empty centre and no case/fulls
   expect(new Set(geometry.y).size).toBeGreaterThan(7);
 });
 
+test('private server storage and database configuration cannot be downloaded', async ({ request }) => {
+  for (const file of ['storage/state.json', 'storage/state.lock', 'config.php', 'schema.sql', 'file-store.php']) {
+    expect((await request.get('/api/fridge/' + file)).status()).toBe(403);
+  }
+});
+
 test('drag persists for another browser and survives switching both languages', async ({ page, browser, request }) => {
   await open(page);
   await drag(page, 'a', .45, .05);

@@ -20,6 +20,7 @@ function createDevServer(root, stateFile = path.join(root, '.artifacts/fridge/st
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) && file !== root ||
       relative.split(/[\\/]/).some(part => part.startsWith('.') || part === 'node_modules') ||
+      /^api[\\/]fridge(?:[\\/]|$)/i.test(relative) ||
       /\.php$/i.test(file)) { response.writeHead(403); return response.end(); }
     try {
       let target = file;
