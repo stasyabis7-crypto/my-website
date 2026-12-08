@@ -29,6 +29,22 @@ async function drag(page, id, x, y) {
     board.y + piece.height / 2 + y * (board.height - piece.height), { steps: 12 });
   await page.mouse.up();
 }
+async function overlap(page) {
+  const moving = page.locator('[data-magnet-piece="a"]');
+  const neighbour = page.locator('[data-magnet-piece="d"]');
+  const from = await moving.boundingBox();
+  const target = await neighbour.boundingBox();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 8 });
+  // The held letter follows the pointer directly, even over another letter.
+  const held = await moving.boundingBox();
+  expect(held.x).toBeCloseTo(target.x, 0);
+  expect(held.y).toBeCloseTo(target.y, 0);
+  expect(await moving.evaluate(piece => piece.getAnimations().length)).toBe(0);
+  await page.mouse.up();
+  return target;
+}
 
 test.beforeEach(async ({ request, baseURL, page }) => {
   // These tests mutate a board; they never run against the published website.
@@ -72,6 +88,58 @@ test('drag persists for another browser and survives switching both languages', 
     await expect.poll(() => visitor.locator('[data-magnet="a"]').getAttribute('aria-description')).toBe('Position: 45%, 5%');
     expect((await state(request)).magnets.find(item => item.id === 'a')).toEqual(saved);
   } finally { await other.close(); }
+});
+
+test('overlapping letters glide apart and a moving neighbour can be grabbed without a jump', async ({ page, request }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await setMagnet(request, 'a', { x: .1, y: 0 });
+  await setMagnet(request, 'd', { x: .58, y: 0 });
+  await open(page);
+  const before = await overlap(page);
+  const neighbour = page.locator('[data-magnet-piece="d"]');
+  // Freeze partway through a real separation so the interruption is repeatable.
+  const intermediate = await neighbour.evaluate(piece => {
+    const motion = piece.getAnimations()[0];
+    if (!motion) return null;
+    motion.pause();
+    motion.currentTime = motion.effect.getTiming().duration / 4;
+    return { visual: piece.getBoundingClientRect().left,
+      target: piece.parentElement.getBoundingClientRect().left + parseFloat(piece.style.left) };
+  });
+  expect(intermediate).not.toBeNull();
+  expect(Math.abs(intermediate.target - before.x)).toBeGreaterThan(10);
+  expect(Math.abs(intermediate.visual - before.x)).toBeGreaterThan(1);
+  expect(Math.abs(intermediate.visual - before.x)).toBeLessThan(Math.abs(intermediate.target - before.x));
+  await expect.poll(async () => (await state(request)).magnets.find(item => item.id === 'a').x).toBeCloseTo(.58, 2);
+  // Saving the drop must not restart or discard the ongoing separation.
+  expect(await neighbour.evaluate(piece => piece.getAnimations()[0]?.playState)).toBe('paused');
+  const rect = await neighbour.boundingBox();
+  await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  await page.mouse.down();
+  const grabbed = await neighbour.boundingBox();
+  expect(grabbed.x).toBeCloseTo(rect.x, 0);
+  expect(grabbed.y).toBeCloseTo(rect.y, 0);
+  expect(await neighbour.evaluate(piece => piece.getAnimations().length)).toBe(0);
+  await page.mouse.move(rect.x + rect.width / 2 + 15, rect.y + rect.height / 2 + 8);
+  const following = await neighbour.boundingBox();
+  expect(following.x).toBeCloseTo(rect.x + 15, 0);
+  expect(following.y).toBeCloseTo(rect.y + 8, 0);
+  await page.mouse.up();
+  await expect.poll(() => page.locator('.fridge__board').evaluate(board => board.getAnimations({ subtree: true }).length)).toBe(0);
+});
+
+test('reduced motion separates overlapping letters immediately', async ({ page, request }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await setMagnet(request, 'a', { x: .1, y: 0 });
+  await setMagnet(request, 'd', { x: .58, y: 0 });
+  await open(page);
+  const before = await overlap(page);
+  const neighbour = page.locator('[data-magnet-piece="d"]');
+  const after = await neighbour.boundingBox();
+  expect(Math.abs(after.x - before.x)).toBeGreaterThan(10);
+  expect(await page.locator('.fridge__board').evaluate(board => board.getAnimations({ subtree: true }).length)).toBe(0);
+  const active = await page.locator('[data-magnet-piece="a"]').boundingBox();
+  expect(Math.abs(active.x - after.x)).toBeGreaterThanOrEqual(after.width - .5);
 });
 
 test('letter art grows with the door, keeps a touch target, and can be grabbed outside the 44px control', async ({ page, request }) => {

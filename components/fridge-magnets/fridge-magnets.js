@@ -34,7 +34,7 @@
   function markup() {
     return '<article class="feed-card fridge-card" data-language-literal>' +
       '<div class="fridge" id="fridge" data-fridge aria-labelledby="fridge-title" aria-description="' + copy.hint + '">' +
-      '<div class="fridge__door"><img class="fridge__illustration" src="' + base + 'yellow-fridge.svg?v=8" width="600" height="800" alt="" loading="lazy" decoding="async" draggable="false">' +
+      '<div class="fridge__door"><img class="fridge__illustration" src="' + base + 'yellow-fridge.svg?v=13" width="600" height="800" alt="" loading="lazy" decoding="async" draggable="false">' +
       '<div class="fridge__board" role="group" aria-labelledby="fridge-title" aria-describedby="fridge-instructions"></div></div>' +
       '<p class="fridge__message text-body" data-fridge-notice hidden></p></div>' +
       '<h3 class="feed-card__title text-body" id="fridge-title">' + copy.title + '</h3>' +
@@ -96,6 +96,9 @@
     var buttons = new Map();
     var pieces = new Map();
     var display = new Map();
+    var motions = new Map();
+    var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    var hydrated = false, interacted = false;
     var drag = null, selected = null, suppressClick = false;
     var sending = false, visible = false, retryTimer = null, keyboardTimer = null, keyboardDirty = null;
     var retryDelay = 1000;
@@ -138,19 +141,53 @@
     }
     function size() { return pieces.values().next().value.getBoundingClientRect().height; }
     function spans() { return { x: Math.max(1, board.clientWidth - size()), y: Math.max(1, board.clientHeight - size()) }; }
-    function render() {
+    function stopMotion(id) {
+      var motion = motions.get(id);
+      if (!motion) return;
+      motions.delete(id); motion.cancel();
+    }
+    function stopMotions() { Array.from(motions.keys()).forEach(stopMotion); }
+    function render(animate) {
       if (!buttons.size) return;
+      var smooth = !!animate && !reducedMotion.matches;
+      var before = new Map();
+      if (smooth) {
+        // Read every current visual position before changing layout. An
+        // interrupted separation continues from here, not its old endpoint.
+        var bounds = board.getBoundingClientRect();
+        pieces.forEach(function (piece, id) {
+          if (!display.has(id)) return;
+          var rect = piece.getBoundingClientRect();
+          before.set(id, { x: rect.left - bounds.left, y: rect.top - bounds.top });
+        });
+      }
       var positions = drag ? state.magnets.map(function (item) {
         var saved = display.get(item.id);
         return item.id === drag.id ? { id: item.id, x: item.x * spans().x, y: item.y * spans().y } : saved;
       }) : project(state.magnets, board.clientWidth, board.clientHeight, size());
       positions.forEach(function (point) {
+        var previous = display.get(point.id);
+        var changed = !previous || Math.abs(previous.x - point.x) > .01 || Math.abs(previous.y - point.y) > .01;
+        // An API acknowledgement of the same target must not restart motion.
+        // Unchanged neighbours also keep gliding during the next drag.
+        if (changed || !smooth && !drag) stopMotion(point.id);
         display.set(point.id, point);
         var item = magnet(point.id), button = buttons.get(point.id), piece = pieces.get(point.id);
         piece.style.left = point.x + 'px'; piece.style.top = point.y + 'px';
         piece.style.zIndex = item.z;
         button.querySelector('svg').style.transform = 'rotate(' + item.rotation + 'deg)';
         button.setAttribute('aria-description', (ru ? 'Положение: ' : 'Position: ') + Math.round(item.x * 100) + '%, ' + Math.round(item.y * 100) + '%');
+        var from = before.get(point.id);
+        if (smooth && changed && from && piece.animate && Math.hypot(from.x - point.x, from.y - point.y) > .2) {
+          var motion = piece.animate([
+            { transform: 'translate(' + (from.x - point.x) + 'px, ' + (from.y - point.y) + 'px)' },
+            { transform: 'translate(0, 0)' }
+          ], { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+          motions.set(point.id, motion);
+          motion.onfinish = motion.oncancel = function () {
+            if (motions.get(point.id) === motion) motions.delete(point.id);
+          };
+        }
       });
     }
     function apply(server, ownEdit) {
@@ -164,7 +201,7 @@
         else if (pending.has(local.id)) local.revision = incoming.revision;
         else Object.assign(local, incoming);
       });
-      persist(); render(); return true;
+      persist(); render(hydrated || interacted); hydrated = true; return true;
     }
     function retry() {
       if (retryTimer) return;
@@ -227,13 +264,13 @@
       item.x = rounded(clamp(left / span.x, 0, 1));
       item.y = rounded(clamp(top / span.y, 0, 1));
     }
-    function cancelDrag() {
+    function cancelDrag(animate) {
       if (!drag) return;
       var previous = drag; drag = null;
       Object.assign(magnet(previous.id), previous.original);
       var button = buttons.get(previous.id);
       if (button.hasPointerCapture(previous.pointerId)) button.releasePointerCapture(previous.pointerId);
-      render();
+      render(animate !== false);
     }
     layout.magnets.forEach(function (definition) {
       var piece = document.createElement('span');
@@ -251,8 +288,14 @@
       piece.appendChild(button); board.appendChild(piece);
       button.addEventListener('pointerdown', function (event) {
         if (!event.isPrimary || event.button !== 0 || drag) return;
+        interacted = true;
+        var bounds = board.getBoundingClientRect(), rect = piece.getBoundingClientRect();
+        var start = { id: definition.id, x: rect.left - bounds.left, y: rect.top - bounds.top };
+        stopMotion(definition.id);
+        piece.style.left = start.x + 'px'; piece.style.top = start.y + 'px';
+        display.set(definition.id, start);
         button.focus({ preventScroll: true }); select(definition.id);
-        var item = magnet(definition.id), start = display.get(item.id);
+        var item = magnet(definition.id);
         drag = { id: item.id, pointerId: event.pointerId, original: Object.assign({}, item),
           startX: event.clientX, startY: event.clientY, left: start.x, top: start.y, moved: false };
         item.z = Math.max.apply(null, state.magnets.map(function (candidate) { return candidate.z; })) + 1;
@@ -271,8 +314,8 @@
         if (finished.moved) {
           suppressClick = true;
           setTimeout(function () { suppressClick = false; }, 0);
-          select(null); commit(finished.id); render();
-        } else Object.assign(magnet(finished.id), finished.original);
+          select(null); render(true); commit(finished.id);
+        } else { Object.assign(magnet(finished.id), finished.original); render(true); }
       });
       button.addEventListener('pointercancel', cancelDrag);
       button.addEventListener('lostpointercapture', function () { if (drag && drag.id === definition.id) cancelDrag(); });
@@ -287,12 +330,13 @@
         var delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
         if (!delta && event.key.toLowerCase() !== 'r') return;
         event.preventDefault();
+        interacted = true;
         var item = magnet(definition.id), point = display.get(item.id);
         if (delta) {
           var step = event.shiftKey ? 16 : 4;
           moveTo(item.id, point.x + delta[0] * step, point.y + delta[1] * step);
         } else item.rotation = clamp(item.rotation + (event.shiftKey ? -3 : 3), -18, 18);
-        render();
+        render(true);
         clearTimeout(keyboardTimer);
         keyboardDirty = item.id;
         keyboardTimer = setTimeout(finishKeyboard, 180);
@@ -307,17 +351,24 @@
       if (!selected || !tapStart || event.target !== board && !event.target.classList.contains('fridge__piece') || Math.hypot(event.clientX - tapStart.x, event.clientY - tapStart.y) > 8) return;
       var rect = board.getBoundingClientRect(), id = selected;
       moveTo(id, event.clientX - rect.left - size() / 2, event.clientY - rect.top - size() / 2);
-      select(null); render(); commit(id); tapStart = null;
+      interacted = true;
+      select(null); render(true); commit(id); tapStart = null;
     });
-    new ResizeObserver(function () { cancelDrag(); render(); }).observe(board);
+    new ResizeObserver(function () { cancelDrag(false); render(false); }).observe(board);
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
       if (visible && !document.hidden) refresh();
     }).observe(root);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && visible) refresh(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopMotions();
+      else if (visible) refresh();
+    });
+    function updateMotionPreference() { if (reducedMotion.matches) stopMotions(); }
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateMotionPreference);
+    else reducedMotion.addListener(updateMotionPreference);
     window.addEventListener('online', function () { flush(); refresh(); });
     window.addEventListener('pagehide', function () {
-      cancelDrag(); clearTimeout(keyboardTimer); keyboardTimer = null;
+      cancelDrag(false); stopMotions(); clearTimeout(keyboardTimer); keyboardTimer = null;
       // Fetch keepalive lets an immediately following RU/EN navigation finish
       // the last released move; unfinished requests remain in the local queue.
       if (keyboardDirty) { enqueue(keyboardDirty); keyboardDirty = null; }
