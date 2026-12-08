@@ -120,6 +120,10 @@ test('overlapping letters glide apart and a moving neighbour can be grabbed with
   // Saving the drop must not restart or discard the ongoing separation.
   expect(await neighbour.evaluate(piece => piece.getAnimations()[0]?.playState)).toBe('paused');
   const rect = await neighbour.boundingBox();
+  // The dropped letter is above d and may still cover its centre while it
+  // glides away. Grab d only once that point actually belongs to d.
+  await expect.poll(() => page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('[data-magnet]')?.dataset.magnet,
+    { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 })).toBe('d');
   await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
   await page.mouse.down();
   const grabbed = await neighbour.boundingBox();
