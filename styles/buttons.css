@@ -277,8 +277,10 @@
    Keep the same cursor there until release/cancel, then restore each control. */
 html[data-fridge-dragging],
 html[data-fridge-dragging] * { cursor: grabbing !important; }
+/* A touch-selected magnet may not retain DOM focus in WebKit. Its persistent
+   selection ring is for keyboard navigation only, like the focus ring below. */
 .btn.btn--fill-magnet:focus-visible,
-.btn.btn--fill-magnet[aria-pressed="true"] {
+html[data-focus-input="keyboard"] .btn.btn--fill-magnet[aria-pressed="true"] {
   outline: 1px dashed currentColor;
   outline-offset: calc((var(--magnet-size, var(--button-height)) - var(--button-height)) / 2 + 2px);
 }
