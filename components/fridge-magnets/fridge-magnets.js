@@ -281,6 +281,7 @@
     function cancelDrag(animate) {
       if (!drag) return;
       var previous = drag; drag = null;
+      document.documentElement.removeAttribute('data-fridge-dragging');
       Object.assign(magnet(previous.id), previous.original);
       var button = buttons.get(previous.id);
       if (button.hasPointerCapture(previous.pointerId)) button.releasePointerCapture(previous.pointerId);
@@ -312,6 +313,7 @@
         var item = magnet(definition.id);
         drag = { id: item.id, pointerId: event.pointerId, original: Object.assign({}, item),
           startX: event.clientX, startY: event.clientY, left: start.x, top: start.y, moved: false };
+        document.documentElement.setAttribute('data-fridge-dragging', '');
         item.z = Math.max.apply(null, state.magnets.map(function (candidate) { return candidate.z; })) + 1;
         button.setPointerCapture(event.pointerId);
       });
@@ -324,6 +326,7 @@
       button.addEventListener('pointerup', function (event) {
         if (!drag || drag.pointerId !== event.pointerId || drag.id !== definition.id) return;
         var finished = drag; drag = null;
+        document.documentElement.removeAttribute('data-fridge-dragging');
         if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
         if (finished.moved) {
           suppressClick = true;
@@ -374,13 +377,14 @@
       if (visible && !document.hidden) refresh();
     }).observe(root);
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stopMotions();
+      if (document.hidden) { cancelDrag(false); stopMotions(); }
       else if (visible) refresh();
     });
     function updateMotionPreference() { if (reducedMotion.matches) stopMotions(); }
     if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateMotionPreference);
     else reducedMotion.addListener(updateMotionPreference);
     window.addEventListener('online', function () { flush(); refresh(); });
+    window.addEventListener('blur', function () { cancelDrag(false); });
     window.addEventListener('pagehide', function () {
       cancelDrag(false); stopMotions(); clearTimeout(keyboardTimer); keyboardTimer = null;
       // Fetch keepalive lets an immediately following RU/EN navigation finish

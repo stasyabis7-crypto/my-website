@@ -80,6 +80,42 @@ test('private server storage and database configuration cannot be downloaded', a
   }
 });
 
+test('grab cursor persists outside the magnet during capture and clears on release, Escape and blur', async ({ page, request, isMobile }) => {
+  test.skip(isMobile, 'Mouse cursor');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  const before = await state(request);
+  const button = page.locator('[data-magnet="a"]');
+  const html = page.locator('html');
+  async function grab() {
+    const box = await button.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    for (const target of [button, button.locator('svg'), button.locator('use')]) await expect(target).toHaveCSS('cursor', 'grab');
+    await page.mouse.down();
+    await expect(html).toHaveAttribute('data-fridge-dragging', '');
+    await page.mouse.move(10, 120, { steps: 4 });
+    expect(await page.evaluate(() => getComputedStyle(document.elementFromPoint(10, 120)).cursor)).toBe('grabbing');
+  }
+  async function released() {
+    await expect(html).not.toHaveAttribute('data-fridge-dragging', '');
+    expect(await page.evaluate(() => getComputedStyle(document.elementFromPoint(10, 120)).cursor)).not.toBe('grabbing');
+  }
+  await grab();
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await released();
+  expect(await state(request)).toEqual(before);
+  await grab();
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.mouse.up();
+  await released();
+  expect(await state(request)).toEqual(before);
+  await grab();
+  await page.mouse.up();
+  await released();
+  await expect.poll(async () => (await state(request)).revision).toBeGreaterThan(before.revision);
+});
+
 test('drag persists for another browser and survives switching both languages', async ({ page, browser, request }) => {
   await open(page);
   await drag(page, 'a', .45, .05);

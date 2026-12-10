@@ -271,6 +271,12 @@
   scale: 1;
 }
 .btn.btn--fill-magnet:active { cursor: grabbing; }
+.btn.btn--fill-magnet svg,
+.btn.btn--fill-magnet use { cursor: inherit; }
+/* Pointer capture also permits dragging across the door and other controls.
+   Keep the same cursor there until release/cancel, then restore each control. */
+html[data-fridge-dragging],
+html[data-fridge-dragging] * { cursor: grabbing !important; }
 .btn.btn--fill-magnet:focus-visible,
 .btn.btn--fill-magnet[aria-pressed="true"] {
   outline: 1px dashed currentColor;
