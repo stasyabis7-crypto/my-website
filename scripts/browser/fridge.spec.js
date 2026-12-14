@@ -204,7 +204,7 @@ test('letter art grows with the door, keeps a touch target, and can be grabbed o
   }
   expect(measurements[0]).toBeLessThan(50);
   expect(measurements[1]).toBeLessThan(60);
-  expect(measurements[3]).toBeGreaterThan(85);
+  expect(measurements[3]).toBeLessThan(60);
   expect(measurements[4]).toBeGreaterThan(measurements[3] * 1.5);
   // The ascender of d extends beyond the native central control at this size.
   // A real painted part of the SVG must still start dragging.

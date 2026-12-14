@@ -154,6 +154,6 @@ window.portfolioProjects = [
    не описаны. Убираются по мере добавления кейсов выше. */
 window.portfolioFeedStubs = 0;
 
-/* Interactive door below the final project, on the opposite side of the grid. This is
+/* A small interactive door beside the final large project on desktop. This is
    a feed component, not a case: no link, cover asset, or "coming soon" badge. */
-window.portfolioFridge = { place: { c: 3, r: 10, big: true } };
+window.portfolioFridge = { place: { c: 3, r: 8 } };
