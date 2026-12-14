@@ -15,6 +15,7 @@ for (const sheet of snapshot.sheets) {
     const split = {
       '1 project:3': ['Problem:', 'Проблема:'], '1 project:4': ['Solution:', 'Решение:'],
       '1 project:5': ['Role', 'Роль'], '1 project:6': ['Team', 'Команда'], '1 project:7': ['Timeline', 'Таймлайн'],
+      '1 project:25': ['Pro:', 'Плюс:'], '1 project:26': ['Con:', 'Минус:'], '1 project:27': ['Why:', 'Обоснование:'],
       '2 project:3': ['Problem:', 'Проблема:'], '2 project:4': ['Solution:', 'Решение:'],
       '2 project:5': ['Role', 'Роль'], '2 project:6': ['Team', 'Команда'],
       '2 project:7': ['Collaboration', 'Кросс-командное взаимодействие'],
