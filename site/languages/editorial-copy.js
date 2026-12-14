@@ -205,8 +205,8 @@ window.siteEditorialCopy = {
     "ru": "Плюс: Понятный первый шаг для запуска."
   },
   "1 project:25:label": {
-    "en": "Pro:",
-    "ru": "Плюс:"
+    "en": "Pro",
+    "ru": "Плюс"
   },
   "1 project:25:body": {
     "en": "Clear starting point for sellers.",
@@ -217,8 +217,8 @@ window.siteEditorialCopy = {
     "ru": "Минус: Второстепенные сегменты уходят на второй план."
   },
   "1 project:26:label": {
-    "en": "Con:",
-    "ru": "Минус:"
+    "en": "Con",
+    "ru": "Минус"
   },
   "1 project:26:body": {
     "en": "Less focus on secondary segments.",
@@ -229,8 +229,8 @@ window.siteEditorialCopy = {
     "ru": "Обоснование: Снимает ступор у продавцов, которым сложно самим выбрать аудиторию для старта."
   },
   "1 project:27:label": {
-    "en": "Why:",
-    "ru": "Обоснование:"
+    "en": "Why",
+    "ru": "Обоснование"
   },
   "1 project:27:body": {
     "en": "Helps sellers overcome analysis paralysis and act faster.",

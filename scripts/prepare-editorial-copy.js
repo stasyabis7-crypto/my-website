@@ -15,7 +15,7 @@ for (const sheet of snapshot.sheets) {
     const split = {
       '1 project:3': ['Problem:', 'Проблема:'], '1 project:4': ['Solution:', 'Решение:'],
       '1 project:5': ['Role', 'Роль'], '1 project:6': ['Team', 'Команда'], '1 project:7': ['Timeline', 'Таймлайн'],
-      '1 project:25': ['Pro:', 'Плюс:'], '1 project:26': ['Con:', 'Минус:'], '1 project:27': ['Why:', 'Обоснование:'],
+      '1 project:25': ['Pro', 'Плюс'], '1 project:26': ['Con', 'Минус'], '1 project:27': ['Why', 'Обоснование'],
       '2 project:3': ['Problem:', 'Проблема:'], '2 project:4': ['Solution:', 'Решение:'],
       '2 project:5': ['Role', 'Роль'], '2 project:6': ['Team', 'Команда'],
       '2 project:7': ['Collaboration', 'Кросс-командное взаимодействие'],
@@ -29,7 +29,10 @@ for (const sheet of snapshot.sheets) {
     if (split) {
       if (!copy[key].en.startsWith(split[0]) || !copy[key].ru.startsWith(split[1])) throw Error('Unexpected metadata label: ' + key);
       copy[key + ':label'] = { en: split[0], ru: split[1] };
-      copy[key + ':body'] = { en: copy[key].en.slice(split[0].length).trim(), ru: copy[key].ru.slice(split[1].length).trim() };
+      copy[key + ':body'] = {
+        en: copy[key].en.slice(split[0].length).replace(/^:/, '').trim(),
+        ru: copy[key].ru.slice(split[1].length).replace(/^:/, '').trim()
+      };
     }
     if (['1 project:47', '1 project:51', '2 project:49'].includes(key)) {
       copy[key + ':delta'] = { en: copy[key].en.match(/[+\d.,]+%/)[0], ru: copy[key].ru.match(/[+\d.,]+%/)[0] };
