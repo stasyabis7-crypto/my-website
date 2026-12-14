@@ -73,6 +73,8 @@
   .project-feed__grid { grid-auto-rows: auto; }
   .project-feed__item--big { grid-row: auto; }
   .project-feed__item:nth-child(5n + 1) { grid-column: 1 / -1; }
+  /* Only desktop uses a small fridge tile; retain its full-width touch layout. */
+  .project-feed__item:has(> .fridge-card) { grid-column: 1 / -1; }
 }
 @media (max-width: 699px) {
   /* Одна колонка: крупные (3:4) и обычные (5:6) плитки идут друг под другом. */

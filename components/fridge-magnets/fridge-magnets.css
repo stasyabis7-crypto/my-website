@@ -1,4 +1,4 @@
-/* The transparent illustration occupies a large 3:4 feed slot. Its controls
+/* The transparent illustration fills its 3:4 feed slot. Its controls
    use the shared DS height; the door around them remains available to scroll. */
 .fridge {
   --magnet-size: clamp(var(--button-height), 14cqw, 176px);
