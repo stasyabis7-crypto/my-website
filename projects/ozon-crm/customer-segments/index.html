@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-5" />
 <link rel="stylesheet" href="../../../components/segment-selector/segment-selector.css?v=3" />
 <link rel="stylesheet" href="../../../components/offer-selector/offer-selector.css?v=1" />
-<link rel="stylesheet" href="../../../components/message-banner/message-banner.css?v=1" />
+<link rel="stylesheet" href="../../../components/message-banner/message-banner.css?v=2" />
 <link rel="stylesheet" href="../../../components/case-problem-banners/case-problem-banners.css?v=4" />
 <link rel="stylesheet" href="../../../components/case-slideshow/case-slideshow.css?v=slide-2" />
 <script src="../../../components/case-slideshow/case-slideshow.js?v=slide-4" defer></script>
@@ -572,14 +572,14 @@ body {
                         <clipPath id="message-result"><rect class="mb-reveal" width="312" height="147" rx="16" /></clipPath>
                       </defs>
 
-                      <g class="mb-inbox">
-                        <g transform="translate(94 66)">
-                          <g class="mb-stack">
-                            <g transform="translate(0 66)">
-                              <g clip-path="url(#message-body)">
-                                <image class="mb-message" data-src="media/steps/message-banner/message.webp" width="260" height="330" />
-                              </g>
+                      <g transform="translate(94 66)">
+                        <g class="mb-stack">
+                          <g transform="translate(0 66)">
+                            <g class="mb-inbox mb-follow" clip-path="url(#message-body)">
+                              <image class="mb-message" data-src="media/steps/message-banner/message.webp" width="260" height="330" />
                             </g>
+                          </g>
+                          <g class="mb-inbox">
                             <g class="mb-notice">
                               <image data-src="media/steps/message-banner/notification.webp" width="260" height="58" />
                               <rect x="224" y="12" width="24" height="24" fill="white" />
@@ -593,27 +593,31 @@ body {
                         </g>
                       </g>
 
-                      <g class="mb-editor">
+                      <g class="mb-upload">
                         <g transform="translate(68 196.5)">
                           <g class="mb-form">
-                            <use href="#message-upload" clip-path="url(#message-header)" />
-                            <g class="mb-drop">
-                              <use class="mb-empty" href="#message-upload" clip-path="url(#message-zone)" />
-                              <g class="mb-highlight">
-                                <rect x="1" y="63" width="310" height="70" rx="15" fill="#6183a2" fill-opacity=".1" stroke="#2f9bf9" stroke-width="2" stroke-dasharray="4 2" />
-                                <rect x="12" y="76" width="44" height="44" rx="8" fill="#6183a2" fill-opacity=".16" />
-                                <image data-src="media/steps/message-banner/paperclip.svg" x="22" y="86" width="24" height="24" />
+                            <use class="mb-editor" href="#message-upload" clip-path="url(#message-header)" />
+                            <g class="mb-editor mb-follow">
+                              <g class="mb-drop">
+                                <use class="mb-empty" href="#message-upload" clip-path="url(#message-zone)" />
+                                <g class="mb-highlight">
+                                  <rect x="1" y="63" width="310" height="70" rx="15" fill="#6183a2" fill-opacity=".1" stroke="#2f9bf9" stroke-width="2" stroke-dasharray="4 2" />
+                                  <rect x="12" y="76" width="44" height="44" rx="8" fill="#6183a2" fill-opacity=".16" />
+                                  <image data-src="media/steps/message-banner/paperclip.svg" x="22" y="86" width="24" height="24" />
+                                </g>
+                                <g transform="translate(156 98)">
+                                  <circle class="mb-loader" r="11" stroke="#005bff" stroke-width="3" stroke-linecap="round" stroke-dasharray="48 22" />
+                                </g>
                               </g>
-                              <g transform="translate(156 98)">
-                                <circle class="mb-loader" r="11" stroke="#005bff" stroke-width="3" stroke-linecap="round" stroke-dasharray="48 22" />
+                              <g transform="translate(0 62)">
+                                <g class="mb-result" clip-path="url(#message-result)">
+                                  <image data-src="media/steps/message-banner/banner.webp" width="312" height="147" />
+                                </g>
                               </g>
                             </g>
-                            <g transform="translate(0 62)">
-                              <g class="mb-result" clip-path="url(#message-result)">
-                                <image data-src="media/steps/message-banner/banner.webp" width="312" height="147" />
-                              </g>
+                            <g class="mb-editor mb-last">
+                              <image class="mb-file-row" data-src="media/steps/message-banner/attachment.webp" y="215" width="312" height="44" />
                             </g>
-                            <image class="mb-file-row" data-src="media/steps/message-banner/attachment.webp" y="215" width="312" height="44" />
                           </g>
                           <g class="mb-drag">
                             <g class="mb-file">

@@ -4,7 +4,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
 }
-.mb-cursor, .mb-editor { opacity: 0; }
+.mb-cursor, .mb-upload { opacity: 0; }
 .mb-notice { transform-origin: 130px 29px; }
 .mb-chevron { transform-origin: 236px 24px; transform: rotate(180deg); }
 .mb-drop { transform-origin: 156px 98px; }
@@ -24,7 +24,8 @@
   .mb-cursor { --motion: message-cursor; }
   .mb-arrow { --motion: message-arrow; }
   .mb-hand { --motion: message-hand; }
-  .mb-editor { --motion: message-editor; opacity: 1; }
+  .message-banner.is-ready .mb-upload { opacity: 1; animation: none; }
+  .mb-editor { --motion: message-editor; }
   .mb-form { --motion: message-form; }
   .mb-drop { --motion: message-drop; }
   .mb-empty { --motion: message-empty; }
@@ -37,23 +38,29 @@
   .mb-reveal { --motion: message-reveal; }
   .mb-file-row { --motion: message-file-row; }
   .message-banner.is-ready .mb-cursor > * { animation-timing-function: step-end; }
-  .message-banner.is-ready :is(.mb-inbox, .mb-editor) { animation-timing-function: cubic-bezier(.65, 0, .22, 1); }
+  .message-banner.is-ready :is(.mb-inbox, .mb-editor) {
+    animation-timing-function: cubic-bezier(.65, 0, .22, 1);
+    animation-fill-mode: backwards;
+  }
+  /* Stagger horizontal travel only. A 90ms step is 1% of the 9s loop. */
+  .message-banner.is-ready .mb-follow { animation-delay: 90ms; }
+  .message-banner.is-ready .mb-last { animation-delay: 180ms; }
 }
 
 /* Both panels travel the same distance. Reset the hidden one beyond the edge. */
 @keyframes message-inbox {
-  0%, 35%, 100% { transform: translateX(0); }
-  43%, 50% { transform: translateX(-448px); }
+  0%, 34%, 99%, 100% { transform: translateX(0); }
+  42%, 50% { transform: translateX(-448px); }
   50%, 51% { visibility: hidden; }
   51%, 90% { transform: translateX(448px); }
-  98% { transform: translateX(-5px); }
+  97.5% { transform: translateX(-4px); }
 }
 @keyframes message-editor {
-  0%, 35%, 100% { transform: translateX(448px); }
+  0%, 35%, 98%, 100% { transform: translateX(448px); }
   43% { transform: translateX(-5px); }
-  45%, 90% { transform: translateX(0); }
-  98%, 99% { transform: translateX(-448px); }
-  99%, 100% { visibility: hidden; }
+  45%, 89% { transform: translateX(0); }
+  97%, 97.5% { transform: translateX(-448px); }
+  97.5%, 98% { visibility: hidden; }
 }
 
 /* Center the notification on arrival, then center the expanded conversation. */
