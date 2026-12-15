@@ -1788,14 +1788,14 @@
     ]
   },
   {
-    "source": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp",
+    "source": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-3x.webp",
     "planned": {
-      "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-ru.webp",
-      "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-en.webp"
+      "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-3x-ru.webp",
+      "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-3x-en.webp"
     },
     "active": {
-      "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp",
-      "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp"
+      "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-3x.webp",
+      "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-3x.webp"
     },
     "pages": [
       "projects/ozon-crm/customer-segments/index.html"
