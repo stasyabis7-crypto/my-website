@@ -113,16 +113,28 @@ document.querySelectorAll('.cg-banner-row__track').forEach(function (track) {
   pagination.className = 'cg-banner-row__dots btn-pagination';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const label = document.documentElement.lang === 'ru' ? 'Показать баннер ' : 'Show banner ';
+  let settleTimer;
+  function cancelPendingTap() {
+    clearTimeout(settleTimer);
+  }
+  function showCard(index) {
+    track.scrollTo({
+      left: (track.scrollWidth - track.clientWidth) * index / lastIndex,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    });
+  }
   const dots = Array.from(track.children, function (card, index) {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'btn btn--fill-dot';
     dot.setAttribute('aria-label', label + (index + 1));
     dot.addEventListener('click', function () {
-      track.scrollTo({
-        left: (track.scrollWidth - track.clientWidth) * index / lastIndex,
-        behavior: reducedMotion.matches ? 'instant' : 'smooth'
-      });
+      cancelPendingTap();
+      showCard(index);
+      // WebKit may finish an earlier smooth scroll after a second tap.
+      settleTimer = setTimeout(function () {
+        if (current !== index) showCard(index);
+      }, 320);
     });
     pagination.append(dot);
     return dot;
@@ -144,8 +156,11 @@ document.querySelectorAll('.cg-banner-row__track').forEach(function (track) {
   // Keep horizontal wheel gestures native: page-motion's incremental scrollTo
   // calls would snap back to the same card on every frame.
   track.addEventListener('wheel', function (event) {
+    cancelPendingTap();
     if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) event.stopPropagation();
   }, { passive: true });
+  track.addEventListener('pointerdown', cancelPendingTap, { passive: true });
+  track.addEventListener('keydown', cancelPendingTap);
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
