@@ -31,7 +31,7 @@
     var source = project.feed || project;
     var focus = project.focus ? ' style="object-position:' + escape(project.focus) + '"' : '';
     var poster = '<img src="' + escape(source.image) + '" width="' + source.width + '" height="' + source.height +
-      '" alt="' + escape(project.alt) + '" loading="lazy" decoding="async"' + focus + ' />';
+      '" alt="' + escape(project.alt) + '" loading="lazy" decoding="async" fetchpriority="low"' + focus + ' />';
     if (!source.video || reduced.matches) return poster;
     return '<span class="feed-card__video">' + poster +
       '<video data-src="' + escape(source.video) + '" poster="' + escape(source.image) + '" width="' + source.width +
@@ -68,7 +68,7 @@
         ahead.unobserve(entry.target);
         load(entry.target);
       });
-    }, { rootMargin: '100% 0px' });
+    }, { rootMargin: '25% 0px' });
     var visible = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) play(entry.target);

@@ -1,6 +1,12 @@
 # Revalidate page entry points so normal navigation sees the latest hashed assets.
-# Long-lived caching for content-addressed JS, CSS and images is unaffected.
 <IfModule mod_headers.c>
+  # Only content-addressed files can be reused without revalidation.
+  <FilesMatch "\.[a-f0-9]{12}\.(?:css|js|webp|jpe?g|pdf|mp4|webm)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^cv(?:-en)?\.pdf$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
   <FilesMatch "\.html?$">
     Header always set Cache-Control "private, no-cache, must-revalidate"
     Header always unset Expires

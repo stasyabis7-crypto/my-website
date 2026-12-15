@@ -1,5 +1,52 @@
 const { test, expect } = require('@playwright/test');
 
+test('home hero plays independently of analytics and uses the matching MP4', async ({ page }) => {
+  test.skip(!!process.env.SITE_URL, 'Hold external requests only on the local fixture');
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let analyticsRequested = false;
+  await page.route('https://mc.yandex.ru/metrika/tag.js*', async route => {
+    analyticsRequested = true;
+    await gate;
+    await route.fulfill({ status: 204 });
+  });
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const video = page.locator('.hero-video__clip');
+    await expect.poll(() => video.evaluate(v => v.currentTime), { timeout: 4500 }).toBeGreaterThan(0);
+    await expect(video).toHaveClass(/is-playing/);
+    expect(await video.evaluate(v => {
+      const key = matchMedia('(max-aspect-ratio: 4/5)').matches ? 'videoPortrait' : 'videoLandscape';
+      return new URL(v.currentSrc).pathname === v.parentElement.dataset[key];
+    })).toBe(true);
+    await page.waitForLoadState('load', { timeout: 4000 });
+    await expect.poll(() => analyticsRequested).toBe(true);
+  } finally {
+    release();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+});
+
+test('home hero respects reduced motion and recovers after a failed request', async ({ page }) => {
+  test.skip(!!process.env.SITE_URL, 'Inject network errors only on the local fixture');
+  await page.route('https://mc.yandex.ru/**', route => route.fulfill({ status: 204 }));
+  let attempts = 0;
+  await page.route('**/hero-mood/media/*.mp4', route => {
+    if (++attempts === 1) return route.abort('failed');
+    return route.continue();
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const video = page.locator('.hero-video__clip');
+  await expect(page.locator('.hero-video__poster')).toBeVisible();
+  expect(attempts).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(() => video.evaluate(v => v.currentTime), { timeout: 5000 }).toBeGreaterThan(0);
+  expect(attempts).toBeGreaterThan(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => video.evaluate(v => v.paused)).toBe(true);
+});
+
 test('Playground pattern posters wait for scrolling and stay visible while videos buffer', async ({ page }) => {
   const pattern = /\/(?:diamonds-4d5df9|hexagons-e8fec0|triangles-d998f4|white-network)-1600/;
   const requests = [];

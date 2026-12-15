@@ -115,6 +115,34 @@ test('legacy page URLs redirect while query language and fragments remain usable
   expect((await request.get('/missing-page/')).status()).toBe(404);
 });
 
+test('home CV and hero support partial downloads and content-based caching', async ({ page, request }) => {
+  test.skip(!!process.env.SITE_URL || (!process.env.CI && process.env.TEST_VERSION_ASSETS !== '1'), 'Use a local versioned build');
+  for (const lang of ['ru', 'en']) {
+    await page.goto('/?lang=' + lang);
+    const name = lang === 'ru' ? 'cv' : 'cv-en';
+    const url = await page.locator('a[data-resume-document]').first().getAttribute('href');
+    expect(url).toMatch(new RegExp('^/' + name + '\\.[a-f0-9]{12}\\.pdf$'));
+    const pdf = await request.get(url);
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()['content-type']).toContain('application/pdf');
+    expect(pdf.headers()['cache-control']).toContain('immutable');
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    const stable = await request.get('/' + name + '.pdf');
+    expect(stable.headers()['cache-control']).toContain('must-revalidate');
+    expect((await stable.body()).equals(await pdf.body())).toBe(true);
+    const clip = page.locator('.hero-video__clip');
+    await expect(clip).toHaveAttribute('src', /\.[a-f0-9]{12}\.mp4$/);
+    const hero = await clip.getAttribute('src');
+    for (const resource of [url, hero]) {
+      const part = await request.get(resource, { headers: { Range: 'bytes=0-63' } });
+      expect(part.status()).toBe(206);
+      expect(part.headers()['content-range']).toMatch(/^bytes 0-63\//);
+      expect(part.headers()['cache-control']).toContain('immutable');
+      expect(await part.body()).toHaveLength(64);
+    }
+  }
+});
+
 test('hosting provides country without a network lookup and keeps HTML private', async ({ request }) => {
   const response = await request.get('/');
   expect(response.headers()['cache-control']).toMatch(/private/);

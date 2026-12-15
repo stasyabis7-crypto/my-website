@@ -90,57 +90,48 @@
   addEventListener('resize', queueChrome, { passive: true });
   syncChrome();
 
-  const media = hero.querySelector('.hero-video');
   const clip = hero.querySelector('.hero-video__clip');
-  if (!media || !clip) return;
+  if (!backdrop || !clip) return;
   const portrait = matchMedia('(max-aspect-ratio: 4/5)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = true;
-  let wanted = '';
-  const clips = new Map();
-  // The poster stays underneath, so a slow or failed clip never leaves a hole.
-  clip.addEventListener('playing', () => clip.classList.add('is-playing'));
-  // The whole clip is downloaded into memory before it starts: streaming it
-  // made playback stall mid-way and at every loop on a slow connection.
-  const download = source => {
-    if (!clips.has(source)) {
-      clips.set(source, fetch(source).then(response => {
-        if (!response.ok) throw new Error(response.status);
-        return response.blob();
-      }).then(blob => URL.createObjectURL(blob)));
-    }
-    return clips.get(source);
-  };
-  const playback = () => {
-    if (!clip.getAttribute('src')) return;
-    if (visible && !document.hidden && !reduced.matches) clip.play().catch(() => {});
-    else clip.pause();
-  };
+  let visible = false;
+  let retried = false;
+  let retryTimer;
+
+  // Let the browser stream just the visible variant. Keep the poster until
+  // actual playback, including when autoplay is blocked or the network fails.
   const update = () => {
-    if (reduced.matches || navigator.connection?.saveData) { clip.pause(); return; }
-    const source = portrait.matches ? media.dataset.videoPortrait : media.dataset.videoLandscape;
-    if (source === wanted) { playback(); return; }
-    wanted = source;
-    download(source).then(url => {
-      if (wanted !== source) return;
+    clearTimeout(retryTimer);
+    if (!visible || document.hidden || scrollReduced.matches || navigator.connection?.saveData) {
+      clip.pause();
+      return;
+    }
+    const source = portrait.matches ? backdrop.dataset.videoPortrait : backdrop.dataset.videoLandscape;
+    if (clip.getAttribute('src') !== source) {
+      retried = false;
       clip.classList.remove('is-playing');
       clip.muted = true;
-      clip.src = url;
-      playback();
-    }).catch(() => {});
+      clip.src = source;
+    } else if (clip.error) {
+      if (retried) return;
+      retried = true;
+      clip.load();
+    }
+    clip.play().catch(() => {});
   };
+  clip.addEventListener('playing', () => clip.classList.add('is-playing'));
+  clip.addEventListener('error', () => {
+    clip.classList.remove('is-playing');
+    if (!retried) retryTimer = setTimeout(update, 800);
+  });
   new IntersectionObserver(entries => {
     visible = entries[entries.length - 1].isIntersecting;
-    playback();
+    update();
   }).observe(hero);
   document.addEventListener('visibilitychange', () => {
     if (hero.classList.contains('is-reveal-pending')) reveal();
-    playback();
+    update();
   });
   portrait.addEventListener('change', update);
-  reduced.addEventListener('change', update);
-  // The clip is decoration: it starts downloading only after the page itself
-  // has loaded, so it never competes with styles, fonts and project covers.
-  if (document.readyState === 'complete') update();
-  else addEventListener('load', update, { once: true });
+  scrollReduced.addEventListener('change', update);
+  navigator.connection?.addEventListener('change', update);
 })();

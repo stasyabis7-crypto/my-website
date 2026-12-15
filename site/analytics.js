@@ -13,6 +13,11 @@
   }
 
   function loadScript(src, id) {
+    // Queue events immediately, but keep third-party requests off the page load path.
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', function () { loadScript(src, id); }, { once: true });
+      return;
+    }
     if (id && document.getElementById(id)) return;
     var script = document.createElement('script');
     script.async = true;
@@ -34,16 +39,9 @@
   }
 
   if (yandexEnabled) {
-    (function (m, e, t, r, i, k, a) {
-      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
-      m[i].l = 1 * new Date();
-      k = e.createElement(t);
-      a = e.getElementsByTagName(t)[0];
-      k.async = 1;
-      k.src = r;
-      k.id = 'yandex-metrica';
-      a.parentNode.insertBefore(k, a);
-    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    loadScript('https://mc.yandex.ru/metrika/tag.js', 'yandex-metrica');
 
     window.ym(yandexId, 'init', {
       clickmap: true,
