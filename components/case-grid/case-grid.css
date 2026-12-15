@@ -193,10 +193,8 @@
 }
 .cg-banner-row__scene.is-ready > img { display: none; }
 .cg-banner-row__scene.is-ready > svg { visibility: visible; }
-.cg-banner-row__copy {
-  margin-top: 16px;
-  padding-inline: 24px;
-}
+.cg-banner-row__copy { margin-top: 16px; }
+.cg-banner-row__copy > .text-body { max-width: none; }
 .cg-banner-row__copy > .text-h3 + .text-body { margin-top: 8px; }
 /* Запасной вариант для подписей, где последнее слово остаётся одно. */
 @supports not (text-wrap: pretty) {
@@ -204,9 +202,6 @@
 }
 .cg-banner-row__dots {
   margin: 8px auto 0;
-}
-@media (min-width: 700px) {
-  .cg-banner-row__copy { padding-inline: 32px; }
 }
 @media (min-width: 1000px) {
   .cg-banner-row__track {
