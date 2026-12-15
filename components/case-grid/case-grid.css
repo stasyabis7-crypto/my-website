@@ -169,6 +169,30 @@
   height: 100%;
   object-fit: contain;
 }
+.cg-banner-row__scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 448 / 527;
+  pointer-events: none;
+  user-select: none;
+}
+.cg-banner-row__scene > img {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: auto;
+}
+.cg-banner-row__scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  visibility: hidden;
+}
+.cg-banner-row__scene.is-ready > img { display: none; }
+.cg-banner-row__scene.is-ready > svg { visibility: visible; }
 .cg-banner-row__copy {
   margin-top: 16px;
   padding-inline: 24px;

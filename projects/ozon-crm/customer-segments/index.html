@@ -43,8 +43,9 @@
 <link rel="stylesheet" href="../../../components/page-motion/page-motion.css?v=8" />
 <link rel="stylesheet" href="../../../components/case-blocks/case-blocks.css?v=74" />
 <link rel="stylesheet" href="../../../components/case-cards/case-cards.css?v=9" />
-<link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-3" />
-<link rel="stylesheet" href="../../../components/segment-selector/segment-selector.css?v=2" />
+<link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-4" />
+<link rel="stylesheet" href="../../../components/segment-selector/segment-selector.css?v=3" />
+<link rel="stylesheet" href="../../../components/offer-selector/offer-selector.css?v=1" />
 <link rel="stylesheet" href="../../../components/case-problem-banners/case-problem-banners.css?v=4" />
 <link rel="stylesheet" href="../../../components/case-slideshow/case-slideshow.css?v=slide-2" />
 <script src="../../../components/case-slideshow/case-slideshow.js?v=slide-4" defer></script>
@@ -460,7 +461,7 @@ body {
           <div class="cg-banner-row__track">
             <article>
               <div class="cg-banner-row__art" aria-hidden="true">
-                <div class="segment-selector">
+                <div class="cg-banner-row__scene segment-selector">
                   <img src="media/steps/segment-selector/empty.webp" alt="" width="392" height="56" loading="lazy" />
                   <template>
                     <svg viewBox="0 0 392 384" fill="none" focusable="false">
@@ -510,7 +511,46 @@ body {
               </div>
             </article>
             <article>
-              <div class="cg-banner-row__art" aria-hidden="true"></div>
+              <div class="cg-banner-row__art" aria-hidden="true">
+                <div class="cg-banner-row__scene offer-selector">
+                  <img src="media/steps/offer-selector/offers-preview.webp" alt="" width="448" height="527" loading="lazy" />
+                  <template>
+                    <svg viewBox="0 0 448 527" fill="none" focusable="false">
+                      <defs>
+                        <clipPath id="offer-corners"><rect x="-114.5" y="-67.5" width="229" height="135" rx="27" /></clipPath>
+                        <!-- В исходнике Discount уже есть тонкая синяя рамка. Оставляем только содержимое. -->
+                        <clipPath id="offer-discount-content"><rect x="-110" y="-63" width="220" height="126" rx="23" /></clipPath>
+                        <rect id="offer-outline" x="-113.22" y="-66.22" width="226.44" height="132.44" rx="25.72" stroke="#2f9bf9" stroke-width="2.56" />
+                      </defs>
+                      <g transform="translate(223.5 109.5)">
+                        <g class="offer-selector__discount">
+                          <rect x="-114.5" y="-67.5" width="229" height="135" rx="27" fill="white" />
+                          <image data-src="media/steps/offer-selector/discount.webp" x="-114.5" y="-67.5" width="229" height="135" preserveAspectRatio="xMidYMid slice" clip-path="url(#offer-discount-content)" />
+                          <use href="#offer-outline" />
+                        </g>
+                      </g>
+                      <g transform="translate(223.5 252.5)">
+                        <g class="offer-selector__bonus">
+                          <image data-src="media/steps/offer-selector/bonus-points.webp" x="-114.5" y="-67.5" width="229" height="135" preserveAspectRatio="xMidYMid slice" clip-path="url(#offer-corners)" />
+                          <use href="#offer-outline" />
+                        </g>
+                      </g>
+                      <g transform="translate(223.5 395.5)">
+                        <g class="offer-selector__products">
+                          <image data-src="media/steps/offer-selector/products.webp" x="-114.5" y="-67.5" width="229" height="135" preserveAspectRatio="xMidYMid slice" clip-path="url(#offer-corners)" />
+                          <use href="#offer-outline" />
+                        </g>
+                      </g>
+                      <g class="offer-selector__cursor">
+                        <g class="offer-selector__tip">
+                          <image class="offer-selector__arrow" data-src="media/steps/segment-selector/arrow.svg" x="-1.8" y="-.8" width="15.0142" height="21.1784" />
+                          <image class="offer-selector__pointer" data-src="media/steps/segment-selector/cursor.svg" x="-4" width="16.7461" height="17.8588" />
+                        </g>
+                      </g>
+                    </svg>
+                  </template>
+                </div>
+              </div>
               <div class="cg-banner-row__copy">
                 <h3 class="text-h3" data-copy="1 project:33">What to offer</h3>
                 <p class="text-body" data-subtitle data-copy="1 project:34">Pick a promo, bonuses, or featured products</p>
@@ -708,7 +748,7 @@ body {
   <script src="../../../components/case-problem-banners/case-problem-banners.js?v=4"></script>
   <script src="../../../components/case-cards/case-cards.js?v=1"></script>
   <script src="../../../components/case-blocks/case-blocks.js?v=banner-row-3"></script>
-  <script src="../../../components/segment-selector/segment-selector.js?v=1"></script>
+  <script src="../../../components/case-grid/banner-scene.js?v=1"></script>
   <script src="../../../components/case-toc/case-toc.js?v=10"></script>
   <script src="../../../components/content-reveal/content-reveal.js?v=1"></script>
   <script src="../../../components/page-motion/page-motion.js?v=10"></script>

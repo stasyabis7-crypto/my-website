@@ -1,0 +1,103 @@
+/* Figma 4:4705. A 229 × 135 card expands to 268 × 159.
+   The extra 24px are split above and below the selected card's center. */
+.offer-selector {
+  --offer-selected: translateY(12px) scale(1.1703, 1.17778);
+  --offer-below: translateY(24px);
+}
+.offer-selector__discount { transform: var(--offer-selected); }
+.offer-selector__bonus, .offer-selector__products { transform: var(--offer-below); }
+.offer-selector__bonus use, .offer-selector__products use,
+.offer-selector__cursor { opacity: 0; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .offer-selector.is-playing { --offer-playback: running; }
+  .offer-selector.is-ready :where([class], use) {
+    animation-duration: 5.4s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(.22, .72, .22, 1);
+    animation-play-state: var(--offer-playback, paused);
+  }
+  .offer-selector.is-ready .offer-selector__discount { animation-name: offer-discount; }
+  .offer-selector.is-ready .offer-selector__bonus { animation-name: offer-bonus; }
+  .offer-selector.is-ready .offer-selector__products { animation-name: offer-products; }
+  .offer-selector.is-ready .offer-selector__discount use { animation-name: offer-first-outline; }
+  .offer-selector.is-ready .offer-selector__bonus use { animation-name: offer-second-outline; }
+  .offer-selector.is-ready .offer-selector__products use { animation-name: offer-third-outline; }
+  .offer-selector.is-ready .offer-selector__cursor {
+    opacity: 1;
+    animation-name: offer-cursor-x;
+    animation-timing-function: ease-in-out;
+  }
+  .offer-selector.is-ready .offer-selector__tip {
+    animation-name: offer-cursor-y;
+    animation-timing-function: ease-in-out;
+  }
+  .offer-selector.is-ready .offer-selector__tip image { animation-timing-function: step-end; }
+  .offer-selector.is-ready .offer-selector__arrow { animation-name: offer-arrow; }
+  .offer-selector.is-ready .offer-selector__pointer { animation-name: offer-pointer; }
+}
+
+/* Presses land at 20%, 52% and 84%. Only the incoming card rebounds. */
+@keyframes offer-discount {
+  0%, 20%, 92%, 100% { transform: var(--offer-selected); }
+  25%, 73% { transform: translateY(0) scale(1); }
+  77%, 81% { transform: translateY(0) scale(.978); }
+  84% { transform: translateY(0) scale(.94); }
+  89% { transform: translateY(12px) scale(1.195); }
+}
+@keyframes offer-bonus {
+  0%, 9%, 89%, 100% { transform: var(--offer-below); }
+  13%, 17% { transform: var(--offer-below) scale(.978); }
+  20% { transform: var(--offer-below) scale(.94); }
+  25% { transform: translateY(12px) scale(1.195); }
+  28%, 52% { transform: var(--offer-selected); }
+  57%, 84% { transform: translateY(0); }
+}
+@keyframes offer-products {
+  0%, 42%, 89%, 100% { transform: var(--offer-below); }
+  46%, 49% { transform: var(--offer-below) scale(.978); }
+  52% { transform: var(--offer-below) scale(.94); }
+  57% { transform: translateY(12px) scale(1.195); }
+  60%, 84% { transform: var(--offer-selected); }
+}
+@keyframes offer-first-outline {
+  0%, 20%, 87%, 100% { opacity: 1; }
+  23%, 84% { opacity: 0; }
+}
+@keyframes offer-second-outline {
+  0%, 20%, 55%, 100% { opacity: 0; }
+  23%, 52% { opacity: 1; }
+}
+@keyframes offer-third-outline {
+  0%, 52%, 87%, 100% { opacity: 0; }
+  55%, 84% { opacity: 1; }
+}
+
+/* Offset the two axes so the cursor arcs around the right edge of the stack. */
+@keyframes offer-cursor-x {
+  0%, 2%, 37%, 67%, 98%, 100% { transform: translateX(379px); }
+  16%, 29%, 47%, 59%, 79%, 90% { transform: translateX(297px); }
+}
+@keyframes offer-cursor-y {
+  0%, 100% { transform: translateY(165px) scale(1); }
+  11%, 17% { transform: translateY(241px) scale(1); }
+  20% { transform: translateY(241px) scale(.8); }
+  23% { transform: translateY(227px) scale(1.08); }
+  28% { transform: translateY(224px) scale(1); }
+  44%, 49% { transform: translateY(384px) scale(1); }
+  52% { transform: translateY(384px) scale(.8); }
+  55% { transform: translateY(370px) scale(1.08); }
+  60%, 62% { transform: translateY(367px) scale(1); }
+  77%, 81% { transform: translateY(74px) scale(1); }
+  84% { transform: translateY(74px) scale(.8); }
+  87% { transform: translateY(83px) scale(1.08); }
+  90% { transform: translateY(85px) scale(1); }
+}
+@keyframes offer-arrow {
+  0%, 34.15%, 64.15%, 95.15%, 100% { opacity: 1; }
+  9%, 42%, 73% { opacity: 0; }
+}
+@keyframes offer-pointer {
+  0%, 34.15%, 64.15%, 95.15%, 100% { opacity: 0; }
+  9%, 42%, 73% { opacity: 1; }
+}

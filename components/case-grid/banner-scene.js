@@ -1,5 +1,5 @@
-// The template keeps the full dropdown and its icons out of the initial load.
-document.querySelectorAll('.segment-selector').forEach(function (scene) {
+// Each banner keeps its preview until all layers of its SVG are loaded.
+document.querySelectorAll('.cg-banner-row__scene').forEach(function (scene) {
   if (!('IntersectionObserver' in window)) return;
   const template = scene.querySelector('template');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -1,27 +1,7 @@
 .segment-selector {
-  position: relative;
   width: 78%;
   aspect-ratio: 392 / 384;
-  pointer-events: none;
-  user-select: none;
 }
-.segment-selector > img {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 100%;
-  height: auto;
-}
-.segment-selector > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  visibility: hidden;
-}
-.segment-selector.is-ready > img { display: none; }
-.segment-selector.is-ready > svg { visibility: visible; }
 
 /* Default still for print and reduced motion is the selected state in Figma. */
 .segment-selector__prompt, .segment-selector__down, .segment-selector__hover,

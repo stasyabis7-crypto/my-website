@@ -1788,6 +1788,20 @@
     ]
   },
   {
+    "source": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp",
+    "planned": {
+      "ru": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview-ru.webp",
+      "en": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview-en.webp"
+    },
+    "active": {
+      "ru": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp",
+      "en": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp"
+    },
+    "pages": [
+      "projects/ozon-crm/customer-segments/index.html"
+    ]
+  },
+  {
     "source": "/projects/ozon-crm/customer-segments/media/steps/recommendation-slide-1-v2-3840x1680.webp",
     "planned": {
       "ru": "/projects/ozon-crm/customer-segments/media/steps/recommendation-slide-1-v2-3840x1680-ru.webp",
