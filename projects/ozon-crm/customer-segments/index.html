@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-5" />
 <link rel="stylesheet" href="../../../components/segment-selector/segment-selector.css?v=3" />
 <link rel="stylesheet" href="../../../components/offer-selector/offer-selector.css?v=1" />
-<link rel="stylesheet" href="../../../components/message-banner/message-banner.css?v=3" />
+<link rel="stylesheet" href="../../../components/message-banner/message-banner.css?v=4" />
 <link rel="stylesheet" href="../../../components/case-problem-banners/case-problem-banners.css?v=4" />
 <link rel="stylesheet" href="../../../components/case-slideshow/case-slideshow.css?v=slide-2" />
 <script src="../../../components/case-slideshow/case-slideshow.js?v=slide-4" defer></script>
@@ -627,7 +627,10 @@ body {
                               <image data-src="media/steps/message-banner/document.webp" x="-32" y="-52" width="64" height="64" />
                               <image data-src="media/steps/message-banner/drag-3x.webp" x="-44" y="16" width="88" height="36" />
                             </g>
-                            <use class="mb-drag-cursor" href="#message-arrow" x="12" y="-9" />
+                            <g transform="translate(12 -9)">
+                              <image class="mb-grabbing" data-src="media/steps/message-banner/grabbing.svg" x="-36" y="-36" width="72" height="72" transform="scale(.33333333)" />
+                              <use class="mb-drag-cursor" href="#message-arrow" />
+                            </g>
                           </g>
                         </g>
                       </g>
