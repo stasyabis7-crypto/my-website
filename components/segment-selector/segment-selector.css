@@ -24,13 +24,14 @@
 .segment-selector.is-ready > svg { visibility: visible; }
 
 /* Default still for print and reduced motion is the selected state in Figma. */
-.segment-selector__prompt, .segment-selector__down, .segment-selector__hover { opacity: 0; }
+.segment-selector__prompt, .segment-selector__down, .segment-selector__hover,
+.segment-selector__arrow { opacity: 0; }
 .segment-selector__cursor { transform: translate(276px, 45px); }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .segment-selector.is-playing { --selector-playback: running; }
   .segment-selector.is-ready .segment-selector__stack,
-  .segment-selector.is-ready .segment-selector__stack [class] {
+  .segment-selector.is-ready .segment-selector__stack :where([class]) {
     animation-duration: 5.2s;
     animation-timing-function: cubic-bezier(.22, .72, .22, 1);
     animation-iteration-count: infinite;
@@ -48,22 +49,21 @@
   .segment-selector.is-ready .segment-selector__hover { animation-name: segment-hover; }
   .segment-selector.is-ready .segment-selector__check { animation-name: segment-check; transform-origin: 368px 90px; }
   .segment-selector.is-ready .segment-selector__cursor { animation-name: segment-cursor; }
+  .segment-selector.is-ready .segment-selector__arrow { animation-name: segment-arrow; }
+  .segment-selector.is-ready .segment-selector__pointer { animation-name: segment-pointer; }
+  .segment-selector.is-ready .segment-selector__cursor > image { animation-timing-function: step-end; }
 }
 
 /* The 56px field is centered at rest. Lifting it 164px centers the open stack. */
 @keyframes segment-lift {
   0%, 20%, 79%, 100% { transform: translateY(164px); }
   29% { transform: translateY(-5px); }
-  33%, 67% { transform: translateY(0); }
-  75% { transform: translateY(168px); }
+  33%, 67% { transform: translateY(0); animation-timing-function: ease-in-out; }
 }
 @keyframes segment-press {
-  0%, 100% { transform: scale(.982); }
-  3% { transform: scale(1.008); }
-  6%, 16% { transform: scale(1); }
+  0%, 16%, 25%, 100% { transform: scale(1); }
   19.5% { transform: scale(.974); }
   22% { transform: scale(1.012); }
-  25%, 94% { transform: scale(1); }
 }
 @keyframes segment-focus {
   0%, 13%, 72%, 100% { opacity: 0; }
@@ -85,18 +85,16 @@
   23%, 66% { opacity: 1; transform: rotate(0); }
 }
 @keyframes segment-prompt {
-  0%, 19%, 98%, 100% { opacity: 1; transform: translateY(0); }
-  23%, 94% { opacity: 0; transform: translateY(-7px); }
+  0%, 47%, 99%, 100% { opacity: 1; transform: translateY(0); }
+  51%, 94% { opacity: 0; transform: translateY(-9px); animation-timing-function: ease-in-out; }
 }
 @keyframes segment-label {
-  0%, 19%, 97%, 100% { opacity: 0; transform: translateY(9px); }
-  24%, 93% { opacity: 1; transform: translateY(0); }
+  0%, 47%, 97%, 100% { opacity: 0; transform: translateY(9px); }
+  51%, 92% { opacity: 1; transform: translateY(0); animation-timing-function: ease-in-out; }
 }
 @keyframes segment-value {
-  0%, 47% { opacity: 0; transform: translateY(8px); }
-  51% { opacity: 1; transform: translateY(-1px); }
-  54%, 93% { opacity: 1; transform: translateY(0); }
-  97%, 100% { opacity: 0; transform: translateY(-5px); }
+  0%, 48%, 95%, 100% { opacity: 0; transform: translateY(8px); }
+  52%, 91% { opacity: 1; transform: translateY(0); animation-timing-function: ease-in-out; }
 }
 @keyframes segment-hover {
   0%, 39%, 54%, 100% { opacity: 0; }
@@ -108,9 +106,18 @@
   51% { opacity: 1; transform: scale(1.22); }
   54%, 71% { opacity: 1; transform: scale(1); }
 }
+/* The tip crosses the field edge (y = 56) at 10.6% and 70.4%.
+   The open selector stays one hover target while moving to the first row. */
+@keyframes segment-arrow {
+  0%, 70.4%, 100% { opacity: 1; }
+  10.6% { opacity: 0; }
+}
+@keyframes segment-pointer {
+  0%, 70.4%, 100% { opacity: 0; }
+  10.6% { opacity: 1; }
+}
 @keyframes segment-cursor {
-  0%, 100% { transform: translate(335px, 91px) scale(1); }
-  5% { transform: translate(327px, 86px) scale(1); }
+  0%, 2%, 79%, 100% { transform: translate(335px, 91px) scale(1); animation-timing-function: ease-in-out; }
   15% { transform: translate(276px, 45px) scale(1); }
   19.5% { transform: translate(276px, 45px) scale(.79); }
   22% { transform: translate(276px, 45px) scale(1.09); }
@@ -120,7 +127,5 @@
   47% { transform: translate(219px, 91px) scale(.76); }
   50% { transform: translate(219px, 91px) scale(1.1); }
   53% { transform: translate(222px, 91px) scale(1); }
-  62%, 66% { transform: translate(276px, 45px) scale(1); }
-  78% { transform: translate(339px, 95px) scale(1); }
-  85% { transform: translate(335px, 91px) scale(1); }
+  62%, 66% { transform: translate(276px, 45px) scale(1); animation-timing-function: ease-in-out; }
 }
