@@ -1788,6 +1788,20 @@
     ]
   },
   {
+    "source": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp",
+    "planned": {
+      "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-ru.webp",
+      "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification-en.webp"
+    },
+    "active": {
+      "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp",
+      "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp"
+    },
+    "pages": [
+      "projects/ozon-crm/customer-segments/index.html"
+    ]
+  },
+  {
     "source": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp",
     "planned": {
       "ru": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview-ru.webp",

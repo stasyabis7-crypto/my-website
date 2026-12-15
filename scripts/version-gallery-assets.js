@@ -128,6 +128,7 @@ const assets = [
   'components/segment-selector/segment-selector.css',
   'components/case-grid/banner-scene.js',
   'components/offer-selector/offer-selector.css',
+  'components/message-banner/message-banner.css',
   'components/case-slideshow/case-slideshow.css',
   'components/case-slideshow/case-slideshow.js',
   'components/case-lightbox/case-lightbox.css',

@@ -504,6 +504,10 @@ window.siteLanguageMedia = {
     "ru": "/projects/ozon-crm/customer-segments/media/setup/recommendation-settings-v3-3840x1680.webp",
     "en": "/projects/ozon-crm/customer-segments/media/setup/recommendation-settings-v3-3840x1680.webp"
   },
+  "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp": {
+    "ru": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp",
+    "en": "/projects/ozon-crm/customer-segments/media/steps/message-banner/notification.webp"
+  },
   "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp": {
     "ru": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp",
     "en": "/projects/ozon-crm/customer-segments/media/steps/offer-selector/offers-preview.webp"

@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-5" />
 <link rel="stylesheet" href="../../../components/segment-selector/segment-selector.css?v=3" />
 <link rel="stylesheet" href="../../../components/offer-selector/offer-selector.css?v=1" />
+<link rel="stylesheet" href="../../../components/message-banner/message-banner.css?v=1" />
 <link rel="stylesheet" href="../../../components/case-problem-banners/case-problem-banners.css?v=4" />
 <link rel="stylesheet" href="../../../components/case-slideshow/case-slideshow.css?v=slide-2" />
 <script src="../../../components/case-slideshow/case-slideshow.js?v=slide-4" defer></script>
@@ -557,7 +558,78 @@ body {
               </div>
             </article>
             <article>
-              <div class="cg-banner-row__art" aria-hidden="true"></div>
+              <div class="cg-banner-row__art" aria-hidden="true">
+                <div class="cg-banner-row__scene message-banner">
+                  <img src="media/steps/message-banner/notification.webp" alt="" width="260" height="58" loading="lazy" />
+                  <template>
+                    <svg viewBox="0 0 448 527" fill="none" focusable="false">
+                      <defs>
+                        <image id="message-arrow" data-src="media/steps/segment-selector/arrow.svg" x="-1.8" y="-.8" width="15.0142" height="21.1784" />
+                        <image id="message-upload" data-src="media/steps/message-banner/upload.webp" width="312" height="134" />
+                        <clipPath id="message-body"><rect class="mb-unfold" width="260" height="330" /></clipPath>
+                        <clipPath id="message-header"><rect width="312" height="56" /></clipPath>
+                        <clipPath id="message-zone"><rect y="62" width="312" height="72" /></clipPath>
+                        <clipPath id="message-result"><rect class="mb-reveal" width="312" height="147" rx="16" /></clipPath>
+                      </defs>
+
+                      <g class="mb-inbox">
+                        <g transform="translate(94 66)">
+                          <g class="mb-stack">
+                            <g transform="translate(0 66)">
+                              <g clip-path="url(#message-body)">
+                                <image class="mb-message" data-src="media/steps/message-banner/message.webp" width="260" height="330" />
+                              </g>
+                            </g>
+                            <g class="mb-notice">
+                              <image data-src="media/steps/message-banner/notification.webp" width="260" height="58" />
+                              <rect x="224" y="12" width="24" height="24" fill="white" />
+                              <image class="mb-chevron" data-src="media/steps/message-banner/chevron.svg" x="224" y="12" width="24" height="24" />
+                            </g>
+                            <g class="mb-cursor">
+                              <use class="mb-arrow" href="#message-arrow" />
+                              <image class="mb-hand" data-src="media/steps/segment-selector/cursor.svg" x="-4" width="16.7461" height="17.8588" />
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+
+                      <g class="mb-editor">
+                        <g transform="translate(68 196.5)">
+                          <g class="mb-form">
+                            <use href="#message-upload" clip-path="url(#message-header)" />
+                            <g class="mb-drop">
+                              <use class="mb-empty" href="#message-upload" clip-path="url(#message-zone)" />
+                              <g class="mb-highlight">
+                                <rect x="1" y="63" width="310" height="70" rx="15" fill="#6183a2" fill-opacity=".1" stroke="#2f9bf9" stroke-width="2" stroke-dasharray="4 2" />
+                                <rect x="12" y="76" width="44" height="44" rx="8" fill="#6183a2" fill-opacity=".16" />
+                                <image data-src="media/steps/message-banner/paperclip.svg" x="22" y="86" width="24" height="24" />
+                              </g>
+                              <g transform="translate(156 98)">
+                                <circle class="mb-loader" r="11" stroke="#005bff" stroke-width="3" stroke-linecap="round" stroke-dasharray="48 22" />
+                              </g>
+                            </g>
+                            <g transform="translate(0 62)">
+                              <g class="mb-result" clip-path="url(#message-result)">
+                                <image data-src="media/steps/message-banner/banner.webp" width="312" height="147" />
+                              </g>
+                            </g>
+                            <image class="mb-file-row" data-src="media/steps/message-banner/attachment.webp" y="215" width="312" height="44" />
+                          </g>
+                          <g class="mb-drag">
+                            <g class="mb-file">
+                              <image data-src="media/steps/message-banner/document.webp" x="-32" y="-52" width="64" height="64" />
+                              <svg x="-44" y="16" width="88" height="36" viewBox="136 112 88 36" overflow="hidden">
+                                <image data-src="media/steps/message-banner/drag.webp" width="312" height="148" />
+                              </svg>
+                            </g>
+                            <use class="mb-drag-cursor" href="#message-arrow" x="12" y="-9" />
+                          </g>
+                        </g>
+                      </g>
+                    </svg>
+                  </template>
+                </div>
+              </div>
               <div class="cg-banner-row__copy">
                 <h3 class="text-h3" data-copy="1 project:35">How to show it</h3>
                 <p class="text-body" data-subtitle data-copy="1 project:36">Choose the message format and landing page</p>
@@ -748,7 +820,7 @@ body {
   <script src="../../../components/case-problem-banners/case-problem-banners.js?v=4"></script>
   <script src="../../../components/case-cards/case-cards.js?v=1"></script>
   <script src="../../../components/case-blocks/case-blocks.js?v=banner-row-3"></script>
-  <script src="../../../components/case-grid/banner-scene.js?v=1"></script>
+  <script src="../../../components/case-grid/banner-scene.js?v=2"></script>
   <script src="../../../components/case-toc/case-toc.js?v=10"></script>
   <script src="../../../components/content-reveal/content-reveal.js?v=1"></script>
   <script src="../../../components/page-motion/page-motion.js?v=10"></script>

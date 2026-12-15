@@ -7,12 +7,13 @@ document.querySelectorAll('.cg-banner-row__scene').forEach(function (scene) {
 
   function loadScene() {
     const svg = template.content.querySelector('svg');
-    const images = svg.querySelectorAll('image[data-src]');
-    let pending = images.length;
+    const pending = new Set(svg.querySelectorAll('image[data-src]'));
     template.replaceWith(svg);
-    images.forEach(function (image) {
+    pending.forEach(function (image) {
       image.addEventListener('load', function () {
-        if (--pending === 0) scene.classList.add('is-ready');
+        // SVG <use> copies can also fire this handler. Count each source once.
+        pending.delete(image);
+        if (pending.size === 0) scene.classList.add('is-ready');
       }, { once: true });
       // Firefox can preload SVG hrefs even inside an inert template.
       image.setAttribute('href', image.dataset.src);
