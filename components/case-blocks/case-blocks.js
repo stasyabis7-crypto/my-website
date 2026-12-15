@@ -110,7 +110,7 @@ document.querySelectorAll('.cg-banner-row__track').forEach(function (track) {
   const lastIndex = track.children.length - 1;
   if (lastIndex < 1) return;
   const pagination = document.createElement('div');
-  pagination.className = 'cg-banner-row__dots';
+  pagination.className = 'cg-banner-row__dots btn-pagination';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const label = document.documentElement.lang === 'ru' ? 'Показать баннер ' : 'Show banner ';
   const dots = Array.from(track.children, function (card, index) {
@@ -135,6 +135,8 @@ document.querySelectorAll('.cg-banner-row__track').forEach(function (track) {
     const progress = range ? Math.max(0, Math.min(1, track.scrollLeft / range)) : 0;
     const index = Math.round(progress * lastIndex);
     if (current === index) return;
+    pagination.toggleAttribute('data-backward', index < current);
+    pagination.style.setProperty('--active-dot', index);
     if (current >= 0) dots[current].removeAttribute('aria-current');
     dots[index].setAttribute('aria-current', 'true');
     current = index;

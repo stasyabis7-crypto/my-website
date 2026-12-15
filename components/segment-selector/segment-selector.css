@@ -1,0 +1,126 @@
+.segment-selector {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 392 / 384;
+  pointer-events: none;
+  user-select: none;
+}
+.segment-selector > img {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: auto;
+}
+.segment-selector > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  visibility: hidden;
+}
+.segment-selector.is-ready > img { display: none; }
+.segment-selector.is-ready > svg { visibility: visible; }
+
+/* Default still for print and reduced motion is the selected state in Figma. */
+.segment-selector__prompt, .segment-selector__down, .segment-selector__hover { opacity: 0; }
+.segment-selector__cursor { transform: translate(276px, 45px); }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .segment-selector.is-playing { --selector-playback: running; }
+  .segment-selector.is-ready .segment-selector__stack,
+  .segment-selector.is-ready .segment-selector__stack [class] {
+    animation-duration: 5.2s;
+    animation-timing-function: cubic-bezier(.22, .72, .22, 1);
+    animation-iteration-count: infinite;
+    animation-play-state: var(--selector-playback, paused);
+  }
+  .segment-selector.is-ready .segment-selector__stack { animation-name: segment-lift; }
+  .segment-selector.is-ready .segment-selector__field { animation-name: segment-press; transform-origin: 196px 28px; }
+  .segment-selector.is-ready .segment-selector__focus { animation-name: segment-focus; }
+  .segment-selector.is-ready .segment-selector__menu { animation-name: segment-menu; transform-origin: 196px 60px; }
+  .segment-selector.is-ready .segment-selector__down { animation-name: segment-down; transform-origin: 370px 28px; }
+  .segment-selector.is-ready .segment-selector__up { animation-name: segment-up; transform-origin: 370px 28px; }
+  .segment-selector.is-ready .segment-selector__prompt { animation-name: segment-prompt; }
+  .segment-selector.is-ready .segment-selector__label { animation-name: segment-label; }
+  .segment-selector.is-ready .segment-selector__value { animation-name: segment-value; }
+  .segment-selector.is-ready .segment-selector__hover { animation-name: segment-hover; }
+  .segment-selector.is-ready .segment-selector__check { animation-name: segment-check; transform-origin: 368px 90px; }
+  .segment-selector.is-ready .segment-selector__cursor { animation-name: segment-cursor; }
+}
+
+/* The 56px field is centered at rest. Lifting it 164px centers the open stack. */
+@keyframes segment-lift {
+  0%, 20%, 79%, 100% { transform: translateY(164px); }
+  29% { transform: translateY(-5px); }
+  33%, 67% { transform: translateY(0); }
+  75% { transform: translateY(168px); }
+}
+@keyframes segment-press {
+  0%, 100% { transform: scale(.982); }
+  3% { transform: scale(1.008); }
+  6%, 16% { transform: scale(1); }
+  19.5% { transform: scale(.974); }
+  22% { transform: scale(1.012); }
+  25%, 94% { transform: scale(1); }
+}
+@keyframes segment-focus {
+  0%, 13%, 72%, 100% { opacity: 0; }
+  17% { opacity: .42; }
+  20%, 66% { opacity: 1; }
+}
+@keyframes segment-menu {
+  0%, 22%, 71%, 100% { opacity: 0; transform: translateY(-10px) scale(.96, .83); }
+  26% { opacity: 1; }
+  31% { transform: translateY(1px) scale(1.004, 1.014); }
+  35%, 65% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes segment-down {
+  0%, 19%, 71%, 100% { opacity: 1; transform: rotate(0); }
+  23%, 66% { opacity: 0; transform: rotate(90deg); }
+}
+@keyframes segment-up {
+  0%, 19%, 71%, 100% { opacity: 0; transform: rotate(-90deg); }
+  23%, 66% { opacity: 1; transform: rotate(0); }
+}
+@keyframes segment-prompt {
+  0%, 19%, 98%, 100% { opacity: 1; transform: translateY(0); }
+  23%, 94% { opacity: 0; transform: translateY(-7px); }
+}
+@keyframes segment-label {
+  0%, 19%, 97%, 100% { opacity: 0; transform: translateY(9px); }
+  24%, 93% { opacity: 1; transform: translateY(0); }
+}
+@keyframes segment-value {
+  0%, 47% { opacity: 0; transform: translateY(8px); }
+  51% { opacity: 1; transform: translateY(-1px); }
+  54%, 93% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(-5px); }
+}
+@keyframes segment-hover {
+  0%, 39%, 54%, 100% { opacity: 0; }
+  43% { opacity: .05; }
+  47% { opacity: .12; }
+}
+@keyframes segment-check {
+  0%, 47%, 74%, 100% { opacity: 0; transform: scale(.35); }
+  51% { opacity: 1; transform: scale(1.22); }
+  54%, 71% { opacity: 1; transform: scale(1); }
+}
+@keyframes segment-cursor {
+  0%, 100% { transform: translate(335px, 91px) scale(1); }
+  5% { transform: translate(327px, 86px) scale(1); }
+  15% { transform: translate(276px, 45px) scale(1); }
+  19.5% { transform: translate(276px, 45px) scale(.79); }
+  22% { transform: translate(276px, 45px) scale(1.09); }
+  31% { transform: translate(276px, 45px) scale(1); }
+  41% { transform: translate(222px, 91px) scale(1); }
+  45% { transform: translate(219px, 91px) scale(1); }
+  47% { transform: translate(219px, 91px) scale(.76); }
+  50% { transform: translate(219px, 91px) scale(1.1); }
+  53% { transform: translate(222px, 91px) scale(1); }
+  62%, 66% { transform: translate(276px, 45px) scale(1); }
+  78% { transform: translate(339px, 95px) scale(1); }
+  85% { transform: translate(335px, 91px) scale(1); }
+}

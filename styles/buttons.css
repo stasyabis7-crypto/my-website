@@ -58,7 +58,7 @@
     .btn--fill-bare   без заливки, цвет текста — стрелки прокрутки
                       строки тегов (components/chip-scroller).
 
-    .btn--fill-dot    точка пагинации, активная — [aria-current="true"].
+    .btn--fill-dot    точка внутри .btn-pagination, активная — [aria-current="true"].
 
     .btn--fill-magnet прозрачный захват векторного магнита: без изменения
                       картинки на hover/active, общая высота 44px.
@@ -724,11 +724,19 @@ html:not([data-focus-input="keyboard"]) :is(.btn, button, [role="button"], a[hre
   color: var(--color-text);
 }
 
+.btn-pagination {
+  --dot-step: 18px;
+  --dot-center: calc((var(--active-dot, 0) + .5) * var(--dot-step));
+  position: relative;
+  display: flex;
+  width: max-content;
+}
 .btn--fill-dot {
-  width: 24px;
+  width: var(--dot-step);
   padding: 0;
   background: transparent;
   color: #000;
+  touch-action: manipulation;
 }
 .btn--fill-dot::after {
   content: "";
@@ -738,10 +746,24 @@ html:not([data-focus-input="keyboard"]) :is(.btn, button, [role="button"], a[hre
   background: currentColor;
   opacity: .25;
 }
-.btn--fill-dot[aria-current="true"]::after {
-  width: 10px;
+.btn--fill-dot[aria-current="true"]::after { opacity: 0; }
+/* The leading edge moves first. The other end catches up to form a circle. */
+.btn-pagination::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: calc(50% - 5px);
+  left: calc(var(--dot-center) - 5px);
+  right: calc(100% - var(--dot-center) - 5px);
   height: 10px;
-  opacity: 1;
+  border-radius: var(--radius-control);
+  background: #000;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-pagination::after {
+    transition: left .26s cubic-bezier(.22, .75, .2, 1) 85ms, right .26s cubic-bezier(.22, .75, .2, 1);
+  }
+  .btn-pagination[data-backward]::after { transition-delay: 0ms, 85ms; }
 }
 
 /* Chrome over the home video banner (html.chrome--on-hero, set by

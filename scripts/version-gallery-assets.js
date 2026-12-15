@@ -125,6 +125,8 @@ const assets = [
   'components/case-grid/case-grid.css',
   'components/case-problem-banners/case-problem-banners.css',
   'components/case-problem-banners/case-problem-banners.js',
+  'components/segment-selector/segment-selector.css',
+  'components/segment-selector/segment-selector.js',
   'components/case-slideshow/case-slideshow.css',
   'components/case-slideshow/case-slideshow.js',
   'components/case-lightbox/case-lightbox.css',

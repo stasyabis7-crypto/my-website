@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="../../../components/site-footer/footer.css?v=49-s9" />
 <link rel="stylesheet" href="../../../components/site-chrome/site-chrome.css?v=brand-3" />
 <link rel="stylesheet" href="../../../styles/button-hover.css?v=102" />
-<link rel="stylesheet" href="../../../styles/buttons.css?v=banner-dots-1" />
+<link rel="stylesheet" href="../../../styles/buttons.css?v=banner-dots-2" />
 <link rel="stylesheet" href="../../../components/image-reveal/image-reveal.css?v=1" />
 <script src="../../../components/image-reveal/image-reveal.js?v=1" defer></script>
 <link rel="stylesheet" href="../../../styles/layout.css?v=14" />
@@ -43,7 +43,8 @@
 <link rel="stylesheet" href="../../../components/page-motion/page-motion.css?v=8" />
 <link rel="stylesheet" href="../../../components/case-blocks/case-blocks.css?v=74" />
 <link rel="stylesheet" href="../../../components/case-cards/case-cards.css?v=9" />
-<link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-2" />
+<link rel="stylesheet" href="../../../components/case-grid/case-grid.css?v=banner-row-3" />
+<link rel="stylesheet" href="../../../components/segment-selector/segment-selector.css?v=1" />
 <link rel="stylesheet" href="../../../components/case-problem-banners/case-problem-banners.css?v=4" />
 <link rel="stylesheet" href="../../../components/case-slideshow/case-slideshow.css?v=slide-2" />
 <script src="../../../components/case-slideshow/case-slideshow.js?v=slide-4" defer></script>
@@ -458,7 +459,50 @@ body {
         <div class="cg-banner-row" data-prepositions-only>
           <div class="cg-banner-row__track">
             <article>
-              <div class="cg-banner-row__art" aria-hidden="true"></div>
+              <div class="cg-banner-row__art" aria-hidden="true">
+                <div class="segment-selector">
+                  <img src="media/steps/segment-selector/empty.webp" alt="" width="392" height="56" loading="lazy" />
+                  <template>
+                    <svg viewBox="0 0 392 384" fill="none" focusable="false">
+                      <defs>
+                        <filter id="segment-shadow" color-interpolation-filters="sRGB">
+                          <feDropShadow dx="0" dy="0" stdDeviation="1" flood-opacity=".12" />
+                          <feDropShadow dx="0" dy="8" stdDeviation="7" flood-opacity=".12" />
+                        </filter>
+                        <!-- Экспорт Figma 3× с полями тени по 14 px. Текст остаётся частью иллюстрации. -->
+                        <image id="segment-sheet" data-src="media/steps/segment-selector/selected.webp" x="-14" width="420" height="406" />
+                        <clipPath id="segment-rows"><rect x="6" y="68" width="346" height="308" /></clipPath>
+                        <clipPath id="segment-prompt"><rect x="6" y="12" width="150" height="32" /></clipPath>
+                        <clipPath id="segment-label"><rect x="6" y="6" width="100" height="20" /></clipPath>
+                        <clipPath id="segment-value"><rect x="6" y="26" width="250" height="22" /></clipPath>
+                      </defs>
+                      <g class="segment-selector__stack">
+                        <g class="segment-selector__menu">
+                          <rect y="60" width="392" height="324" rx="14" fill="white" filter="url(#segment-shadow)" />
+                          <g clip-path="url(#segment-rows)"><use href="#segment-sheet" /></g>
+                          <rect class="segment-selector__hover" y="68" width="392" height="44" fill="#005bff" />
+                          <image class="segment-selector__check" data-src="media/steps/segment-selector/check.svg" x="356" y="78" width="24" height="24" />
+                        </g>
+                        <g class="segment-selector__field">
+                          <rect width="392" height="56" rx="14" fill="white" />
+                          <rect class="segment-selector__focus" x="1" y="1" width="390" height="54" rx="13" stroke="#339efc" stroke-width="2" />
+                          <g class="segment-selector__prompt" clip-path="url(#segment-prompt)">
+                            <image data-src="media/steps/segment-selector/empty.webp" width="392" height="56" />
+                          </g>
+                          <g class="segment-selector__label" clip-path="url(#segment-label)"><use href="#segment-sheet" /></g>
+                          <g class="segment-selector__value" clip-path="url(#segment-value)"><use href="#segment-sheet" /></g>
+                          <image data-src="media/steps/segment-selector/info.svg" x="330" y="16" width="24" height="24" />
+                          <image class="segment-selector__down" data-src="media/steps/segment-selector/down.svg" x="358" y="16" width="24" height="24" />
+                          <image class="segment-selector__up" data-src="media/steps/segment-selector/up.svg" x="358" y="16" width="24" height="24" />
+                        </g>
+                        <g class="segment-selector__cursor">
+                          <image data-src="media/steps/segment-selector/cursor.svg" x="-4" width="16.7461" height="17.8588" />
+                        </g>
+                      </g>
+                    </svg>
+                  </template>
+                </div>
+              </div>
               <div class="cg-banner-row__copy">
                 <h3 class="text-h3" data-copy="1 project:31">Who to send to</h3>
                 <p class="text-body" data-subtitle data-copy="1 project:32">Select your target audience</p>
@@ -662,7 +706,8 @@ body {
   <script src="../../../site/haptics.js?v=1"></script>
   <script src="../../../components/case-problem-banners/case-problem-banners.js?v=4"></script>
   <script src="../../../components/case-cards/case-cards.js?v=1"></script>
-  <script src="../../../components/case-blocks/case-blocks.js?v=banner-row-1"></script>
+  <script src="../../../components/case-blocks/case-blocks.js?v=banner-row-2"></script>
+  <script src="../../../components/segment-selector/segment-selector.js?v=1"></script>
   <script src="../../../components/case-toc/case-toc.js?v=10"></script>
   <script src="../../../components/content-reveal/content-reveal.js?v=1"></script>
   <script src="../../../components/page-motion/page-motion.js?v=10"></script>

@@ -157,6 +157,8 @@
   scroll-snap-stop: always;
 }
 .cg-banner-row__art {
+  display: grid;
+  place-items: center;
   aspect-ratio: 448 / 527;
   overflow: clip;
   background: #f3f4f6;
@@ -177,9 +179,7 @@
   .cg-banner-row__copy > .text-body { text-wrap: balance; }
 }
 .cg-banner-row__dots {
-  display: flex;
-  justify-content: center;
-  margin-top: 8px;
+  margin: 8px auto 0;
 }
 @media (min-width: 700px) {
   .cg-banner-row__copy { padding-inline: 32px; }
