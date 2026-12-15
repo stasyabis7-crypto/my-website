@@ -21,7 +21,9 @@
   var FORWARD_PARTICLES = ['не', 'ни', 'вот', 'вон', 'ведь', 'даже', 'лишь', 'только', 'пусть', 'пускай', 'разве', 'неужели', 'уж'];
   // Не поглощаем границу перед словом: цепочки «и в», «но не» тоже склеятся.
   // Переносы в исходном HTML — обычные пробелы; BR отделяется при обходе DOM.
-  var ENGLISH_WORDS = ['a', 'an', 'the', 'at', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'to', 'with', 'as', 'and', 'or', 'but', 'nor', 'if', 'so', 'yet', 'not', 'no'];
+  var ENGLISH_PREPOSITIONS = ['at', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'to', 'with', 'as'];
+  var ENGLISH_WORDS = ENGLISH_PREPOSITIONS.concat(['a', 'an', 'the', 'and', 'or', 'but', 'nor', 'if', 'so', 'yet', 'not', 'no']);
+  var PREPOSITIONS_ONLY = new Set(PREPOSITIONS.concat(ENGLISH_PREPOSITIONS));
   var HANGING_WORDS = new RegExp('(?<![\\p{L}\\p{N}_-])(' + PREPOSITIONS.concat(CONJUNCTIONS, FORWARD_PARTICLES, ENGLISH_WORDS).join('|') + ')([ \\t\\r\\n\\u00a0\\u202f]+)(?=\\S)', 'giu');
   // Постпозитивные частицы относятся к предыдущему слову: «сделать бы», «так же».
   var BACKWARD_PARTICLES = /(?<=[\p{L}\p{N}»”")])([ \t\r\n\u00a0\u202f]+)(бы|б|же|ж|ли|ль)(?![\p{L}\p{N}_-])/giu;
@@ -30,7 +32,7 @@
   var NUMBER_WORD = /(?<![\p{L}\p{N}_])(\d+(?:[.,]\d+)*)([ \t\r\n\u00a0\u202f]+)(?=[\p{L}%‰₽$€£])/gu;
   var GROUPED_NUMBER = /(?<![\p{L}\p{N}_])\d{1,3}(?:[ \t\r\n\u00a0\u202f]+\d{3})+(?:[.,]\d+)?(?!\d)/gu;
 
-  function boundCharacters(text) {
+  function boundCharacters(text, prepositionsOnly) {
     // Retain original offsets when mapping edits across inline tags. Collapsed
     // source indentation must become one NBSP, rather than a row of NBSPs.
     var characters = text.split('');
@@ -38,7 +40,11 @@
       characters[start] = '\u00a0';
       for (var i = start + 1; i < start + length; i++) characters[i] = '';
     }
-    text.replace(HANGING_WORDS, function (_, word, spaces, offset) { glue(offset + word.length, spaces.length); return _; });
+    text.replace(HANGING_WORDS, function (_, word, spaces, offset) {
+      if (!prepositionsOnly || PREPOSITIONS_ONLY.has(word.toLowerCase())) glue(offset + word.length, spaces.length);
+      return _;
+    });
+    if (prepositionsOnly) return characters;
     text.replace(BACKWARD_PARTICLES, function (_, spaces, word, offset) { glue(offset, spaces.length); return _; });
     text.replace(NUMBER_WORD, function (_, number, spaces, offset) { glue(offset + number.length, spaces.length); return _; });
     text.replace(GROUPED_NUMBER, function (number, offset) {
@@ -70,8 +76,10 @@
   function fixBindings(root) {
     var nodes = [];
     function flush() {
+      if (!nodes.length) return;
       var text = nodes.map(node => node.nodeValue).join('');
-      var fixed = boundCharacters(text), offset = 0;
+      var prepositionsOnly = nodes[0].parentElement.closest('[data-prepositions-only]');
+      var fixed = boundCharacters(text, prepositionsOnly), offset = 0;
       nodes.forEach(function (node) {
         var next = fixed.slice(offset, offset + node.nodeValue.length).join('');
         offset += node.nodeValue.length;

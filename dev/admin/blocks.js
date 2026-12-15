@@ -104,7 +104,7 @@
       hint: 'Три кадра в ряд, под каждым заголовок и описание. До 1000 px — горизонтальная прокрутка с точками.',
       needs: 'Три изображения или видео в пропорции 448 × 527 и три подписи.',
       scheme: [[0, 0, 4, 5, 'm'], [4, 0, 4, 5, 'm'], [8, 0, 4, 5, 'm'], [0, 6, 4, 2, 't'], [4, 6, 4, 2, 't'], [8, 6, 4, 2, 't']],
-      html: section(`  <div class="cg-banner-row">
+      html: section(`  <div class="cg-banner-row" data-prepositions-only>
     <div class="cg-banner-row__track">
 ${[1, 2, 3].map(number => `      <article>
         <div class="cg-banner-row__art">${stub('448 / 527', '448 × 527 · баннер ' + number, '', 'img')}</div>

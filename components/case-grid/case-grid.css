@@ -145,6 +145,8 @@
   padding-inline: var(--cg-gutter);
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  /* В Яндекс Браузере длинная страница перехватывает свайп без отдельного слоя ленты. */
+  transform: translateZ(0);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -152,6 +154,7 @@
 .cg-banner-row__track > article {
   min-width: 0;
   scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 .cg-banner-row__art {
   aspect-ratio: 448 / 527;
@@ -167,9 +170,12 @@
 .cg-banner-row__copy {
   margin-top: 16px;
   padding-inline: 24px;
-  overflow-wrap: anywhere;
 }
 .cg-banner-row__copy > .text-h3 + .text-body { margin-top: 8px; }
+/* Запасной вариант для подписей, где последнее слово остаётся одно. */
+@supports not (text-wrap: pretty) {
+  .cg-banner-row__copy > .text-body { text-wrap: balance; }
+}
 .cg-banner-row__dots {
   display: flex;
   justify-content: center;
@@ -184,6 +190,7 @@
     margin-inline: 0;
     padding-inline: 0;
     overflow: visible;
+    transform: none;
     scroll-snap-type: none;
   }
   .cg-banner-row__dots { display: none; }

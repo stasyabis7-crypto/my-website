@@ -53,6 +53,11 @@ function run(html) {
 const page = run(`<h1 id="heading">Старший продуктовый дизайнер с опытом 6 лет</h1>
   <p id="inline">Работа и <strong>в команде</strong>, сделать <em>бы</em> лучше</p>
   <p id="english">Design for <a href="#">the people</a> and with care</p>
+  <div data-prepositions-only>
+    <h3 id="banner-heading">Что предложить</h3>
+    <p id="banner-description" data-subtitle>Акция или подборка товаров для <strong>покупателей</strong>.</p>
+    <p id="banner-en">Pick a promo or send to customers</p>
+  </div>
   <p id="break">Работа в<br>команде</p><p id="before">Работа в </p><p id="after">команде</p>
   <p id="multiline">Работа и\n    <strong>в команде</strong></p>
   <p id="dash">Редизайн <strong>—</strong> результат</p>
@@ -67,6 +72,9 @@ const page = run(`<h1 id="heading">Старший продуктовый диз�
 assert(page.text(page.find('heading')).includes('с\u00a0опытом'));
 assert.equal(page.text(page.find('inline')), 'Работа и\u00a0в\u00a0команде, сделать\u00a0бы лучше');
 assert.equal(page.text(page.find('english')), 'Design for\u00a0the\u00a0people and\u00a0with\u00a0care');
+assert.equal(page.text(page.find('banner-heading')), 'Что предложить');
+assert.equal(page.text(page.find('banner-description')), 'Акция или подборка товаров для\u00a0покупателей');
+assert.equal(page.text(page.find('banner-en')), 'Pick a promo or send to\u00a0customers');
 assert.equal(page.text(page.find('multiline')), 'Работа и\u00a0в\u00a0команде');
 assert.equal(page.text(page.find('dash')), 'Редизайн\u00a0— результат');
 assert.equal(page.text(page.find('dash-english')), 'Design\u00a0— results');
