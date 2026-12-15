@@ -27,6 +27,27 @@ test('home hero plays independently of analytics and uses the matching MP4', asy
   }
 });
 
+test('home hero retries blocked autoplay on user interaction', async ({ page }) => {
+  test.skip(!!process.env.SITE_URL, 'Simulate blocked autoplay only on the local fixture');
+  await page.route('https://mc.yandex.ru/**', route => route.fulfill({ status: 204 }));
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.matches('.hero-video__clip') && !navigator.userActivation.isActive) {
+        this.dataset.blocked = 'true';
+        return Promise.reject(new DOMException('Autoplay blocked', 'NotAllowedError'));
+      }
+      return play.call(this);
+    };
+  });
+  await page.goto('/');
+  const clip = page.locator('.hero-video__clip');
+  await expect(clip).toHaveAttribute('data-blocked', 'true');
+  await expect(page.locator('.hero-video__poster')).toBeVisible();
+  await page.mouse.click(50, 200);
+  await expect.poll(() => clip.evaluate(v => v.currentTime), { timeout: 4000 }).toBeGreaterThan(0);
+});
+
 test('home hero respects reduced motion and recovers after a failed request', async ({ page }) => {
   test.skip(!!process.env.SITE_URL, 'Inject network errors only on the local fixture');
   await page.route('https://mc.yandex.ru/**', route => route.fulfill({ status: 204 }));

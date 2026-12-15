@@ -116,9 +116,18 @@
       retried = true;
       clip.load();
     }
-    clip.play().catch(() => {});
+    clip.play().catch(error => {
+      if (error.name !== 'NotAllowedError') return;
+      // Some browsers require a user gesture even for silent inline video.
+      document.addEventListener('click', update);
+      document.addEventListener('keydown', update);
+    });
   };
-  clip.addEventListener('playing', () => clip.classList.add('is-playing'));
+  clip.addEventListener('playing', () => {
+    document.removeEventListener('click', update);
+    document.removeEventListener('keydown', update);
+    clip.classList.add('is-playing');
+  });
   clip.addEventListener('error', () => {
     clip.classList.remove('is-playing');
     if (!retried) retryTimer = setTimeout(update, 800);
