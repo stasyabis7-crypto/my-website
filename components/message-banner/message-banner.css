@@ -49,11 +49,10 @@
 
 /* Both panels travel the same distance. Reset the hidden one beyond the edge. */
 @keyframes message-inbox {
-  0%, 34%, 99%, 100% { transform: translateX(0); }
+  0%, 34%, 98%, 100% { transform: translateX(0); }
   42%, 50% { transform: translateX(-448px); }
   50%, 51% { visibility: hidden; }
   51%, 90% { transform: translateX(448px); }
-  97.5% { transform: translateX(-4px); }
 }
 @keyframes message-editor {
   0%, 35%, 98%, 100% { transform: translateX(448px); }
@@ -70,8 +69,7 @@
   23%, 44% { transform: translateY(0); }
 }
 @keyframes message-notice {
-  0%, 6%, 8%, 19%, 100% { transform: scale(1); }
-  2.8% { transform: scale(1.026); }
+  0%, 8%, 19%, 100% { transform: scale(1); }
   11% { transform: scale(.988); }
   14% { transform: scale(.954); }
   16.5% { transform: scale(1.018); }
