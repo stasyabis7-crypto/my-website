@@ -197,8 +197,11 @@
       remember(next);
       var persisted = cookie('portfolio-language') === next;
       try { persisted = persisted || localStorage.getItem('portfolio-language') === next; } catch (error) { /* Cookie can still persist the choice. */ }
+      // Assigning the same fragment only scrolls, and reload can restore the
+      // previous scroll offset. The startup code consumes and removes lang.
+      if (target.hash) target.searchParams.set('lang', next);
       // History state survives a reload even when both stores are disabled.
-      if (!persisted) {
+      else if (!persisted) {
         window.history.replaceState(Object.assign({}, window.history.state, { portfolioLanguage: next }), '', target.pathname.replace(/index\.html$/, '') + target.search + target.hash);
         location.reload();
         return;

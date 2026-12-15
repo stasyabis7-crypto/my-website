@@ -66,6 +66,20 @@ test('manual language survives clean navigation, reload and old shared links', a
   expect(await resume.getAttribute('href')).toMatch(/\/cv-en(?:\.[a-f0-9]+)?\.pdf/);
 });
 
+test('CRM banner captions switch languages without losing the section link', async ({ page }) => {
+  await page.goto('/projects/ozon-crm/customer-segments/?lang=en#recommendation-steps', { waitUntil: 'domcontentloaded' });
+  const headings = page.locator('#recommendation-steps .cg-banner-row h3');
+  await expect(headings).toHaveText(['Who to send to', 'What to offer', 'How to show it']);
+  await page.getByRole('button', { name: 'Switch to Russian' }).click();
+  await expect(headings).toHaveText(['Кому отправить', 'Что предложить', 'Как показывать']);
+  await expect(page).toHaveURL(/\/customer-segments\/#recommendation-steps$/);
+  await expect(page.locator('#recommendation-steps .cg-banner-row')).toBeInViewport();
+  await page.getByRole('button', { name: 'Переключить на английский' }).click();
+  await expect(headings).toHaveText(['Who to send to', 'What to offer', 'How to show it']);
+  await expect(page).toHaveURL(/\/customer-segments\/#recommendation-steps$/);
+  await expect(page.locator('#recommendation-steps .cg-banner-row')).toBeInViewport();
+});
+
 test('country chooses first language; manual choice wins when localStorage is blocked', async ({ page, context, baseURL }) => {
   await context.addCookies([{ name: 'portfolio-country', value: 'KZ', url: baseURL }]);
   // Override the fixture country on this response, simulating a visitor from KZ.

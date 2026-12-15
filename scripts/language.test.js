@@ -139,7 +139,11 @@ for (const page of [en, ru]) {
 }
 const switching = run('projects/ozon-crm/customer-segments/index.html', '?lang=en&preview=1#dashboard', undefined, true);
 switching.window.siteLanguage.switchTo('ru');
-assert.equal(switching.assigned(), '/projects/ozon-crm/customer-segments/?preview=1#dashboard');
+assert.equal(switching.assigned(), '/projects/ozon-crm/customer-segments/?preview=1&lang=ru#dashboard');
+assert.equal(switching.cleaned, '/projects/ozon-crm/customer-segments/?preview=1#dashboard');
+const switched = run('projects/ozon-crm/customer-segments/index.html', '?preview=1&lang=ru#dashboard', 'en');
+assert.equal(switched.html.lang, 'ru');
+assert.equal(switched.cleaned, switching.cleaned);
 assert.equal(switching.cookies['portfolio-language'], 'ru', 'Cookie preserves selection when localStorage is disabled');
 for (const country of ['RU', 'BY', 'KZ', 'KG', 'UZ', 'TJ', 'TM', 'AM', 'AZ', 'MD']) {
   const automatic = run('index.html', '', undefined, false, {}, 1280, { country, browser: 'en-US' });
