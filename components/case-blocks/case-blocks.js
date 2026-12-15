@@ -104,6 +104,51 @@
 })();
 
 
+/* Три одинаковых баннера с симметричными полями останавливаются в начале,
+   посередине и в конце диапазона прокрутки. */
+document.querySelectorAll('.cg-banner-row__track').forEach(function (track) {
+  const lastIndex = track.children.length - 1;
+  if (lastIndex < 1) return;
+  const pagination = document.createElement('div');
+  pagination.className = 'cg-banner-row__dots';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const label = document.documentElement.lang === 'ru' ? 'Показать баннер ' : 'Show banner ';
+  const dots = Array.from(track.children, function (card, index) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'btn btn--fill-dot';
+    dot.setAttribute('aria-label', label + (index + 1));
+    dot.addEventListener('click', function () {
+      track.scrollTo({
+        left: (track.scrollWidth - track.clientWidth) * index / lastIndex,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
+    });
+    pagination.append(dot);
+    return dot;
+  });
+  track.after(pagination);
+
+  let current = -1;
+  function update() {
+    const range = track.scrollWidth - track.clientWidth;
+    const progress = range ? Math.max(0, Math.min(1, track.scrollLeft / range)) : 0;
+    const index = Math.round(progress * lastIndex);
+    if (current === index) return;
+    if (current >= 0) dots[current].removeAttribute('aria-current');
+    dots[index].setAttribute('aria-current', 'true');
+    current = index;
+  }
+  // Keep horizontal wheel gestures native: page-motion's incremental scrollTo
+  // calls would snap back to the same card on every frame.
+  track.addEventListener('wheel', function (event) {
+    if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) event.stopPropagation();
+  }, { passive: true });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
+
 /* Стопка команды: автоматическое перелистывание и клик по колоде, без свайпа. */
 (function () {
   'use strict';

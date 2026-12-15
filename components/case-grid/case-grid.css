@@ -135,6 +135,60 @@
   .cg-banners > :last-child { grid-column: 1 / -1; }
 }
 
+/* Три баннера с подписями. При ширине страницы 1440 px кадр 448 × 527. */
+.cg-banner-row__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(88%, 448px);
+  gap: 16px;
+  margin-inline: calc(-1 * var(--cg-gutter));
+  padding-inline: var(--cg-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.cg-banner-row__track::-webkit-scrollbar { display: none; }
+.cg-banner-row__track > article {
+  min-width: 0;
+  scroll-snap-align: center;
+}
+.cg-banner-row__art {
+  aspect-ratio: 448 / 527;
+  overflow: clip;
+  background: #f3f4f6;
+}
+.cg-banner-row__art > :is(img, video, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cg-banner-row__copy {
+  margin-top: 16px;
+  padding-inline: 24px;
+  overflow-wrap: anywhere;
+}
+.cg-banner-row__copy > .text-h3 + .text-body { margin-top: 8px; }
+.cg-banner-row__dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+@media (min-width: 700px) {
+  .cg-banner-row__copy { padding-inline: 32px; }
+}
+@media (min-width: 1000px) {
+  .cg-banner-row__track {
+    grid-auto-columns: minmax(0, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .cg-banner-row__dots { display: none; }
+}
+
 /* ─── Медиа ─── */
 .cg-figure { margin: 0; }
 .cg-figure > figcaption.text-body { margin-top: 12px; }

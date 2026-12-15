@@ -58,6 +58,8 @@
     .btn--fill-bare   без заливки, цвет текста — стрелки прокрутки
                       строки тегов (components/chip-scroller).
 
+    .btn--fill-dot    точка пагинации, активная — [aria-current="true"].
+
     .btn--fill-magnet прозрачный захват векторного магнита: без изменения
                       картинки на hover/active, общая высота 44px.
 
@@ -720,6 +722,26 @@ html:not([data-focus-input="keyboard"]) :is(.btn, button, [role="button"], a[hre
 .btn--fill-bare {
   background: transparent;
   color: var(--color-text);
+}
+
+.btn--fill-dot {
+  width: 24px;
+  padding: 0;
+  background: transparent;
+  color: #000;
+}
+.btn--fill-dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .25;
+}
+.btn--fill-dot[aria-current="true"]::after {
+  width: 10px;
+  height: 10px;
+  opacity: 1;
 }
 
 /* Chrome over the home video banner (html.chrome--on-hero, set by
