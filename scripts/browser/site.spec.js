@@ -34,7 +34,9 @@ for (const path of pages) test(`page loads, scrolls and has no broken resources:
     }
     scrollTo({ top: 0, behavior: 'instant' });
   });
-  for (const image of await page.locator('img:visible').all()) {
+  // Scrolling a carousel into view can replace its preview with an animation.
+  // Keep the original nodes so the remaining visible images aren't renumbered.
+  for (const image of await page.locator('img:visible').elementHandles()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0),
       { message: `Image must load: ${await image.getAttribute('src')}` }).toBe(true);
