@@ -350,6 +350,24 @@
   .case--grid .cg > .cg-m-l { grid-column: 1 / span 2; }
   .case--grid .cg > .cg-m-r { grid-column: 3 / span 2; }
 
+  .cg-intro > .text-h1 {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  /* На мобильном кадре 4:5 верхние две трети заняты иллюстрацией.
+     Длинная подпись может увеличить высоту баннера вниз. */
+  .cg-photo { display: grid; }
+  .cg-photo > picture,
+  .cg-photo__text { grid-area: 1 / 1; }
+  .cg-photo__text {
+    position: relative;
+    inset: auto;
+    align-self: end;
+    margin: calc(100% * 5 / 6 + var(--cg-gutter)) var(--cg-gutter) var(--cg-gutter);
+  }
+
   /* Шапка с действием раскрывается в сетку секции: кнопка уходит в конец,
      после кадра и полей. */
   .cg-intro--action { display: contents; }
