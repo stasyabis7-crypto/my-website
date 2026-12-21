@@ -18,7 +18,7 @@
 
 :root {
   /* --- Семейства шрифтов ---
-     IBM Plex Sans 350 — все заголовки сайта, включая Главную и попапы.
+     IBM Plex Sans 450 — все заголовки сайта, включая Главную и попапы.
      IBM Plex Mono — основной текст и кнопки.
      Начертания и unicode-range подключаются в fonts.css. */
   --font-family-heading: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -28,7 +28,7 @@
   /* --- Заголовки: один и тот же шрифт на всех уровнях — отличается
      только font-size (см. --font-size-* ниже), family/вес/интерлиньяж
      одни на всех уровнях Display/H1/H2/H3. */
-  --font-weight-heading: 350;
+  --font-weight-heading: 450;
   --letter-spacing-heading: -0.012em;
   --line-height-heading: 1.04;
 

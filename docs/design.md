@@ -21,7 +21,7 @@
 
 ## Текущая типографика
 
-- IBM Plex Sans 350 — все заголовки, включая Главную и попапы. Кириллица и латиница подключены локально из [Fontsource](https://fontsource.org/fonts/ibm-plex-sans), лицензия в `styles/fonts/ibm-plex-sans-license.txt`. Роли ДС — `.text-display-lg`, `.text-display`, `.text-h1`–`.text-h3`.
+- IBM Plex Sans 450 — все заголовки, включая Главную и попапы. Кириллица и латиница подключены локально из [Fontsource](https://fontsource.org/fonts/ibm-plex-sans), лицензия в `styles/fonts/ibm-plex-sans-license.txt`. Роли ДС — `.text-display-lg`, `.text-display`, `.text-h1`–`.text-h3`.
 - IBM Plex Mono 400 — основной текст; 600 — кнопки и лейблы.
 - Системный моноширинный стек — токен `--font-family-mono`.
 
