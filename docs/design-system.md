@@ -12,7 +12,7 @@
 | Темы и цвета | `styles/theme.css`, `site/theme.js` |
 | Отступы секций | `styles/spacing.css`, токен `--space-section` |
 | Масштаб и контейнер | `styles/scale.css`; не масштабировать текст повторно |
-| Скругления обложек, баннеров, фото и видео | `--radius-media` в `styles/theme.css` задаёт 8 px до 700 px, 10 px от 700 px и 12 px от 1000 px. Обложки в `styles/card-tokens.css` используют тот же токен. На Главной радиус херо растёт вместе с боковыми полями |
+| Скругления обложек, баннеров, фото и видео | `--radius-media` в `styles/theme.css` задаёт 12 px до 700 px, 16 px от 700 px и 20 px от 1000 px. Обложки в `styles/card-tokens.css` используют тот же токен. На Главной радиус херо растёт вместе с боковыми полями |
 | Иконки | `components/icons/icons.css`, `components/icons/` |
 | Аватар, логотип, favicon | `components/site-brand/` |
 | Кнопки и состояния | `styles/buttons.css`; общий press-feedback и старый hover футера — `styles/button-hover.css` |

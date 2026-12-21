@@ -11,7 +11,7 @@
 
   /* Шкала скруглений. На телефоне (≤767px) все ступени меньше — см. блок
      @media ниже. Пилюли кнопок (--radius-control) и круги не трогаем. */
-  --radius-media: 12px; /* обложки, баннеры, фото и видео */
+  --radius-media: 20px; /* обложки, баннеры, фото и видео */
   --radius-hero: var(--radius-media);
   --radius-surface: 14px; /* панели, меню */
   --case-content-radius: var(--radius-media); /* обложка, баннеры, картинки и карточки кейсов */
@@ -48,10 +48,10 @@
 }
 
 @media (max-width: 999px) {
-  :root { --radius-media: 10px; }
+  :root { --radius-media: 16px; }
 }
 @media (max-width: 699px) {
-  :root { --radius-media: 8px; }
+  :root { --radius-media: 12px; }
 }
 
 @media (max-width: 767px) {

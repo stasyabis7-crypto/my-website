@@ -115,6 +115,13 @@
   min-width: 0;
 }
 
+/* Длинное слово должно оставаться в колонке и в двухколоночной шапке. */
+.cg-intro > .text-h1 {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .cg-text > * + *,
 .cg-intro__text > * + * { margin-top: 16px; }
 
@@ -349,12 +356,6 @@
 @media (max-width: 699px) {
   .case--grid .cg > .cg-m-l { grid-column: 1 / span 2; }
   .case--grid .cg > .cg-m-r { grid-column: 3 / span 2; }
-
-  .cg-intro > .text-h1 {
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    overflow-wrap: anywhere;
-  }
 
   /* На мобильном кадре 4:5 верхние две трети заняты иллюстрацией.
      Длинная подпись может увеличить высоту баннера вниз. */

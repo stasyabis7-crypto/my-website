@@ -18,18 +18,18 @@
 
 :root {
   /* --- Семейства шрифтов ---
-     Playfair Display 400 — все заголовки сайта, включая Главную и попапы.
+     IBM Plex Sans 350 — все заголовки сайта, включая Главную и попапы.
      IBM Plex Mono — основной текст и кнопки.
      Начертания и unicode-range подключаются в fonts.css. */
-  --font-family-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-family-heading: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-family-body: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 
   /* --- Заголовки: один и тот же шрифт на всех уровнях — отличается
      только font-size (см. --font-size-* ниже), family/вес/интерлиньяж
-     одни на всех: Display/H1/H2/H3. Вес — regular (400).
-     Контрастная антиква с засечками, латиница и кириллица. */
-  --letter-spacing-heading: 0;
+     одни на всех уровнях Display/H1/H2/H3. */
+  --font-weight-heading: 350;
+  --letter-spacing-heading: -0.012em;
   --line-height-heading: 1.04;
 
   /* Размер обычного текста равен размеру пунктов меню в шапке (текст .btn):
@@ -47,11 +47,11 @@
   --font-size-sm: 13.8718px;
   --font-size-base: 15.8535px;
 
-  --font-size-lg: 22px;
-  --font-size-xl: 26px;
-  --font-size-2xl: 34px;
-  --font-size-3xl: 47.5604px;
-  --font-size-4xl: 59.4505px;
+  --font-size-lg: 23px;
+  --font-size-xl: 27px;
+  --font-size-2xl: 35px;
+  --font-size-3xl: 49px;
+  --font-size-4xl: 61px;
 
   /* --- Начертания --- */
   --font-weight-regular: 400;
@@ -91,6 +91,11 @@
   --space-stack-section: 2em;            /* текст → новый заголовок — начало новой секции, отступ крупнее, чем внутри группы */
 }
 
+/* Две цифры в первой колонке сетки на самых узких телефонах. */
+@media (max-width: 359px) {
+  :root { --font-size-4xl: 54px; }
+}
+
 /* Размеры каждой контрольной ширины до следующего брейкпоинта. */
 @media (min-width: 600px) {
   :root {
@@ -99,11 +104,11 @@
     --font-size-sm: 15.7949px;
     --font-size-base: 18.0513px;
 
-    --font-size-lg: 24px;
-    --font-size-xl: 32px;
-    --font-size-2xl: 40px;
-    --font-size-3xl: 54.1538px;
-    --font-size-4xl: 67.6923px;
+    --font-size-lg: 25px;
+    --font-size-xl: 33px;
+    --font-size-2xl: 41px;
+    --font-size-3xl: 56px;
+    --font-size-4xl: 70px;
     --font-size-text: 13.6px;
   }
 }
@@ -115,11 +120,11 @@
     --font-size-sm: 17.9316px;
     --font-size-base: 20.4933px;
 
-    --font-size-lg: 28px;
-    --font-size-xl: 36px;
-    --font-size-2xl: 46px;
-    --font-size-3xl: 61.4799px;
-    --font-size-4xl: 76.8498px;
+    --font-size-lg: 29px;
+    --font-size-xl: 37px;
+    --font-size-2xl: 47px;
+    --font-size-3xl: 63px;
+    --font-size-4xl: 79px;
     --font-size-text: 15.3px;
   }
 }
@@ -131,11 +136,11 @@
     --font-size-sm: 18.7863px;
     --font-size-base: 21.4701px;
 
-    --font-size-lg: 30px;
-    --font-size-xl: 38px;
-    --font-size-2xl: 48px;
-    --font-size-3xl: 64.4103px;
-    --font-size-4xl: 80.5128px;
+    --font-size-lg: 31px;
+    --font-size-xl: 39px;
+    --font-size-2xl: 50px;
+    --font-size-3xl: 66px;
+    --font-size-4xl: 83px;
     --font-size-text: 17px;
   }
 }
@@ -147,11 +152,11 @@
     --font-size-sm: 18.7863px;
     --font-size-base: 21.4701px;
 
-    --font-size-lg: 32px;
-    --font-size-xl: 40px;
-    --font-size-2xl: 52px;
-    --font-size-3xl: 68px;
-    --font-size-4xl: 84px;
+    --font-size-lg: 33px;
+    --font-size-xl: 41px;
+    --font-size-2xl: 54px;
+    --font-size-3xl: 70px;
+    --font-size-4xl: 87px;
     --font-size-text: 17px;
   }
 }
@@ -163,11 +168,11 @@
     --font-size-sm: 18.7863px;
     --font-size-base: 21.4701px;
 
-    --font-size-lg: 32px;
-    --font-size-xl: 40px;
-    --font-size-2xl: 52px;
-    --font-size-3xl: 68px;
-    --font-size-4xl: 84px;
+    --font-size-lg: 33px;
+    --font-size-xl: 41px;
+    --font-size-2xl: 54px;
+    --font-size-3xl: 70px;
+    --font-size-4xl: 87px;
     --font-size-text: 17px;
   }
 }
@@ -179,11 +184,11 @@
     --font-size-sm: 18.7863px;
     --font-size-base: 21.4701px;
 
-    --font-size-lg: 34px;
-    --font-size-xl: 44px;
-    --font-size-2xl: 58px;
-    --font-size-3xl: 76px;
-    --font-size-4xl: 96px;
+    --font-size-lg: 35px;
+    --font-size-xl: 45px;
+    --font-size-2xl: 60px;
+    --font-size-3xl: 78px;
+    --font-size-4xl: 99px;
     --font-size-text: 18.7px;
   }
 }
@@ -208,7 +213,7 @@ body {
 .text-h3 {
   font-family: var(--font-family-heading);
   line-height: var(--line-height-heading);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-heading);
   letter-spacing: var(--letter-spacing-heading);
   margin: 0;
 }
