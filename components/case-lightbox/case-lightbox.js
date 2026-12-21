@@ -110,6 +110,11 @@
         im.decoding = 'async';
         slide.appendChild(im);
       }
+      im.addEventListener(isVideo(src) ? 'loadedmetadata' : 'load', function () {
+        var width = im.videoWidth || im.naturalWidth;
+        var height = im.videoHeight || im.naturalHeight;
+        if (width && height) im.style.setProperty('--media-aspect', width / height);
+      });
       track.appendChild(slide);
       slides.push(im);
 

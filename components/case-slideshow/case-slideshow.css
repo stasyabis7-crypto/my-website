@@ -5,6 +5,7 @@
 .case-slideshow__slides {
   display: grid;
   overflow: hidden;
+  border-radius: var(--radius-media);
 }
 .case-slideshow__slide {
   grid-area: 1 / 1;

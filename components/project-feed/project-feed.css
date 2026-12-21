@@ -14,7 +14,7 @@
 
   Под обложкой только название обычным текстом. У кликабельных проектов в
   правом верхнем углу круглая кнопка со стрелкой, у проектов без страницы
-  (soon) — подпись «Скоро появится»; заглушки — пустые плитки без ссылки. Обложки без скруглений и без обводки.
+  (soon) — подпись «Скоро появится»; заглушки — пустые плитки без ссылки. Обложки без обводки.
 */
 .project-feed {
   --feed-gutter: 32px;
@@ -96,7 +96,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: var(--feed-tile-ratio);
-  border-radius: 0;
+  border-radius: var(--radius-media);
   background: var(--skeleton-color);
 }
 .project-feed__item--big .feed-card__cover { aspect-ratio: var(--feed-big-ratio); }

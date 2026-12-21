@@ -22,6 +22,8 @@ html[lang="en"] .article-tile:has(a[hreflang="ru"]) { display: none; }
   container-type: size;
   position: relative;
   aspect-ratio: 1;
+  overflow: clip;
+  border-radius: var(--radius-media);
   background: var(--color-surface);
 }
 .article-tile__media img,

@@ -6,8 +6,8 @@
   От 700px — 12 колонок: делятся на половины, трети и четверти,
   поэтому любой ряд начинается от левого края. Поля и зазор — как у ленты
   Главной (32px / 16px).
-  Телефон (до 700px) — 4 колонки, поля 16px. Заголовки и текст стоят на
-  одном левом крае; медиа выходит за поля до краёв экрана; парные
+  Телефон (до 700px) — 4 колонки, поля 16px. Заголовки, текст и медиа
+  выровнены по полям сетки. Парные
   квадратные кадры остаются рядом; пункты идут строками «номер — текст».
 
   Правила раскладки:
@@ -16,10 +16,10 @@
     пункта — трети, четыре — четверти;
   · в ряду все ячейки начинаются с одной верхней линии, а текст стоит на
     той же вертикали, что и колонки под ним;
-  · кадр, который стоит в ряду один, идёт до краёв экрана; скриншот без
+  · кадр, который стоит в ряду один, занимает всю ширину сетки; скриншот без
     своего фона — по центру серой сцены; пропорции медиа — из файла;
   · весь текст одного цвета; серыми бывают только подписи (.cg-list dt, .cg-label);
-  · без скруглений и цветных подложек; ряды пунктов разделяет тонкая линия.
+  · медиа со скруглениями из --radius-media, ряды пунктов разделяет тонкая линия.
     Исключение для результатов — нейтральная серая сцена .cg-outcome__surface
     с числом и короткой подписью; пояснения всегда под ней.
 
@@ -58,7 +58,7 @@
   ─── .cg-stub — заглушка будущего кадра: серое поле в его пропорциях
       (--stub-ratio) с подписью размера ─────────────────────────────────
   ─── .cg-list — поля «подпись — значение» ──────────────────────────────
-  ─── .cg-bleed — кадр без сцены, один в ряду: до краёв экрана ──────────
+  ─── .cg-bleed — кадр без сцены, один в ряду на ширину сетки ──────────
   ─── .cg-gallery — декоративная галерея интерфейса, как лента Главной:
       четыре колонки, крупная плитка на две колонки и обе строки, рядом
       мелкие и пустые ячейки. Плитка — картинка в своих пропорциях, без
@@ -67,8 +67,10 @@
       --gm-row. Без подписей; кадры открываются в просмотре ─────────────
 */
 
+/* Просмотр по клику находится вне .case и использует те же поля. */
+:root { --cg-gutter: 16px; }
+
 .case.case--grid {
-  --cg-gutter: 16px;
   --cg-gap: 10px;
   --cg-row: 28px;
   --cg-axis: 2;
@@ -76,12 +78,6 @@
   --cg-x-heading: .421;
   --cg-x-text: .569;
   --case-block-gap: 112px;
-
-  /* Без скруглений у медиа и карточек кейса. Кнопки не трогаем. */
-  --case-content-radius: 0px;
-  --card-radius: 0px;
-  --radius-surface: 0px;
-  --radius-inner: 0px;
 
   /* Без обводки у картинок и видео. */
   --media-border: 0;
@@ -161,6 +157,7 @@
   place-items: center;
   aspect-ratio: 448 / 527;
   overflow: clip;
+  border-radius: var(--radius-media);
   background: #f3f4f6;
 }
 .cg-banner-row__art > :is(img, video, svg) {
@@ -220,6 +217,14 @@
 .cg-figure > figcaption.text-body { margin-top: 12px; }
 
 .case--grid .case-cover__media { margin-top: 0; }
+
+.cg-stage,
+.cg-photo,
+.cg-gallery__tile,
+.cg-stub {
+  border-radius: var(--radius-media);
+  overflow: clip;
+}
 
 .cg-stage {
   display: flex;
@@ -345,14 +350,6 @@
   .case--grid .cg > .cg-m-l { grid-column: 1 / span 2; }
   .case--grid .cg > .cg-m-r { grid-column: 3 / span 2; }
 
-  /* Медиа — до краёв экрана. */
-  .case--grid .cg > :is(.cg-stage, .cg-photo, .cg-bleed, .cg-figure:not(.cg-m-l, .cg-m-r)) {
-    /* Ширина — от ячейки, а не 100%: иначе кадр только сдвигается влево. */
-    width: auto;
-    margin-inline: calc(-1 * var(--cg-gutter));
-  }
-  .cg-figure:not(.cg-m-l, .cg-m-r) > figcaption { padding-inline: var(--cg-gutter); }
-
   /* Шапка с действием раскрывается в сетку секции: кнопка уходит в конец,
      после кадра и полей. */
   .cg-intro--action { display: contents; }
@@ -375,8 +372,8 @@
 
 /* ─── От 700px: 12 колонок ─── */
 @media (min-width: 700px) {
+  :root { --cg-gutter: 24px; }
   .case.case--grid {
-    --cg-gutter: 24px;
     --cg-gap: 16px;
     --cg-row: 40px;
     --cg-axis: 4;
@@ -445,12 +442,6 @@
   }
   .cg-gallery__tile--end { align-self: end; }
 
-  /* Кадр, который стоит в ряду один, идёт до краёв экрана, как на телефоне. */
-  .case--grid .cg > :is(.cg-photo, .cg-bleed) {
-    width: auto;
-    margin-inline: calc(-1 * var(--cg-gutter));
-  }
-
   /* Пункт — колонка: крупный номер или число, сразу под ним текст. */
   .cg-item {
     align-self: stretch;
@@ -467,8 +458,8 @@
 
 /* ─── От 1000px: поля шире, у обложки колонка полей рядом с кадром ─── */
 @media (min-width: 1000px) {
+  :root { --cg-gutter: 32px; }
   .case.case--grid {
-    --cg-gutter: 32px;
     --cg-row: 56px;
     --case-block-gap: 200px;
   }
@@ -476,9 +467,6 @@
   .case--grid .cg > .cg-q1 { grid-column: 1 / span 3; }
   .case--grid .cg > .cg-q234 { grid-column: 4 / span 9; }
   .case--grid .cg > .cg-row-2 { grid-row: 2; }
-
-  /* Кадр рядом с колонкой полей остаётся в своих колонках. */
-  .case--grid .cg > .cg-bleed.cg-q234 { margin-inline: 0; }
 
   /* Поля: подпись над значением; блок стоит по нижнему краю соседнего кадра. */
   .cg-meta {
@@ -498,7 +486,7 @@
   justify-content: center;
   gap: 12px;
   padding: 24px;
-  border-radius: 0;
+  border-radius: var(--radius-media);
   background: var(--color-surface);
 }
 .cg-outcome__value {

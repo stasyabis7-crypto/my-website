@@ -4,7 +4,7 @@
   ячейка пустует. Отступ между рядами равен отступу между колонками, поэтому
   крупная обложка — точный квадрат и заканчивается по низу второго ряда.
   Ниже 1000px: две колонки, первый пост и оставшийся без пары — во всю ширину.
-  Обложки квадратные на любой ширине, без скруглений.
+  Обложки квадратные на любой ширине.
 */
 .collection {
   --posts-gutter: 32px;
@@ -16,7 +16,6 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--posts-gap);
 }
-.posts-grid .project-card__cover { border-radius: 0; }
 .posts-grid .project-card__action { top: 16px; right: 16px; bottom: auto; }
 
 @media (min-width: 1000px) {

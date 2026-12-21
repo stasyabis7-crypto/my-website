@@ -25,6 +25,7 @@
     const edge = gutter * progress;
     backdrop.style.transform = `translateY(${scrollReduced.matches ? 0 : distance * .15}px)`;
     stage.style.marginInline = `${edge}px`;
+    stage.style.borderRadius = `calc(var(--radius-hero) * ${progress})`;
   };
   const queueScroll = () => {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(syncScroll);

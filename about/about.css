@@ -7,7 +7,7 @@ body { background: var(--color-bg); color: var(--color-text); }
 /* The portrait touches the top and left edges, occupying exactly half of
    the available page width. Text keeps its own comfortable inset. */
 .about-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; min-height: 100svh; margin-inline: calc(-1 * var(--cg-gutter)); }
-.about-intro__portrait { position: relative; min-width: 0; }
+.about-intro__portrait { position: relative; min-width: 0; overflow: clip; border-radius: var(--radius-media); }
 .about-intro__portrait img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 .about-intro__copy { min-width: 0; align-self: center; padding: clamp(112px, 12vw, 190px) clamp(24px, 4vw, 80px) 64px; }
 .about-intro__copy h1 { max-width: 12ch; margin: 24px 0; }

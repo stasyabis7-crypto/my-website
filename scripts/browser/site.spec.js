@@ -41,6 +41,17 @@ for (const path of pages) test(`page loads, scrolls and has no broken resources:
     await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0),
       { message: `Image must load: ${await image.getAttribute('src')}` }).toBe(true);
   }
+  const wideFrames = page.locator('.case--grid .cg > :is(.cg-photo, .cg-bleed):not(.cg-q234)');
+  if (await wideFrames.count()) {
+    const outsideGrid = await wideFrames.evaluateAll(frames => frames.filter(frame => {
+      const grid = frame.parentElement.getBoundingClientRect();
+      const rect = frame.getBoundingClientRect();
+      const media = frame.querySelector('.case-slideshow__slides') || frame;
+      return Math.abs(rect.left - grid.left) > 1 || Math.abs(rect.right - grid.right) > 1 ||
+        parseFloat(getComputedStyle(media).borderTopLeftRadius) <= 0;
+    }).map(frame => frame.className));
+    expect(outsideGrid, 'Wide case media should have rounded corners and match the grid').toEqual([]);
+  }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow, 'No horizontal scroll on phones or desktop').toBeLessThanOrEqual(1);
   const dirtyLinks = await page.locator('a[href]').evaluateAll(links => links.filter(link => {
@@ -49,6 +60,29 @@ for (const path of pages) test(`page loads, scrolls and has no broken resources:
   }).map(link => link.href));
   expect(dirtyLinks).toEqual([]);
   expect(failures).toEqual([]);
+});
+
+test('hero corners follow the feed inset and reset at the top or with reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const stage = page.locator('.mood-hero--video .mood-stage');
+  const cover = page.locator('.feed-card__cover').first();
+  const radius = await cover.evaluate(el => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+  expect(radius).toBeGreaterThan(0);
+  const scroll = fraction => stage.evaluate((el, value) => {
+    scrollTo({ top: el.offsetHeight * value, behavior: 'instant' });
+  }, fraction);
+  await expect(stage).toHaveCSS('border-radius', '0px');
+  await scroll(.225);
+  await expect.poll(() => stage.evaluate(el => parseFloat(getComputedStyle(el).borderTopLeftRadius)))
+    .toBeCloseTo(radius / 2, 1);
+  await scroll(.5);
+  await expect(stage).toHaveCSS('border-radius', radius + 'px');
+  await scroll(0);
+  await expect(stage).toHaveCSS('border-radius', '0px');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await scroll(.5);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await expect(stage).toHaveCSS('border-radius', '0px');
 });
 
 test('manual language survives clean navigation, reload and old shared links', async ({ page }) => {

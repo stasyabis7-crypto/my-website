@@ -33,6 +33,8 @@
   position: fixed;
   inset: 0;
   z-index: 2100000000;
+  --lightbox-pad-left: var(--cg-gutter, 0px);
+  --lightbox-pad-right: var(--cg-gutter, 0px);
   --lightbox-bar-h: calc(var(--button-height, 64px) + 24px);
   /* Полноэкранный просмотр — тёмный, всё активное в нём светлое. Токены
      темы переопределены только внутри просмотра, поэтому фон, полоса
@@ -157,6 +159,7 @@
 }
 
 .case-lightbox__slide {
+  container-type: size;
   position: relative;
   flex: 0 0 100%;
   height: 100%;
@@ -167,12 +170,14 @@
   padding: var(--lightbox-bar-h) var(--lightbox-pad-right, 0px) var(--lightbox-pad-bottom, 0px) var(--lightbox-pad-left, 0px);
 }
 
+/* Скругляем сам кадр, исключая пустые поля вокруг него. */
 .case-lightbox__image {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
+  flex: none;
   width: 100%;
-  height: 100%;
+  width: min(100%, 100cqh * var(--media-aspect, 1));
+  height: auto;
+  max-height: 100%;
+  border-radius: var(--radius-media);
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;

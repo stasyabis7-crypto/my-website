@@ -10,6 +10,7 @@
   grid-template-rows: minmax(177px, 1fr) auto;
   min-height: 520px;
   overflow: clip;
+  border-radius: var(--radius-media);
   background: #f3f4f6;
   color: #000;
 }
